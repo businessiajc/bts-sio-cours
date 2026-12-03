@@ -200,6 +200,7 @@ body.home{min-height:100vh;display:flex;flex-direction:column}.home main{flex:1}
 .question{border-radius:14px;padding:14px 18px;margin:12px 0;border:1px solid var(--line);background:var(--surface)}.question p{margin:0}
 .question .q{font-weight:700;display:flex;gap:12px;margin-bottom:8px}.question .q::before{content:"?";flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:800}
 .question .q+p{padding-left:40px;color:var(--ink-2)}@media(max-width:600px){.question .q+p{padding-left:0}}
+.marque img{border:0;border-radius:9px;display:block}
 @media print{header,footer,.sommaire,.onglets,.bandeau .actions{display:none}.lecture{display:block}.chapitre{box-shadow:none;break-inside:auto}}
 """
 
@@ -441,13 +442,15 @@ def main():
     shutil.rmtree(SITE, ignore_errors=True)
     SITE.mkdir(parents=True)
     (SITE / "style.css").write_text(CSS, encoding="utf-8")
+    for a in (RACINE / "outils" / "assets").iterdir():
+        shutil.copy(a, SITE / a.name)
 
     def ecrire(url, titre, corps, onglet, classe="home"):
         racine = "../" * url.count("/")
         nav = "".join(f'<a href="{racine}{u}"{" class=actif" if u == onglet else ""}>{e(n)}</a>' for u, n in onglets)
         (SITE / url).write_text(propre(f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>{e(titre)}</title><link rel="stylesheet" href="{racine}style.css"></head><body class="{classe}">
-<header class="top"><div class="wrap"><a class="marque" href="{racine}index.html">{ico("logo")}<span>BTS SIO cours</span></a><nav class="nav">{nav}</nav><div class="cherche"><input id="q" type="search" placeholder="Rechercher : snapshot, TPM…" aria-label="Rechercher"><div id="res" hidden></div></div></div></header>
+<title>{e(titre)}</title><link rel="icon" href="{racine}favicon.ico" sizes="48x48"><link rel="icon" href="{racine}logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{racine}apple-touch-icon.png"><meta name="theme-color" content="#06121c"><link rel="stylesheet" href="{racine}style.css"></head><body class="{classe}">
+<header class="top"><div class="wrap"><a class="marque" href="{racine}index.html"><img src="{racine}logo.svg" alt="" width="34" height="34"><span>BTS SIO cours</span></a><nav class="nav">{nav}</nav><div class="cherche"><input id="q" type="search" placeholder="Rechercher : snapshot, TPM…" aria-label="Rechercher"><div id="res" hidden></div></div></div></header>
 <main>{corps}</main>
 <footer><div class="wrap">{MENTION}</div></footer>
 <script>const RACINE="{racine}";const INDEX={donnees};{JS}</script></body></html>"""), encoding="utf-8")

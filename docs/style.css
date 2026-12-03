@@ -180,4 +180,5 @@ body.home{min-height:100vh;display:flex;flex-direction:column}.home main{flex:1}
 .question{border-radius:14px;padding:14px 18px;margin:12px 0;border:1px solid var(--line);background:var(--surface)}.question p{margin:0}
 .question .q{font-weight:700;display:flex;gap:12px;margin-bottom:8px}.question .q::before{content:"?";flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:800}
 .question .q+p{padding-left:40px;color:var(--ink-2)}@media(max-width:600px){.question .q+p{padding-left:0}}
+.marque img{border:0;border-radius:9px;display:block}
 @media print{header,footer,.sommaire,.onglets,.bandeau .actions{display:none}.lecture{display:block}.chapitre{box-shadow:none;break-inside:auto}}
