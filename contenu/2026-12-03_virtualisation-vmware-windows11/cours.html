@@ -45,7 +45,12 @@
 <tr><td>Place sur le disque</td><td>Plus (l'état est enregistré)</td><td>Moins</td></tr>
 <tr><td>Usage</td><td>Interruption rapide</td><td>Fin de travail, transfert</td></tr></table>
 <div class="retenir">Copier le dossier entier, VM éteinte. Garder le mot de passe de chiffrement avec soi, dans un gestionnaire de mots de passe.</div>
-<div class="plustard">Livrer un environnement prêt à l'emploi, sauvegarder un serveur virtuel, partager un TP.</div></section>
+<div class="plustard">Livrer un environnement prêt à l'emploi, sauvegarder un serveur virtuel, partager un TP.</div>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">J'ai un portable peu puissant et une bonne tour : puis-je copier mes VM de l'un à l'autre ?</p><p>Oui. On copie le dossier de la VM sur un disque externe ou un stockage en ligne, puis on l'ouvre sur l'autre machine. En groupe, chacun peut préparer sa VM et tout confier à celui qui a le PC le plus puissant.</p></div>
+<div class="question"><p class="q">Faut-il copier tous les fichiers du dossier ?</p><p>Le fichier indispensable est le disque virtuel <code>.vmdk</code>, mais le plus simple et le plus sûr est de <strong>prendre tout le dossier</strong> : les autres fichiers contiennent des informations utiles.</p></div>
+<div class="question"><p class="q">Quand on a fini, on met en pause ? Est-ce que ça sauvegarde ?</p><p>La pause enregistre l'<strong>état</strong> de la VM : elle ne consomme plus ni processeur ni RAM et reprend exactement où elle en était. Ce fichier d'état occupe de la place sur le disque : quand on a le temps, mieux vaut éteindre.</p></div>
+</section>
 
 <section class="chapitre" id="ch4"><h2>4. Créer la machine virtuelle (VMware Workstation Pro 17)</h2><p class="essentiel">On assemble d'abord un PC virtuel vide, avec les bons réglages.</p>
 <p><strong>Créer</strong> la VM revient à assembler un PC vide. <strong>Installer</strong> le système vient ensuite (chapitre 5). Menu <code>File &gt; New Virtual Machine</code>.</p>
@@ -82,7 +87,12 @@
 <table><tr><th>Réglage</th><th>Valeur</th></tr><tr><td>Type</td><td>Custom</td></tr><tr><td>Installation</td><td>Plus tard (3e option)</td></tr><tr><td>Système</td><td>Windows 11 x64</td></tr><tr><td>Firmware</td><td>UEFI</td></tr><tr><td>Processeurs</td><td>2 cœurs (valeur proposée)</td></tr><tr><td>RAM</td><td>4 Go</td></tr><tr><td>Réseau</td><td>NAT</td></tr><tr><td>Disque</td><td>NVMe, 64 Go, non préalloué, fichier unique</td></tr></table>
 <div class="resultat">Une VM vierge. La démarrer mène à l'écran du BIOS/UEFI : c'est normal, aucun système n'est installé.</div>
 <p>Presque tout se corrige ensuite dans <code>clic droit &gt; Settings</code> : ajouter un disque, une carte réseau, de la RAM, des processeurs (VM éteinte pour certains changements). L'extension d'un disque n'est pas toujours possible.</p>
-<div class="plustard">Les mêmes choix (processeur, mémoire, disque, réseau, firmware) se retrouvent sur Hyper-V, Proxmox, VirtualBox et ESXi, avec d'autres écrans.</div></section>
+<div class="plustard">Les mêmes choix (processeur, mémoire, disque, réseau, firmware) se retrouvent sur Hyper-V, Proxmox, VirtualBox et ESXi, avec d'autres écrans.</div>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">Vaut-il mieux changer l'emplacement des VM ou le laisser par défaut ?</p><p>Le laisser s'il reste de la place sur C:. Le changer si C: est juste ou si le poste a un autre disque ou une autre partition.</p></div>
+<div class="question"><p class="q">Le mot de passe de chiffrement est-il vraiment obligatoire ?</p><p>Pour Windows 11, oui : le TPM virtuel impose de chiffrer la VM. Les VM Linux ne l'exigent pas. S'il est mémorisé sur le poste, il ne sera redemandé que si la VM est déplacée ailleurs : le noter.</p></div>
+<div class="question"><p class="q">L'assistant ne m'a pas montré les mêmes étapes : faut-il recommencer ?</p><p>C'est le signe que le mode <em>Typical</em> a été choisi à la place de <em>Custom</em>. On peut supprimer la VM et la refaire, ou la garder et corriger dans <em>Settings</em> : au choix.</p></div>
+</section>
 
 <section class="chapitre" id="ch5"><h2>5. Installer Windows 11</h2><p class="essentiel">On insère un CD virtuel (l'image ISO) et on installe Windows comme sur un vrai PC.</p>
 <div class="flux"><div class="bloc">Image ISO<small>CD virtuel</small></div><div class="fleche">lecteur virtuel</div><div class="bloc">Démarrage de la VM</div><div class="fleche">boot sur le CD</div><div class="bloc">Assistant Windows</div><div class="fleche"></div><div class="bloc">Bureau</div></div>
@@ -105,7 +115,10 @@
 <h3>Dépannage vu en cours</h3>
 <table><tr><th>Symptôme</th><th>Cause probable / action</th></tr><tr><td>Les étapes de l'assistant n'apparaissent pas</td><td>Mode Typical choisi : supprimer la VM et recommencer en Custom, ou corriger dans Settings</td></tr><tr><td>La VM reste sur le BIOS ou boucle sur le réseau</td><td>ISO non montée, cases non cochées, ou touche pressée trop tard</td></tr><tr><td>« Ressources système insuffisantes »</td><td>Trop de VM ouvertes ou trop de RAM attribuée : fermer, réduire</td></tr></table>
 <div class="resultat">Un Windows 11 Professionnel fonctionnel dans une VM.</div>
-<div class="plustard">Préparer des postes clients, monter un labo avec un Windows Server et un domaine AD.</div></section>
+<div class="plustard">Préparer des postes clients, monter un labo avec un Windows Server et un domaine AD.</div>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">L'installeur demande d'accepter la suppression des fichiers, applications et paramètres : on accepte ?</p><p>Oui dans ce cas : le disque virtuel est vide. Sur une vraie machine, ce même message efface réellement les données.</p></div>
+</section>
 
 <section class="chapitre" id="ch6"><h2>6. Après l'installation : une VM se gère comme une vraie machine</h2><p class="essentiel">Une VM se met à jour et se protège exactement comme un ordinateur réel.</p>
 <div class="flux"><div class="bloc">Mises à jour</div><div class="fleche"></div><div class="bloc">Renommer la machine<small>au lieu de DESKTOP-xxxx</small></div><div class="fleche"></div><div class="bloc">Installer les logiciels</div><div class="fleche"></div><div class="bloc">Snapshot « base »</div></div>
@@ -132,7 +145,12 @@ rm -rf / --no-preserve-root    # supprimer récursivement tout depuis la racine<
 <li>On peut supprimer un snapshot dans le <em>Snapshot Manager</em> (<code>Delete</code>, ou <em>Delete Snapshot and Children</em>). L'état actuel de la VM n'est pas modifié, mais on ne pourra plus revenir à l'état supprimé. (Précision vérifiée dans la documentation VMware : à l'oral, la suppression avait été donnée comme probablement impossible.)</li></ul>
 <div class="retenir">Snapshot avant toute manipulation risquée. Peu nombreux, bien nommés, jamais à la place d'une sauvegarde.</div>
 <div class="resultat">Un environnement qu'on peut casser sans conséquence : idéal pour apprendre.</div>
-<div class="plustard">Tester une mise à jour avant production, analyser un logiciel suspect en environnement isolé, préparer un TP.</div></section>
+<div class="plustard">Tester une mise à jour avant production, analyser un logiciel suspect en environnement isolé, préparer un TP.</div>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">Quel est le risque si on fait plus de trois snapshots ?</p><p>De la place prise sur le disque (des fichiers en plus à chaque fois) et une VM qui ralentit : plus il y en a, plus les performances baissent.</p></div>
+<div class="question"><p class="q">Peut-on fusionner ou supprimer des snapshots ?</p><p>La suppression est possible depuis le <em>Snapshot Manager</em> sans modifier l'état actuel de la VM : le doute exprimé en cours sur VMware Workstation a été levé dans la documentation de l'éditeur.</p></div>
+<div class="question"><p class="q">Existe-t-il des logiciels malveillants qui effacent tout un système comme dans la démonstration ?</p><p>Oui, on les appelle des <strong>wipers</strong>. S'ils obtiennent les droits suffisants, ils détruisent les données : d'où l'importance de limiter les droits et d'avoir des sauvegardes.</p></div>
+</section>
 
 <section class="chapitre" id="ch8"><h2>8. Fiche de révision</h2><p class="essentiel">Tout le cours en un tableau, à relire la veille de l'épreuve.</p>
 <table><tr><th>Notion</th><th>À savoir</th></tr>
