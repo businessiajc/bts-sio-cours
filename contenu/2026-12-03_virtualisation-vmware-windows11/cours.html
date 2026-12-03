@@ -9,9 +9,7 @@
 <h3>La réalité du terrain</h3>
 <p>La bonne pratique : un serveur de fichiers, un serveur d'impression, un serveur d'annuaire (AD), un serveur de messagerie, chacun séparé. Une très petite structure (un avocat seul, par exemple) n'en a ni le besoin ni le budget : tout est sur un serveur. Conséquence : si ce serveur tombe, tous les services tombent. On compense par la <strong>sécurisation</strong> et les <strong>sauvegardes</strong>, et on adapte la solution au besoin du client.</p>
 <div class="retenir">Hôte = la machine réelle. Invité = le système dans la VM. Un serveur unique = un point de panne unique.</div>
-<div class="plustard">Dimensionner une infrastructure, justifier un devis, regrouper des serveurs en entreprise.</div>
-<div class="exo"><p>1. Citez trois inconvénients du modèle « une application = un serveur ».<br>2. Un client de 2 personnes veut un serveur de fichiers et un annuaire. Que proposez-vous et quel risque lui annoncez-vous ?</p>
-<details class="corrige"><summary>Corrigé</summary><p>1. Coûts (maintenance, énergie), multiplication des machines, sous-exploitation (15 à 20 %).<br>2. Un seul serveur adapté à son budget, éventuellement avec les rôles en VM. Risque : panne de la machine = arrêt de tout. Il faut des sauvegardes testées et un serveur sécurisé.</p></details></div></section>
+<div class="plustard">Dimensionner une infrastructure, justifier un devis, regrouper des serveurs en entreprise.</div></section>
 
 <section class="chapitre" id="ch2"><h2>2. Les hyperviseurs</h2>
 <p>L'<strong>hyperviseur</strong> est le logiciel qui crée les VM et leur partage le matériel.</p>
@@ -25,9 +23,7 @@
 <ul><li><strong>P2V</strong> (Physical-to-Virtual) : transformer une machine physique existante en VM, par exemple avec VMware vCenter Converter.</li>
 <li><strong>Docker</strong> : conteneurs, open source, sorti en 2013 (Solomon Hykes, société dotCloud), sous Linux et Windows. Bonne pratique : <em>ne pas stocker de données persistantes dans un conteneur</em>.</li></ul>
 <div class="retenir">Type 1 = sur le matériel (production). Type 2 = sur un système d'exploitation (poste de travail, formation).</div>
-<div class="plustard">Choisir l'hyperviseur d'une salle serveur ou d'un laboratoire personnel ; migrer un vieux serveur en VM (P2V).</div>
-<div class="exo"><p>1. Classez : ESXi, VirtualBox, Proxmox, VMware Workstation, Hyper-V, Xen.<br>2. Pourquoi le type 2 est-il moins performant ?<br>3. Que signifie P2V ?</p>
-<details class="corrige"><summary>Corrigé</summary><p>1. Type 1 : ESXi, Proxmox, Hyper-V, Xen. Type 2 : VirtualBox, VMware Workstation.<br>2. L'hyperviseur passe par le système hôte pour accéder au matériel.<br>3. Physical-to-Virtual : convertir une machine physique en machine virtuelle.</p></details></div></section>
+<div class="plustard">Choisir l'hyperviseur d'une salle serveur ou d'un laboratoire personnel ; migrer un vieux serveur en VM (P2V).</div></section>
 
 <section class="chapitre" id="ch3"><h2>3. Une VM, ce sont des fichiers</h2>
 <p>Chaque VM tient dans un dossier. On peut le copier sur un disque externe ou un stockage en ligne, travailler en cours puis continuer chez soi, ou confier toutes les VM d'un projet de groupe au poste le plus puissant.</p>
@@ -49,9 +45,7 @@
 <tr><td>Place sur le disque</td><td>Plus (l'état est enregistré)</td><td>Moins</td></tr>
 <tr><td>Usage</td><td>Interruption rapide</td><td>Fin de travail, transfert</td></tr></table>
 <div class="retenir">Copier le dossier entier, VM éteinte. Garder le mot de passe de chiffrement avec soi, dans un gestionnaire de mots de passe.</div>
-<div class="plustard">Livrer un environnement prêt à l'emploi, sauvegarder un serveur virtuel, partager un TP.</div>
-<div class="exo"><p>1. Quel fichier contient le disque ? Lequel la configuration ?<br>2. Votre disque est presque plein : pause ou arrêt ?<br>3. Écrivez la procédure pour poursuivre ce soir chez vous une VM commencée en cours.</p>
-<details class="corrige"><summary>Corrigé</summary><p>1. <code>.vmdk</code> ; <code>.vmx</code>.<br>2. Arrêt.<br>3. Éteindre, copier tout le dossier, copier sur le support, ouvrir le <code>.vmx</code> chez soi, saisir le mot de passe.</p></details></div></section>
+<div class="plustard">Livrer un environnement prêt à l'emploi, sauvegarder un serveur virtuel, partager un TP.</div></section>
 
 <section class="chapitre" id="ch4"><h2>4. Créer la machine virtuelle (VMware Workstation Pro 17)</h2>
 <p><strong>Créer</strong> la VM revient à assembler un PC vide. <strong>Installer</strong> le système vient ensuite (chapitre 5). Menu <code>File &gt; New Virtual Machine</code>.</p>
@@ -88,9 +82,7 @@
 <table><tr><th>Réglage</th><th>Valeur</th></tr><tr><td>Type</td><td>Custom</td></tr><tr><td>Installation</td><td>Plus tard (3e option)</td></tr><tr><td>Système</td><td>Windows 11 x64</td></tr><tr><td>Firmware</td><td>UEFI</td></tr><tr><td>Processeurs</td><td>2 cœurs (valeur proposée)</td></tr><tr><td>RAM</td><td>4 Go</td></tr><tr><td>Réseau</td><td>NAT</td></tr><tr><td>Disque</td><td>NVMe, 64 Go, non préalloué, fichier unique</td></tr></table>
 <div class="resultat">Une VM vierge. La démarrer mène à l'écran du BIOS/UEFI : c'est normal, aucun système n'est installé.</div>
 <p>Presque tout se corrige ensuite dans <code>clic droit &gt; Settings</code> : ajouter un disque, une carte réseau, de la RAM, des processeurs (VM éteinte pour certains changements). L'extension d'un disque n'est pas toujours possible.</p>
-<div class="plustard">Les mêmes choix (processeur, mémoire, disque, réseau, firmware) se retrouvent sur Hyper-V, Proxmox, VirtualBox et ESXi, avec d'autres écrans.</div>
-<div class="exo"><p>1. Pourquoi éviter Easy Install ?<br>2. Votre hôte a 8 Go de RAM : combien donner à la VM Windows 11 ?<br>3. Disque 64 Go non préalloué, VM fraîchement installée : quelle taille réelle ?<br>4. Quelle différence entre le mot de passe demandé par VMware et BitLocker ?</p>
-<details class="corrige"><summary>Corrigé</summary><p>1. Il peut sauter des étapes et rendre la VM instable.<br>2. 4 Go (minimum de Windows 11), il en reste 4 à l'hôte.<br>3. Une dizaine de Go, qui grossira avec l'usage.<br>4. VMware chiffre les fichiers de la VM (nécessaire au TPM virtuel) ; BitLocker chiffre le disque depuis Windows.</p></details></div></section>
+<div class="plustard">Les mêmes choix (processeur, mémoire, disque, réseau, firmware) se retrouvent sur Hyper-V, Proxmox, VirtualBox et ESXi, avec d'autres écrans.</div></section>
 
 <section class="chapitre" id="ch5"><h2>5. Installer Windows 11</h2>
 <div class="flux"><div class="bloc">Image ISO<small>CD virtuel</small></div><div class="fleche">lecteur virtuel</div><div class="bloc">Démarrage de la VM</div><div class="fleche">boot sur le CD</div><div class="bloc">Assistant Windows</div><div class="fleche"></div><div class="bloc">Bureau</div></div>
@@ -113,9 +105,7 @@
 <h3>Dépannage vu en cours</h3>
 <table><tr><th>Symptôme</th><th>Cause probable / action</th></tr><tr><td>Les étapes de l'assistant n'apparaissent pas</td><td>Mode Typical choisi : supprimer la VM et recommencer en Custom, ou corriger dans Settings</td></tr><tr><td>La VM reste sur le BIOS ou boucle sur le réseau</td><td>ISO non montée, cases non cochées, ou touche pressée trop tard</td></tr><tr><td>« Ressources système insuffisantes »</td><td>Trop de VM ouvertes ou trop de RAM attribuée : fermer, réduire</td></tr></table>
 <div class="resultat">Un Windows 11 Professionnel fonctionnel dans une VM.</div>
-<div class="plustard">Préparer des postes clients, monter un labo avec un Windows Server et un domaine AD.</div>
-<div class="exo"><p>1. Qu'est-ce qu'une image ISO ?<br>2. Un client veut intégrer 10 postes à son domaine : quelle édition ?<br>3. La VM affiche le Boot Manager en boucle : trois vérifications.</p>
-<details class="corrige"><summary>Corrigé</summary><p>1. La copie d'un CD/DVD dans un fichier, montée dans le lecteur virtuel.<br>2. Professionnel (ou supérieure), pas Famille.<br>3. ISO sélectionnée ; Connected et Connect at power on cochés ; appui sur une touche à temps, curseur dans la VM.</p></details></div></section>
+<div class="plustard">Préparer des postes clients, monter un labo avec un Windows Server et un domaine AD.</div></section>
 
 <section class="chapitre" id="ch6"><h2>6. Après l'installation : une VM se gère comme une vraie machine</h2>
 <div class="flux"><div class="bloc">Mises à jour</div><div class="fleche"></div><div class="bloc">Renommer la machine<small>au lieu de DESKTOP-xxxx</small></div><div class="fleche"></div><div class="bloc">Installer les logiciels</div><div class="fleche"></div><div class="bloc">Snapshot « base »</div></div>
@@ -123,9 +113,7 @@
 <li>Microsoft publie ses correctifs de sécurité mensuels le <strong>deuxième mardi</strong> de chaque mois (<em>Patch Tuesday</em>).</li>
 <li>Pour un labo d'étudiant, repartir d'une installation neuve environ une fois par an évite d'accumuler les vieilleries.</li></ul>
 <div class="retenir">Installation fraîche &#8800; système à jour. Toujours mettre à jour avant le premier snapshot.</div>
-<div class="plustard">Le cycle surveiller / patcher / protéger est le quotidien d'un administrateur systèmes.</div>
-<div class="exo"><p>1. Remettez dans l'ordre : snapshot, renommer, mettre à jour, installer les logiciels.<br>2. Que signifie EDR dans une démarche de sécurité, et pourquoi sur une VM ?</p>
-<details class="corrige"><summary>Corrigé</summary><p>1. Mettre à jour, renommer, installer, snapshot.<br>2. <em>Endpoint Detection and Response</em> : outil qui détecte et traite les comportements suspects sur un poste. Une VM s'attaque comme une machine physique.</p></details></div></section>
+<div class="plustard">Le cycle surveiller / patcher / protéger est le quotidien d'un administrateur systèmes.</div></section>
 
 <section class="chapitre" id="ch7"><h2>7. Les snapshots (instantanés)</h2>
 <p>Un snapshot fige l'état d'une VM pour pouvoir y revenir : <strong>on casse, on revient en arrière</strong>. Icônes à l'horloge dans la barre d'outils ; <em>Take Snapshot</em>, nom parlant (le premier : <code>base</code>) ; gestionnaire avec la clé à molette.</p>
@@ -144,9 +132,7 @@ rm -rf / --no-preserve-root    # supprimer récursivement tout depuis la racine<
 <li>On peut supprimer un snapshot dans le <em>Snapshot Manager</em> (<code>Delete</code>, ou <em>Delete Snapshot and Children</em>). L'état actuel de la VM n'est pas modifié, mais on ne pourra plus revenir à l'état supprimé. (Précision vérifiée dans la documentation VMware : à l'oral, la suppression avait été donnée comme probablement impossible.)</li></ul>
 <div class="retenir">Snapshot avant toute manipulation risquée. Peu nombreux, bien nommés, jamais à la place d'une sauvegarde.</div>
 <div class="resultat">Un environnement qu'on peut casser sans conséquence : idéal pour apprendre.</div>
-<div class="plustard">Tester une mise à jour avant production, analyser un logiciel suspect en environnement isolé, préparer un TP.</div>
-<div class="exo"><p>1. Expliquez chaque partie de <code>rm -rf /</code>.<br>2. Vous avez 8 snapshots et une VM lente : que faire ?<br>3. Le disque de l'hôte meurt : le snapshot vous sauve-t-il ?</p>
-<details class="corrige"><summary>Corrigé</summary><p>1. <code>rm</code> supprime, <code>-r</code> récursivement, <code>-f</code> sans demander, <code>/</code> depuis la racine.<br>2. Supprimer les inutiles dans le Snapshot Manager.<br>3. Non : il est sur le même disque. Il faut une sauvegarde ailleurs.</p></details></div></section>
+<div class="plustard">Tester une mise à jour avant production, analyser un logiciel suspect en environnement isolé, préparer un TP.</div></section>
 
 <section class="chapitre" id="ch8"><h2>8. Évaluation à rendre</h2>
 <p>Formations en ligne ; <strong>deux notes</strong> prévues (2e et 3e trimestre).</p>
@@ -166,10 +152,29 @@ rm -rf / --no-preserve-root    # supprimer récursivement tout depuis la racine<
 <div class="projet"><h3>Projet B : plan de reprise avec snapshots et sauvegardes</h3><p><strong>But :</strong> prouver qu'on sait réparer.</p><ol><li>VM Debian avec un petit service web et des données.</li><li>Snapshot « base », puis sauvegarde du dossier de la VM sur un autre support.</li><li>Provoquer trois pannes (service supprimé, fichier de configuration cassé, système détruit).</li><li>Restaurer, chronométrer, comparer snapshot et sauvegarde.</li></ol><p><strong>Livrables :</strong> tableau des temps de reprise, procédure, recommandations à un client.</p></div>
 <div class="projet"><h3>Projet C : comparer deux hyperviseurs</h3><p><strong>But :</strong> choisir avec des mesures entre un type 2 (VMware Workstation ou VirtualBox) et un type 1 (Proxmox sur une machine dédiée).</p><ol><li>Installer la même VM sur les deux.</li><li>Mesurer temps de démarrage, copie d'un gros fichier, nombre de VM simultanées.</li><li>Convertir ou migrer une VM de l'un vers l'autre.</li></ol><p><strong>Livrables :</strong> mesures, coût, recommandation argumentée pour une TPE.</p></div></section>
 
-<section class="chapitre" id="ch10"><h2>10. Révision générale</h2>
-<div class="flux"><div class="bloc">Hyperviseur<small>type 1 ou 2</small></div><div class="fleche"></div><div class="bloc">Créer la VM<small>Custom, TPM, NAT</small></div><div class="fleche"></div><div class="bloc">Installer<small>ISO, Windows Pro</small></div><div class="fleche"></div><div class="bloc">Entretenir<small>mises à jour, sécurité</small></div><div class="fleche"></div><div class="bloc">Protéger<small>snapshot et sauvegarde</small></div></div>
-<div class="exo"><p>1. Différence entre hôte et invité ?<br>2. Quels sont les trois prérequis de Windows 11 cités ?<br>3. Que fait le mode NAT ?<br>4. Quel fichier faut-il surtout ne pas perdre ?<br>5. Pourquoi limiter les snapshots ?<br>6. Quel mardi sortent les correctifs Microsoft ?</p>
-<details class="corrige"><summary>Corrigé</summary><p>1. Hôte : machine réelle ; invité : système de la VM.<br>2. 4 Go de RAM, 64 Go, TPM 2.0.<br>3. VMware joue le routeur : la VM sort sur le réseau avec l'adresse de l'hôte.<br>4. Le <code>.vmdk</code> (et le mot de passe si la VM est chiffrée).<br>5. Place disque et lenteur.<br>6. Le deuxième du mois.</p></details></div>
+<section class="chapitre" id="ch10"><h2>10. Fiche de révision</h2>
+<table><tr><th>Notion</th><th>À savoir</th></tr>
+<tr><td>Machine virtuelle</td><td>Ordinateur simulé par logiciel. Hôte = machine réelle ; invité = système de la VM</td></tr>
+<tr><td>Intérêts</td><td>Moins de machines, serveurs mieux utilisés (15 à 20 % sinon), économies d'énergie et de maintenance, sécurité si bien gérée</td></tr>
+<tr><td>Hyperviseur type 1</td><td>Sur le matériel : ESXi, Proxmox, Hyper-V, Xen. Performant, stable, production</td></tr>
+<tr><td>Hyperviseur type 2</td><td>Sur un système hôte : VMware Workstation, VirtualBox. Performances en retrait, poste de travail</td></tr>
+<tr><td>P2V</td><td>Physical-to-Virtual : convertir une machine physique en VM</td></tr>
+<tr><td>Docker</td><td>Conteneurs, open source, 2013. Pas de données persistantes dans un conteneur</td></tr>
+<tr><td>Fichiers</td><td><code>.vmx</code> configuration, <code>.vmdk</code> disque, <code>.nvram</code> BIOS/UEFI, <code>.vmem</code> mémoire, <code>.vmss</code> pause, <code>.vmsd</code>/<code>.vmsn</code> snapshots</td></tr>
+<tr><td>Transfert</td><td>VM éteinte, copier tout le dossier, ouvrir le <code>.vmx</code>, garder le mot de passe</td></tr>
+<tr><td>Pause / arrêt</td><td>Pause : état enregistré, plus de disque, reprise immédiate. Arrêt : préférable pour transférer</td></tr>
+<tr><td>Création</td><td>Custom, installer le système plus tard (pas d'Easy Install), UEFI, 2 cœurs, 4 Go, NAT, NVMe 64 Go non préalloué, fichier unique</td></tr>
+<tr><td>TPM</td><td>Puce de sécurité (TPM 2.0 exigé par Windows 11). TPM virtuel = VM chiffrée par mot de passe</td></tr>
+<tr><td>BitLocker</td><td>Chiffrement du disque par Windows, appuyé sur le TPM : disque volé illisible</td></tr>
+<tr><td>NAT</td><td>VMware joue le routeur ; la VM sort avec l'adresse de l'hôte</td></tr>
+<tr><td>Windows 11</td><td>Minimum 4 Go de RAM, 64 Go, TPM 2.0. Seul le Pro (ou supérieur) rejoint un domaine AD, pas Famille. Édition N : sans multimédia Windows</td></tr>
+<tr><td>Installation</td><td>Monter l'ISO (Connected, Connect at power on), booter sur le CD, appuyer vite sur une touche</td></tr>
+<tr><td>Raccourcis</td><td><code>Ctrl+G</code> entrer dans la VM, <code>Ctrl+Alt</code> en sortir, <code>Ctrl+Alt+Entrée</code> plein écran, <code>Ctrl+R</code> redémarrer l'invité</td></tr>
+<tr><td>Après installation</td><td>Mettre à jour, renommer, installer, snapshot. Surveiller, patcher, protéger (antivirus, EDR)</td></tr>
+<tr><td>Patch Tuesday</td><td>2e mardi du mois</td></tr>
+<tr><td>Snapshot</td><td>Point de retour rapide. 3 maximum conseillés (place, lenteur). Supprimable. Ne remplace pas une sauvegarde</td></tr>
+<tr><td><code>rm -rf /</code></td><td>Supprime récursivement et de force depuis la racine (avec <code>--no-preserve-root</code>). VM de test uniquement</td></tr>
+<tr><td>Wiper</td><td>Logiciel malveillant qui efface les systèmes</td></tr></table>
 <h3>Sources de vérification (consultées le 03/12/2026)</h3>
 <ul><li><a href="https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/25H2/using-vmware-workstation-pro/creating-virtual-machines-in-workstation-user-guide/virtual-machine-files.html">VMware : fichiers d'une machine virtuelle</a></li>
 <li><a href="https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H1/using-vmware-workstation-pro/using-virtual-machines-in-workstation-pro-user-guide/taking-snapshots-of-virtual-machines/delete-a-snapshot.html">VMware : supprimer un snapshot</a></li>
