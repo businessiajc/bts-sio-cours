@@ -316,7 +316,7 @@ def accueil_html(cours, rubriques, couleurs):
     attente = [c for c in cours if any(f == "evaluation.html" for f, _, _ in c["volets"])]
     if attente:
         limites = [echeance(c) for c in attente]
-        rendre = f'<section class="h-bloc"{attr(max(limites) if all(limites) else "")}><div class="wrap"><a class="rendre" href="evaluations.html"><span class="rond">{ico("formations")}</span><div><b>Évaluation à rendre</b><small>{e(" · ".join(sorted({c["matiere"] for c in attente})))} : la consigne, la notation et la date limite.</small></div><span class="go">Voir la consigne →</span></a></div></section>'
+        rendre = f'<section class="h-bloc"{attr(max(limites) if all(limites) else "")}><div class="wrap"><a class="rendre" href="evaluations.html"><span class="rond">{ico("formations")}</span><div><b>À rendre et contrôles</b><small>{e(" · ".join(sorted({c["matiere"] for c in attente})))} : les consignes et les dates.</small></div><span class="go">Voir →</span></a></div></section>'
     mats = ""
     for nom, i, k, desc in MATIERES:
         n = sum(1 for c in cours if c["matiere"] == nom)
@@ -421,7 +421,8 @@ def volet_html(cours, volet, libelle):
         url, k = f'cours/{c["dossier"].name}/{volet}', style_matiere(c["matiere"])[1]
         points = "".join(f'<li><a href="{url}#{i}"><i>{n}</i>{re.sub(r"^[0-9]+[.] *", "", t)}</a></li>' for n, (i, t, _) in enumerate(sections(corps), 1))
         limite = echeance(c)
-        quand = f"<span>Avant le {fr(limite)}</span>" if limite else ""
+        libre = re.search(r'data-quand="([^"]+)"', corps)
+        quand = f"<span>{libre[1]}</span>" if libre else f"<span>Avant le {fr(limite)}</span>" if limite else ""
         s += f'<article class="fiche {k}"{attr(limite)}><div class="etiquettes">{quand}<span>{e(c["matiere"])}</span></div><h3>{e(c["titre"])}</h3><ol class="chaps">{points}</ol><div class="actions"><a class="h-btn plein" href="{url}">{libelle}</a><a class="h-btn creux" href="cours/{c["dossier"].name}/index.html">Revoir le cours</a></div></article>'
     return f'<div class="wrap liste">{s or "<p>Rien pour le moment.</p>"}</div>'
 

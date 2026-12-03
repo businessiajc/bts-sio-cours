@@ -1,0 +1,89 @@
+<section class="chapitre" id="ch1"><h2>1. Rappel : la division euclidienne</h2><p class="essentiel">Diviser a par b, c'est trouver un quotient q et un reste r positif et plus petit que la valeur absolue de b.</p>
+<div class="flux"><div class="bloc">a = b × q + r<small>avec 0 ≤ r &lt; |b|</small></div></div>
+<table><tr><th>Division</th><th>Quotient</th><th>Reste</th><th>Vérification</th></tr>
+<tr><td>−47 par −11</td><td>5</td><td>8</td><td>(−11) × 5 + 8 = −47, et 8 &lt; 11</td></tr>
+<tr><td>−236 par 26</td><td>−10</td><td>24</td><td>26 × (−10) + 24 = −236, et 24 &lt; 26</td></tr></table>
+<div class="retenir">Le reste n'est <strong>jamais négatif</strong>, même quand a ou b le sont.</div>
+<h3>Place dans le chapitre</h3>
+<div class="flux"><div class="bloc">Division euclidienne</div><div class="fleche"></div><div class="bloc">Nombres premiers</div><div class="fleche"></div><div class="bloc">PGCD</div><div class="fleche"></div><div class="bloc">Congruences<small>à venir</small></div></div>
+<div class="plustard">Ces notions servent au <strong>chiffrement et déchiffrement</strong> des données.</div></section>
+
+<section class="chapitre" id="ch2"><h2>2. Les nombres premiers</h2><p class="essentiel">Un nombre premier est un entier naturel qui a exactement deux diviseurs : 1 et lui-même.</p>
+<p>ℕ désigne l'ensemble des entiers naturels. Le nombre 1 n'est pas premier : il n'a qu'un seul diviseur.</p>
+<p><strong>Les 15 premiers nombres premiers :</strong> 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47.</p>
+<h3>Critères de divisibilité</h3>
+<table><tr><th>Divisible par</th><th>Si</th></tr><tr><td>2</td><td>le dernier chiffre est pair (0, 2, 4, 6, 8)</td></tr><tr><td>3</td><td>la somme des chiffres est divisible par 3</td></tr><tr><td>5</td><td>le nombre finit par 0 ou 5</td></tr></table>
+<h3>Méthode : n est-il premier ?</h3>
+<div class="flux"><div class="bloc">Calculer √n</div><div class="fleche"></div><div class="bloc">Tester les nombres premiers ≤ √n<small>dans l'ordre : 2, 3, 5, 7…</small></div><div class="fleche"></div><div class="bloc">Une division exacte ?<small>oui : pas premier · aucune : premier</small></div></div>
+<table><tr><th>n</th><th>√n</th><th>Résultat</th></tr>
+<tr><td>2022</td><td>inutile</td><td>Pair : divisible par 2 (et par 3). <strong>Pas premier</strong></td></tr>
+<tr><td>2023</td><td>≈ 44,98</td><td>2, 3, 5 non ; 2023 = 7 × 289. <strong>Pas premier</strong></td></tr>
+<tr><td>2867</td><td>≈ 53,54</td><td>Aucun avant 47 ; 2867 = 47 × 61. <strong>Pas premier</strong></td></tr></table>
+<div class="retenir">On s'arrête <strong>au premier diviseur trouvé</strong>. On ne conclut « premier » qu'après avoir testé tous les nombres premiers jusqu'à √n.</div>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">Tout nombre qui finit par 7 est-il premier ?</p><p>Non : 27 finit par 7 et il est divisible par 3.</p></div>
+<div class="question"><p class="q">Et si aucune des divisions ne donne un résultat entier ?</p><p>Alors le nombre est premier : il n'est divisible que par 1 et par lui-même.</p></div>
+<div class="question"><p class="q">On ne teste que des nombres premiers : et si le nombre est divisible par 8 ?</p><p>S'il est divisible par 8 ou par 4, il l'est forcément par 2 : le test par 2 le détecte. Tout nombre entier se décompose en nombres premiers.</p></div>
+</section>
+
+<section class="chapitre" id="ch3"><h2>3. Décomposer en facteurs premiers</h2><p class="essentiel">On divise successivement par les nombres premiers, du plus petit au plus grand, jusqu'à obtenir 1.</p>
+<div class="flux"><div class="bloc">Tester 2</div><div class="fleche">ça passe ?</div><div class="bloc">Diviser et recommencer avec 2</div><div class="fleche">sinon</div><div class="bloc">Passer à 3, 5, 7…</div></div>
+<h3>210 = 2 × 3 × 5 × 7</h3>
+<table><tr><th>Nombre à diviser</th><th>Diviseur premier</th></tr><tr><td>210</td><td>2</td></tr><tr><td>105</td><td>3</td></tr><tr><td>35</td><td>5</td></tr><tr><td>7</td><td>7</td></tr><tr><td>1</td><td>terminé</td></tr></table>
+<h3>2023 = 7 × 17²</h3>
+<p>Après avoir écarté 2, 3 et 5 : 2023 = 7 × 289, et 289 est le carré de 17.</p>
+<h3>840 = 2³ × 3 × 5 × 7</h3>
+<table><tr><th>Nombre à diviser</th><th>Diviseur premier</th></tr><tr><td>840</td><td>2</td></tr><tr><td>420</td><td>2</td></tr><tr><td>210</td><td>2</td></tr><tr><td>105</td><td>3</td></tr><tr><td>35</td><td>5</td></tr><tr><td>7</td><td>7</td></tr><tr><td>1</td><td>terminé</td></tr></table>
+<h3>1188 = 2² × 3³ × 11</h3>
+<table><tr><th>Nombre à diviser</th><th>Diviseur premier</th></tr><tr><td>1188</td><td>2</td></tr><tr><td>594</td><td>2</td></tr><tr><td>297</td><td>3</td></tr><tr><td>99</td><td>3</td></tr><tr><td>33</td><td>3</td></tr><tr><td>11</td><td>11</td></tr><tr><td>1</td><td>terminé</td></tr></table>
+<div class="retenir">Toujours repartir du plus petit diviseur premier. Un facteur répété s'écrit avec une puissance.</div></section>
+
+<section class="chapitre" id="ch4"><h2>4. Trouver tous les diviseurs d'un nombre</h2><p class="essentiel">On décompose, on construit un arbre avec toutes les puissances, et chaque feuille donne un diviseur.</p>
+<div class="flux"><div class="bloc">Décomposer</div><div class="fleche"></div><div class="bloc">Un niveau par facteur<small>puissances de 0 à l'exposant</small></div><div class="fleche"></div><div class="bloc">Multiplier le long de chaque branche</div></div>
+<h3>Exemple : 84 = 2² × 3 × 7</h3>
+<figure><img src="img/arbre-84.svg" alt="Arbre des 12 diviseurs de 84"><figcaption>Chaque feuille, à droite, est le produit des puissances rencontrées sur sa branche.</figcaption></figure>
+<div class="retenir"><strong>Nombre de diviseurs</strong> = on ajoute 1 à chaque exposant, puis on multiplie. Pour 84 : (2+1) × (1+1) × (1+1) = <strong>12</strong>.</div>
+<h3>Exemple : 5733 = 3² × 7² × 13</h3>
+<p>Nombre de diviseurs : 3 × 3 × 2 = <strong>18</strong>. L'arbre a trois niveaux : 3 branches pour 3, puis 3 sous-branches pour 7, puis 2 pour 13.</p>
+<p><strong>Les 18 diviseurs :</strong> 1, 3, 7, 9, 13, 21, 39, 49, 63, 91, 117, 147, 273, 441, 637, 819, 1911, 5733.</p>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">À quoi sert vraiment l'arbre ?</p><p>À obtenir la liste complète des diviseurs sans en oublier : il parcourt toutes les combinaisons possibles des facteurs premiers.</p></div>
+<div class="question"><p class="q">Si l'exercice demande chaque diviseur, faut-il écrire toutes les branches ? C'est long.</p><p>Oui. C'est un peu fastidieux et demande de la rigueur, mais la logique doit être maîtrisée. On vérifie le total avec la formule.</p></div>
+</section>
+
+<section class="chapitre" id="ch5"><h2>5. Le PGCD</h2><p class="essentiel">Le PGCD de deux entiers naturels non nuls est le plus grand entier qui les divise tous les deux sans reste.</p>
+<div class="flux"><div class="bloc">Décomposer les deux nombres</div><div class="fleche"></div><div class="bloc">Garder les facteurs communs<small>avec le plus petit exposant</small></div><div class="fleche"></div><div class="bloc">Les multiplier</div></div>
+<table><tr><th>Nombres</th><th>Décompositions</th><th>PGCD</th></tr>
+<tr><td>306 et 756</td><td>2 × 3² × 17<br>2² × 3³ × 7</td><td>2 × 3² = <strong>18</strong></td></tr>
+<tr><td>2205 et 1890</td><td>3² × 5 × 7²<br>2 × 3³ × 5 × 7</td><td>3² × 5 × 7 = <strong>315</strong></td></tr>
+<tr><td>1080 et 378</td><td>2³ × 3³ × 5<br>2 × 3³ × 7</td><td>2 × 3³ = <strong>54</strong></td></tr></table>
+<div class="retenir">Vérification : chacun des deux nombres divisé par le PGCD doit tomber juste. Exemple : 2205 ÷ 315 = 7 et 1890 ÷ 315 = 6.</div>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">Le PGCD, est-ce la liste des chiffres communs aux deux nombres ?</p><p>Non. C'est le <strong>plus grand diviseur commun</strong> : le produit de tous les facteurs premiers communs aux deux décompositions. 2205 et 1890 sont aussi divisibles par 9 ou 35, mais 315 est le plus grand.</p></div>
+<div class="question"><p class="q">Pour 1080 et 378, garde-t-on 2³ ou 2 ?</p><p>2 seulement : on prend le plus petit exposant, car seul 2¹ est commun aux deux. Pour 3, les deux ont 3³ : on le garde.</p></div>
+</section>
+
+<section class="chapitre" id="ch6"><h2>6. L'algorithme des différences</h2><p class="essentiel">On remplace le plus grand nombre par la différence des deux, jusqu'à obtenir deux nombres égaux : c'est le PGCD.</p>
+<div class="flux"><div class="bloc">PGCD(m ; n) = PGCD(m − n ; n)<small>avec m &gt; n</small></div></div>
+<p>PGCD(24 ; 18) = PGCD(6 ; 18) = PGCD(12 ; 6) = PGCD(6 ; 6) = <strong>6</strong></p>
+<p>PGCD(2205 ; 1890) = PGCD(315 ; 1890) = PGCD(1575 ; 315) = PGCD(1260 ; 315) = PGCD(945 ; 315) = PGCD(630 ; 315) = PGCD(315 ; 315) = <strong>315</strong></p>
+<p>PGCD(756 ; 306) = PGCD(450 ; 306) = PGCD(144 ; 306) = PGCD(162 ; 144) = PGCD(18 ; 144) = PGCD(126 ; 18) = PGCD(108 ; 18) = PGCD(90 ; 18) = PGCD(72 ; 18) = PGCD(54 ; 18) = PGCD(36 ; 18) = PGCD(18 ; 18) = <strong>18</strong></p>
+<div class="retenir">À chaque étape, on soustrait le <strong>plus petit au plus grand</strong>. La décomposition en facteurs premiers reste à savoir faire : elle peut être demandée à l'examen.</div>
+<div class="plustard">La suite annoncée : d'autres techniques de calcul du PGCD (dont l'algorithme d'Euclide, présent dans le support), puis les congruences.</div>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">Peut-on trouver le PGCD par soustractions successives, comme appris auparavant ?</p><p>Oui, c'est l'algorithme des différences. La technique est vue à la suite du chapitre ; il faut savoir aussi passer par la décomposition.</p></div>
+<div class="question"><p class="q">Peut-on revoir l'arborescence ?</p><p>Prévu au tableau à la séance suivante, avec de petits exercices : c'est la pratique qui fait assimiler.</p></div>
+</section>
+
+<section class="chapitre" id="ch7"><h2>7. Fiche de révision</h2><p class="essentiel">Toute la séance en un tableau, à relire avant l'épreuve.</p>
+<table><tr><th>Notion</th><th>À savoir</th></tr>
+<tr><td>Division euclidienne</td><td>a = b × q + r avec 0 ≤ r &lt; |b|</td></tr>
+<tr><td>Nombre premier</td><td>Exactement deux diviseurs : 1 et lui-même. 1 n'est pas premier</td></tr>
+<tr><td>Test de primalité</td><td>Essayer les nombres premiers jusqu'à √n</td></tr>
+<tr><td>Divisibilité par 2, 3, 5</td><td>Dernier chiffre pair · somme des chiffres divisible par 3 · finit par 0 ou 5</td></tr>
+<tr><td>Décomposition en facteurs premiers</td><td>Diviser par 2, 3, 5, 7… dans l'ordre jusqu'à 1</td></tr>
+<tr><td>Nombre de diviseurs</td><td>Produit des (exposant + 1)</td></tr>
+<tr><td>Liste des diviseurs</td><td>Arbre : un niveau par facteur, puissances de 0 à l'exposant, produit par branche</td></tr>
+<tr><td>PGCD par décomposition</td><td>Facteurs communs, plus petit exposant</td></tr>
+<tr><td>Algorithme des différences</td><td>PGCD(m ; n) = PGCD(m − n ; n) jusqu'à égalité</td></tr></table>
+<p class="meta">Tous les résultats numériques de cette fiche ont été recalculés par programme le 03/12/2026.</p></section>
