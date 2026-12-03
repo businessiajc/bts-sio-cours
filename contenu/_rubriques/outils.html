@@ -1,0 +1,38 @@
+<section class="chapitre" id="virtualisation"><h2>Virtualisation</h2>
+<p class="meta">Évoqué le 03/12/2026 · Système et réseaux</p>
+<table><tr><th>Outil</th><th>À quoi il sert</th></tr>
+<tr><td><a href="https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion">VMware Workstation Pro</a></td><td>Hyperviseur de type 2 utilisé en cours. <strong>Gratuit</strong> pour un usage personnel, éducatif et commercial depuis le 11/11/2024 (<a href="https://knowledge.broadcom.com/external/article/368667/download-and-license-vmware-desktop-hype.html">Broadcom</a>)</td></tr>
+<tr><td><a href="https://www.virtualbox.org/">VirtualBox</a></td><td>Autre hyperviseur de type 2</td></tr>
+<tr><td><a href="https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/about/">Hyper-V</a></td><td>Hyperviseur de Microsoft</td></tr>
+<tr><td><a href="https://www.proxmox.com/en/">Proxmox VE</a></td><td>Plateforme de virtualisation de type 1</td></tr>
+<tr><td>VMware ESXi (vSphere)</td><td>Hyperviseur de type 1 d'entreprise</td></tr>
+<tr><td><a href="https://xenproject.org/">Xen</a></td><td>Hyperviseur de type 1 open source</td></tr>
+<tr><td>VMware vCenter Converter</td><td>Conversion d'une machine physique en VM (P2V)</td></tr>
+<tr><td><a href="https://docs.docker.com/compose/">Docker et Docker Compose</a></td><td>Conteneurs ; Compose décrit plusieurs conteneurs dans un fichier. Installé sur la VM Debian de démonstration</td></tr></table></section>
+
+<section class="chapitre" id="ia"><h2>IA : transcrire un cours ou une vidéo de formation</h2>
+<p class="meta">Discussion du 03/12/2026</p>
+<table><tr><th>Solution</th><th>Ce qu'il faut savoir</th></tr>
+<tr><td>Sites de transcription en ligne basés sur Whisper</td><td>Essayés en cours : l'offre gratuite est limitée</td></tr>
+<tr><td><a href="https://github.com/openai/whisper">Whisper</a> installé sur son PC</td><td>Code et modèles publiés sous licence MIT : pas de quota. Il faut une machine assez puissante (carte graphique conseillée), et les fichiers restent chez soi</td></tr>
+<tr><td>Agent IA équipé d'outils</td><td>Enchaîne transcription, captures de la vidéo et rédaction d'une fiche : c'est ainsi que ce site est construit</td></tr></table>
+<div class="retenir">Avant d'enregistrer ou d'envoyer un cours à un service en ligne : demander l'accord de ceux qu'on enregistre.</div></section>
+
+<section class="chapitre" id="ecran"><h2>Aperçus sur le poste de démonstration</h2>
+<p class="meta">Visibles à l'écran le 03/12/2026, non commentés en cours : à découvrir.</p>
+<h3>Réseau et administration</h3>
+<table><tr><th>Outil</th><th>Usage</th></tr>
+<tr><td><a href="https://www.gns3.com/">GNS3</a></td><td>Simuler des réseaux complets avec de vraies images système</td></tr>
+<tr><td><a href="https://www.netacad.com/cisco-packet-tracer">Cisco Packet Tracer</a></td><td>Simulateur de réseaux pour apprendre</td></tr>
+<tr><td><a href="https://www.wireshark.org/">Wireshark</a></td><td>Capturer et analyser le trafic réseau</td></tr>
+<tr><td><a href="https://nmap.org/">Nmap</a></td><td>Découvrir les machines et les ports ouverts d'un réseau</td></tr>
+<tr><td><a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/">PuTTY</a></td><td>Connexion à distance (SSH, port série)</td></tr>
+<tr><td><a href="https://winscp.net/">WinSCP</a></td><td>Transfert de fichiers sécurisé</td></tr>
+<tr><td><a href="https://keepass.info/">KeePass</a></td><td>Gestionnaire de mots de passe</td></tr></table>
+<h3>Cybersécurité</h3>
+<table><tr><th>Outil</th><th>Usage</th></tr>
+<tr><td><a href="https://remnux.org/">REMnux</a></td><td>Linux dédié à l'analyse de logiciels malveillants</td></tr>
+<tr><td><a href="https://github.com/mandiant/commando-vm">Commando VM</a></td><td>Environnement Windows orienté tests d'intrusion</td></tr>
+<tr><td><a href="https://github.com/digininja/DVWA">DVWA</a></td><td>Application web volontairement vulnérable, pour s'entraîner</td></tr>
+<tr><td><a href="https://www.sleuthkit.org/autopsy/">Autopsy</a></td><td>Analyse forensique d'un disque</td></tr></table>
+<div class="retenir">Ces outils d'attaque ne s'utilisent que sur ses propres machines ou avec une autorisation écrite.</div></section>
