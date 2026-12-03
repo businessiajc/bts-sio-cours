@@ -1,4 +1,4 @@
-<section class="chapitre" id="ch1"><h2>1. Pourquoi virtualiser</h2>
+<section class="chapitre" id="ch1"><h2>1. Pourquoi virtualiser</h2><p class="essentiel">Un seul ordinateur puissant peut en faire tourner plusieurs : moins de matériel, moins de coûts.</p>
 <p>Une <strong>machine virtuelle (VM)</strong> est un ordinateur complet simulé par logiciel : processeur, mémoire, disque, carte réseau, BIOS. Elle tourne sur une machine réelle, appelée <strong>hôte</strong> ; le système installé dans la VM est l'<strong>invité</strong>.</p>
 <div class="flux"><div class="bloc">Avant<small>1 application = 1 serveur physique</small></div><div class="fleche">virtualisation</div><div class="bloc">Après<small>1 serveur physique = plusieurs VM, 1 rôle par VM</small></div></div>
 <table><tr><th>Le schéma « une application = un serveur »</th><th>Ce que la virtualisation apporte</th></tr>
@@ -11,7 +11,7 @@
 <div class="retenir">Hôte = la machine réelle. Invité = le système dans la VM. Un serveur unique = un point de panne unique.</div>
 <div class="plustard">Dimensionner une infrastructure, justifier un devis, regrouper des serveurs en entreprise.</div></section>
 
-<section class="chapitre" id="ch2"><h2>2. Les hyperviseurs</h2>
+<section class="chapitre" id="ch2"><h2>2. Les hyperviseurs</h2><p class="essentiel">L'hyperviseur est le chef d'orchestre des VM : posé sur le matériel (type 1) ou sur Windows/Linux (type 2).</p>
 <p>L'<strong>hyperviseur</strong> est le logiciel qui crée les VM et leur partage le matériel.</p>
 <h3>Type 1 : directement sur le matériel</h3>
 <div class="flux vertical"><div class="bloc">VM 1 &nbsp;|&nbsp; VM 2 &nbsp;|&nbsp; VM 3<small>systèmes invités</small></div><div class="fleche"></div><div class="bloc">Hyperviseur<small>VMware ESXi (vSphere), Proxmox, Hyper-V, Xen</small></div><div class="fleche"></div><div class="bloc">Matériel</div></div>
@@ -25,7 +25,7 @@
 <div class="retenir">Type 1 = sur le matériel (production). Type 2 = sur un système d'exploitation (poste de travail, formation).</div>
 <div class="plustard">Choisir l'hyperviseur d'une salle serveur ou d'un laboratoire personnel ; migrer un vieux serveur en VM (P2V).</div></section>
 
-<section class="chapitre" id="ch3"><h2>3. Une VM, ce sont des fichiers</h2>
+<section class="chapitre" id="ch3"><h2>3. Une VM, ce sont des fichiers</h2><p class="essentiel">Une machine virtuelle est un dossier : on peut le copier et l'emporter ailleurs.</p>
 <p>Chaque VM tient dans un dossier. On peut le copier sur un disque externe ou un stockage en ligne, travailler en cours puis continuer chez soi, ou confier toutes les VM d'un projet de groupe au poste le plus puissant.</p>
 <figure><img src="img/fichiers-vm.jpg" alt="Liste des fichiers d'une VM Windows 11"><figcaption>Dossier d'une VM Windows 11 : le disque virtuel .vmdk pèse ici 8,26 Go.</figcaption></figure>
 <table><tr><th>Fichier</th><th>Contenu</th></tr>
@@ -47,7 +47,7 @@
 <div class="retenir">Copier le dossier entier, VM éteinte. Garder le mot de passe de chiffrement avec soi, dans un gestionnaire de mots de passe.</div>
 <div class="plustard">Livrer un environnement prêt à l'emploi, sauvegarder un serveur virtuel, partager un TP.</div></section>
 
-<section class="chapitre" id="ch4"><h2>4. Créer la machine virtuelle (VMware Workstation Pro 17)</h2>
+<section class="chapitre" id="ch4"><h2>4. Créer la machine virtuelle (VMware Workstation Pro 17)</h2><p class="essentiel">On assemble d'abord un PC virtuel vide, avec les bons réglages.</p>
 <p><strong>Créer</strong> la VM revient à assembler un PC vide. <strong>Installer</strong> le système vient ensuite (chapitre 5). Menu <code>File &gt; New Virtual Machine</code>.</p>
 <h3>1. Mode Custom</h3>
 <figure><img src="img/assistant-custom.jpg" alt="Choix Custom"><figcaption>Toujours choisir Custom : toutes les options restent visibles.</figcaption></figure>
@@ -84,7 +84,7 @@
 <p>Presque tout se corrige ensuite dans <code>clic droit &gt; Settings</code> : ajouter un disque, une carte réseau, de la RAM, des processeurs (VM éteinte pour certains changements). L'extension d'un disque n'est pas toujours possible.</p>
 <div class="plustard">Les mêmes choix (processeur, mémoire, disque, réseau, firmware) se retrouvent sur Hyper-V, Proxmox, VirtualBox et ESXi, avec d'autres écrans.</div></section>
 
-<section class="chapitre" id="ch5"><h2>5. Installer Windows 11</h2>
+<section class="chapitre" id="ch5"><h2>5. Installer Windows 11</h2><p class="essentiel">On insère un CD virtuel (l'image ISO) et on installe Windows comme sur un vrai PC.</p>
 <div class="flux"><div class="bloc">Image ISO<small>CD virtuel</small></div><div class="fleche">lecteur virtuel</div><div class="bloc">Démarrage de la VM</div><div class="fleche">boot sur le CD</div><div class="bloc">Assistant Windows</div><div class="fleche"></div><div class="bloc">Bureau</div></div>
 <h3>Monter l'ISO</h3>
 <p><code>Clic droit sur la VM &gt; Settings &gt; CD/DVD</code> : cocher <strong>Connected</strong> et <strong>Connect at power on</strong>, choisir <strong>Use ISO image file</strong>, parcourir jusqu'à l'ISO.</p>
@@ -107,7 +107,7 @@
 <div class="resultat">Un Windows 11 Professionnel fonctionnel dans une VM.</div>
 <div class="plustard">Préparer des postes clients, monter un labo avec un Windows Server et un domaine AD.</div></section>
 
-<section class="chapitre" id="ch6"><h2>6. Après l'installation : une VM se gère comme une vraie machine</h2>
+<section class="chapitre" id="ch6"><h2>6. Après l'installation : une VM se gère comme une vraie machine</h2><p class="essentiel">Une VM se met à jour et se protège exactement comme un ordinateur réel.</p>
 <div class="flux"><div class="bloc">Mises à jour</div><div class="fleche"></div><div class="bloc">Renommer la machine<small>au lieu de DESKTOP-xxxx</small></div><div class="fleche"></div><div class="bloc">Installer les logiciels</div><div class="fleche"></div><div class="bloc">Snapshot « base »</div></div>
 <ul><li>En production : <strong>surveiller, mettre à jour, corriger (patcher), protéger</strong> (antivirus, EDR). Virtuel ne veut pas dire négligeable.</li>
 <li>Microsoft publie ses correctifs de sécurité mensuels le <strong>deuxième mardi</strong> de chaque mois (<em>Patch Tuesday</em>).</li>
@@ -115,7 +115,7 @@
 <div class="retenir">Installation fraîche &#8800; système à jour. Toujours mettre à jour avant le premier snapshot.</div>
 <div class="plustard">Le cycle surveiller / patcher / protéger est le quotidien d'un administrateur systèmes.</div></section>
 
-<section class="chapitre" id="ch7"><h2>7. Les snapshots (instantanés)</h2>
+<section class="chapitre" id="ch7"><h2>7. Les snapshots (instantanés)</h2><p class="essentiel">Un snapshot est un bouton « retour en arrière » : à prendre avant de tenter quelque chose de risqué.</p>
 <p>Un snapshot fige l'état d'une VM pour pouvoir y revenir : <strong>on casse, on revient en arrière</strong>. Icônes à l'horloge dans la barre d'outils ; <em>Take Snapshot</em>, nom parlant (le premier : <code>base</code>) ; gestionnaire avec la clé à molette.</p>
 <figure><img src="img/snapshots.jpg" alt="Snapshot Manager"><figcaption>Snapshot Manager : une chaîne « base avec Docker Compose » &rarr; « SSH » &rarr; « DVWA » &rarr; état actuel.</figcaption></figure>
 <div class="flux"><div class="bloc">base<small>système propre</small></div><div class="fleche">manipulations</div><div class="bloc">état cassé</div><div class="fleche">Revert</div><div class="bloc">base retrouvée<small>quelques minutes</small></div></div>
@@ -134,7 +134,7 @@ rm -rf / --no-preserve-root    # supprimer récursivement tout depuis la racine<
 <div class="resultat">Un environnement qu'on peut casser sans conséquence : idéal pour apprendre.</div>
 <div class="plustard">Tester une mise à jour avant production, analyser un logiciel suspect en environnement isolé, préparer un TP.</div></section>
 
-<section class="chapitre" id="ch8"><h2>8. Fiche de révision</h2>
+<section class="chapitre" id="ch8"><h2>8. Fiche de révision</h2><p class="essentiel">Tout le cours en un tableau, à relire la veille de l'épreuve.</p>
 <table><tr><th>Notion</th><th>À savoir</th></tr>
 <tr><td>Machine virtuelle</td><td>Ordinateur simulé par logiciel. Hôte = machine réelle ; invité = système de la VM</td></tr>
 <tr><td>Intérêts</td><td>Moins de machines, serveurs mieux utilisés (15 à 20 % sinon), économies d'énergie et de maintenance, sécurité si bien gérée</td></tr>
