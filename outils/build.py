@@ -60,7 +60,6 @@ a.tuile:hover{transform:translateY(-3px);border-color:var(--k,var(--ac))}
 .vedette>div{padding:26px 28px}.vedette h3{font:700 1.4rem/1.3 var(--serif);margin:6px 0 8px}.vedette img{width:100%;height:100%;object-fit:cover;object-position:left top;border:0;border-radius:0;min-height:200px;max-height:300px;background:#fff}
 .vedette.simple{grid-template-columns:1fr}
 @media(max-width:800px){.vedette{grid-template-columns:1fr}.vedette img{max-height:200px}}
-.etapes{counter-reset:e}.etapes .tuile::before{counter-increment:e;content:counter(e);width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;font-weight:700}
 .bandeau{background:var(--ks,var(--ac-soft));padding:30px 0 28px;position:relative}.bandeau h1{font-size:clamp(1.6rem,3.4vw,2.3rem);margin:8px 0}.bandeau .chapo{margin-bottom:16px;font-size:1.02rem}
 .fil{font-size:.86rem;color:var(--mut)}.fil a{color:var(--ink-2)}
 .onglets{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:5px;flex-wrap:wrap}
@@ -95,6 +94,53 @@ table.cartes tr:has(th){display:none}table.cartes td{display:block;border:0;padd
 details.corrige{margin-top:8px}details.corrige summary{cursor:pointer;color:var(--c2);font-weight:700}
 footer{margin-top:48px;border-top:1px solid var(--line);background:var(--surface);padding:26px 0;color:var(--mut);font-size:.88rem}
 .large{max-width:900px}
+/* accueil */
+body.home{--sans:"Segoe UI Variable Display","SF Pro Display",-apple-system,Inter,"Segoe UI",system-ui,sans-serif}
+.home header.top{background:#06121c;border:0;border-bottom:1px solid rgba(255,255,255,.08);position:relative}
+.home .top .marque,.home .top .marque svg{color:#fff}.home .nav a{color:#b7c7d3}.home .nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.home .nav a.actif{background:rgba(94,234,212,.14);color:#5eead4}
+.home .cherche input{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#fff}.home .cherche input::placeholder{color:#8ea3b3}
+.h-hero{position:relative;overflow:hidden;color:#fff;padding:72px 0 150px;background:
+radial-gradient(620px 420px at 12% 8%,rgba(20,184,166,.34),transparent 70%),
+radial-gradient(640px 460px at 88% 22%,rgba(59,100,246,.36),transparent 70%),
+radial-gradient(520px 300px at 55% 108%,rgba(249,115,22,.22),transparent 70%),#06121c}
+.h-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
+.h-hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:56px;align-items:center}
+.h-hero .wrap>*{min-width:0}
+.pastille{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);border-radius:99px;padding:6px 15px;font-size:.84rem;color:#cfe3ec}
+.pastille i{width:8px;height:8px;border-radius:50%;background:#5eead4;box-shadow:0 0 0 4px rgba(94,234,212,.2)}
+.h-hero h1{font:800 clamp(2.4rem,5.6vw,4.1rem)/1.04 var(--sans);letter-spacing:-.035em;margin:22px 0 18px}
+.h-hero h1 span{display:block;background:linear-gradient(92deg,#5eead4,#7da2ff 55%,#fdba74);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+.h-hero p.chapo{color:#b9cbd7;font-size:1.15rem;max-width:31em;margin-bottom:30px}
+.h-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:12px;font-weight:700;text-decoration:none;font-size:.97rem;transition:transform .15s,box-shadow .15s}
+.h-btn:hover{transform:translateY(-2px)}.h-btn.plein{background:linear-gradient(120deg,#2dd4bf,#60a5fa);color:#04121c;box-shadow:0 14px 34px -12px rgba(45,212,191,.7)}
+.h-btn.creux{border:1px solid rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.05)}
+.chiffres{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}.chiffres b{display:block;font:800 1.75rem/1.1 var(--sans);color:#fff}.chiffres span{font-size:.84rem;color:#8ea3b3}
+.carte{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.75);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.carte .haut{display:flex;justify-content:space-between;gap:10px;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5eead4;flex-wrap:wrap}
+.carte .haut time{color:#8ea3b3}.carte h2{font:700 1.34rem/1.3 var(--sans);margin:10px 0 14px}
+.carte ol{list-style:none;margin:0 0 18px;padding:0}.carte li a{display:flex;gap:12px;align-items:center;padding:7px 8px;border-radius:10px;color:#dbe7ee;text-decoration:none;font-size:.93rem;line-height:1.35}
+.carte li a:hover{background:rgba(255,255,255,.09);color:#fff}.carte li i{flex:none;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;font:700 .76rem var(--sans);background:rgba(94,234,212,.15);color:#5eead4}
+.carte .bas{display:flex;gap:10px;flex-wrap:wrap}.carte .h-btn{padding:11px 18px;font-size:.9rem}
+.h-matieres{position:relative;margin-top:-92px}
+.h-matieres .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mat{display:flex;flex-direction:column;background:var(--surface);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 24px 50px -24px rgba(6,18,28,.38),0 0 0 1px var(--line);transition:transform .18s}
+a.mat:hover{transform:translateY(-6px)}
+.mat .art{height:132px;display:block;width:100%}
+.mat .txt{padding:18px 22px 20px;display:flex;flex-direction:column;gap:4px;flex:1}.mat b{font:700 1.28rem var(--sans)}.mat span{color:var(--mut);font-size:.93rem;line-height:1.5}
+.mat em{margin-top:14px;align-self:flex-start;font-style:normal;font-weight:700;font-size:.8rem;border-radius:99px;padding:5px 13px;background:var(--ks);color:var(--k)}
+.h-bloc{padding:70px 0 0}.h-titre{font:800 clamp(1.6rem,3vw,2.1rem)/1.15 var(--sans);letter-spacing:-.025em;margin:0 0 4px}.h-sous{color:var(--mut);margin:0 0 24px}
+.rendre{display:flex;align-items:center;gap:22px;flex-wrap:wrap;border-radius:20px;padding:26px 30px;color:#fff;text-decoration:none;background:linear-gradient(115deg,#9a3412,#ea580c 55%,#f59e0b);box-shadow:0 24px 50px -26px rgba(234,88,12,.8);transition:transform .18s}
+.rendre:hover{transform:translateY(-3px)}.rendre .rond{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.rendre div{flex:1 1 260px}.rendre b{display:block;font:800 1.3rem/1.3 var(--sans)}.rendre small{font-size:.95rem;opacity:.92}.rendre .go{background:#fff;color:#9a3412;border-radius:11px;padding:11px 20px;font-weight:700}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.plan{grid-column:span 2;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:20px;text-decoration:none;color:var(--ink);background:linear-gradient(150deg,var(--ks),var(--surface) 62%);border:1px solid var(--line);transition:transform .18s,border-color .18s}
+.plan:nth-child(-n+2){grid-column:span 3}.plan:hover{transform:translateY(-4px);border-color:var(--k)}
+.plan .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--k);color:var(--on);margin-bottom:10px}
+.plan>svg{position:absolute;right:-22px;top:-18px;width:130px;height:130px;color:var(--k);opacity:.09}
+.plan b{font:700 1.2rem/1.3 var(--sans)}.plan span{color:var(--mut);font-size:.93rem;line-height:1.55}.plan em{margin-top:auto;padding-top:12px;font-style:normal;font-weight:700;font-size:.85rem;color:var(--k)}
+.home footer{margin-top:72px}
+@media(max-width:900px){.h-hero{padding:44px 0 120px}.h-hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.h-matieres .wrap{grid-template-columns:minmax(0,1fr)}.mat .art{height:110px}.bento{grid-template-columns:minmax(0,1fr)}.plan,.plan:nth-child(-n+2){grid-column:auto}.h-bloc{padding-top:48px}}
 @media print{header,footer,.sommaire,.onglets,.bandeau .actions{display:none}.lecture{display:block}.chapitre{box-shadow:none;break-inside:auto}}
 """
 
@@ -161,6 +207,44 @@ def style_matiere(m):
     return next(((i, k) for n, i, k, _ in MATIERES if n == m), ("logo", "violet"))
 
 
+def art(nom):
+    """Bandeau illustre d'une matiere."""
+    couleurs = {"reseau": ("#0f766e", "#2dd4bf"), "maths": ("#1e40af", "#6d8dfb"), "dev": ("#9a3412", "#fb923c")}
+    a, b = couleurs.get(nom, ("#6b21a8", "#c084fc"))
+    dessins = {
+        "reseau": '<path d="M70 92 150 44 232 82 305 34M150 44V104M232 82 150 104 70 92M232 82l78 24" opacity=".55"/>' + "".join(f'<circle cx="{x}" cy="{y}" r="{t}" fill="#fff" stroke="none"/>' for x, y, t in ((70, 92, 7), (150, 44, 12), (232, 82, 9), (305, 34, 7), (150, 104, 6), (310, 106, 5))),
+        "maths": '<path d="M30 104H330M60 122V18" opacity=".4"/><path d="M60 90C90 20 120 20 150 70S210 120 240 70 295 20 325 48" stroke-width="3.5"/><text x="262" y="112" font-size="54" fill="#fff" stroke="none" opacity=".85" font-family="Georgia,serif">Σ</text><text x="104" y="94" font-size="34" fill="#fff" stroke="none" opacity=".7" font-family="Georgia,serif">π</text>',
+        "dev": '<rect x="82" y="22" width="196" height="132" rx="12" fill="rgba(255,255,255,.14)" opacity=".9"/><g fill="#fff" stroke="none"><circle cx="100" cy="39" r="4"/><circle cx="114" cy="39" r="4" opacity=".7"/><circle cx="128" cy="39" r="4" opacity=".4"/></g><path d="M102 64h46M162 64h70M118 82h92M118 100h38M168 100h62M102 118h58" stroke-width="6" opacity=".75"/>',
+    }
+    return f'<svg class="art" viewBox="0 0 360 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g-{nom}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs><rect width="360" height="132" fill="url(#g-{nom})"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{dessins.get(nom, "")}</g></svg>'
+
+
+def accueil_html(cours, rubriques, couleurs):
+    nb = lambda volet: sum(len(sections(x)) for c in cours for f, _, x in c["volets"] if f == volet)
+    carte, dernier, rendre = "", "cours.html", ""
+    if cours:
+        c = cours[0]
+        base = f'cours/{c["dossier"].name}/'
+        dernier = base + "index.html"
+        volets = {f: x for f, _, x in c["volets"]}
+        lignes = "".join(f'<li><a href="{dernier}#{i}"><i>{k}</i>{re.sub(r"^[0-9]+[.] *", "", t)}</a></li>' for k, (i, t, _) in enumerate(sections(volets["index.html"]), 1))
+        exos = f'<a class="h-btn creux" href="{base}exercices.html">Exercices corrigés</a>' if "exercices.html" in volets else ""
+        carte = f'<div class="carte"><div class="haut"><span>Dernier cours · {e(c["matiere"])}</span><time>{fr(c["date"])}</time></div><h2>{e(c["titre"])}</h2><ol>{lignes}</ol><div class="bas"><a class="h-btn plein" href="{dernier}">Lire le cours</a>{exos}</div></div>'
+    attente = [c for c in cours if any(f == "evaluation.html" for f, _, _ in c["volets"])]
+    if attente:
+        rendre = f'<section class="h-bloc"><div class="wrap"><a class="rendre" href="evaluations.html"><span class="rond">{ico("formations")}</span><div><b>Évaluation à rendre</b><small>{e(" · ".join(sorted({c["matiere"] for c in attente})))} : la consigne, la notation et la date limite.</small></div><span class="go">Voir la consigne →</span></a></div></section>'
+    mats = ""
+    for nom, i, k, desc in MATIERES:
+        n = sum(1 for c in cours if c["matiere"] == nom)
+        corps = f'{art(i)}<div class="txt"><b>{e(nom)}</b><span>{e(desc)}</span><em>{pluriel(n, "cours") + " disponible →" if n else "Bientôt en ligne"}</em></div>'
+        mats += f'<a class="mat {k}" href="cours.html#{slug(nom)}">{corps}</a>' if n else f'<div class="mat {k}">{corps}</div>'
+    plans = "".join(f'<a class="plan {couleurs.get(r["slug"], "violet")}" href="{r["slug"]}.html">{ico(r["slug"])}<div class="ico">{ico(r["slug"])}</div><b>{e(r["titre"])}</b><span>{e(r["resume"])}</span><em>{pluriel(len(sections(r["corps"])), "fiche")} →</em></a>' for r in rubriques)
+    chiffres = "".join(f"<div><b>{v}</b><span>{t}</span></div>" for v, t in ((nb("index.html"), "chapitres"), (sum(x.count('class="exo"') for c in cours for f, _, x in c["volets"] if f == "exercices.html"), "exercices corrigés"), (sum(len(sections(r["corps"])) for r in rubriques), "bons plans")))
+    return (f'<div class="h-hero"><div class="wrap"><div><span class="pastille"><i></i>BTS Services informatiques aux organisations</span><h1>Nos cours,<span>prêts à réviser.</span></h1><p class="chapo">Chaque cours devient une fiche claire : l\'essentiel en une phrase, des schémas et les points à retenir.</p><div class="actions"><a class="h-btn plein" href="{dernier}">Commencer à lire →</a><a class="h-btn creux" href="cours.html">Tous les cours</a></div><div class="chiffres">{chiffres}</div></div>{carte}</div></div>'
+            f'<section class="h-matieres"><div class="wrap">{mats}</div></section>{rendre}'
+            f'<section class="h-bloc"><div class="wrap"><h2 class="h-titre">Les bons plans</h2><p class="h-sous">Tout ce qui se dit en cours, en dehors du programme.</p><div class="bento">{plans}</div></div></section>')
+
+
 def main():
     cours, rubriques = charger()
     onglets = [("index.html", "Accueil"), ("cours.html", "Cours"), ("exercices.html", "Exercices"), ("evaluations.html", "À rendre"), ("bonus.html", "Bons plans")]
@@ -178,11 +262,11 @@ def main():
     SITE.mkdir(parents=True)
     (SITE / "style.css").write_text(CSS, encoding="utf-8")
 
-    def ecrire(url, titre, corps, onglet):
+    def ecrire(url, titre, corps, onglet, classe=""):
         racine = "../" * url.count("/")
         nav = "".join(f'<a href="{racine}{u}"{" class=actif" if u == onglet else ""}>{e(n)}</a>' for u, n in onglets)
         (SITE / url).write_text(f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>{e(titre)}</title><link rel="stylesheet" href="{racine}style.css"></head><body>
+<title>{e(titre)}</title><link rel="stylesheet" href="{racine}style.css"></head><body class="{classe}">
 <header class="top"><div class="wrap"><a class="marque" href="{racine}index.html">{ico("logo")}<span>BTS SIO cours</span></a><nav class="nav">{nav}</nav><div class="cherche"><input id="q" type="search" placeholder="Rechercher : snapshot, TPM…" aria-label="Rechercher"><div id="res" hidden></div></div></div></header>
 <main>{corps}</main>
 <footer><div class="wrap">{MENTION}</div></footer>
@@ -221,15 +305,7 @@ def main():
     bons = "".join(f'<a class="tuile {couleurs.get(r["slug"], "violet")}" href="{r["slug"]}.html"><div class="ico">{ico(r["slug"])}</div><b>{e(r["titre"])}</b><span>{e(r["resume"])}</span><em>Ouvrir →</em></a>' for r in rubriques)
     bons = f'<div class="grille cinq">{bons}</div>'
 
-    dernier = f'cours/{cours[0]["dossier"].name}/index.html' if cours else "cours.html"
-    accueil = f'<div class="hero"><div class="wrap"><span class="sur">BTS Services informatiques aux organisations</span><h1>Nos cours, mis au propre pour réviser.</h1><p class="chapo">Chaque cours devient une fiche claire : l\'essentiel en une phrase, des schémas, les points à retenir, des exercices corrigés à part.</p><div class="actions"><a class="btn" href="{dernier}">Lire le dernier cours</a><a class="btn clair" href="cours.html">Tous les cours</a></div></div></div>'
-    if cours:
-        accueil += section("Dernier cours", "Le plus récent, prêt à réviser.", vedette(cours[0]))
-    accueil += section("Les matières", "Les cours sont rangés par matière, puis par date.", matieres())
-    etapes = [("Lire le cours", "Chapitre par chapitre, avec le sommaire à gauche."), ("S'entraîner", "Onglet Exercices : répondre, puis ouvrir le corrigé."), ("Réviser", "La fiche de révision, à la fin du cours, résume tout en un tableau.")]
-    accueil += section("Comment s'en servir", "Trois étapes.", '<div class="grille trois etapes">' + "".join(f'<div class="tuile"><b>{a}</b><span>{b}</span></div>' for a, b in etapes) + "</div>")
-    accueil += section("Les bons plans", "Tout ce qui se dit en cours en dehors du programme.", bons)
-    ecrire("index.html", "BTS SIO cours", accueil, "index.html")
+    ecrire("index.html", "BTS SIO cours", accueil_html(cours, rubriques, couleurs), "index.html", "home")
 
     liste = bandeau("Tous les cours", "Rangés par matière, du plus récent au plus ancien.", "Cours")
     for nom in sorted({c["matiere"] for c in cours}):
