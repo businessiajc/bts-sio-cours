@@ -2,7 +2,7 @@
 
   uv run python -I cours/outils/build.py
 Entree : cours/contenu/<AAAA-MM-JJ>_<slug>/ avec meta.json {"date","matiere","titre","resume"},
-         exercices.html (facultatif, meme format : onglet separe),
+         exercices.html et evaluation.html (facultatifs, meme format : onglets separes),
          cours.html (fragments : un <section class="chapitre" id="ch1"><h2>..</h2>..</section> par chapitre)
          et img/ (captures retenues). Sortie : cours/site/
 """
@@ -89,8 +89,10 @@ def main():
         dest.mkdir(parents=True)
         if (c["dossier"] / "img").exists():
             shutil.copytree(c["dossier"] / "img", dest / "img")
-        ex = c["dossier"] / "exercices.html"
-        pages = [("index.html", "Cours", c["corps"])] + ([("exercices.html", "Exercices", ex.read_text(encoding="utf-8-sig"))] if ex.exists() else [])
+        pages = [("index.html", "Cours", c["corps"])]
+        for f, o in (("exercices.html", "Exercices"), ("evaluation.html", "Évaluation")):
+            if (c["dossier"] / f).exists():
+                pages.append((f, o, (c["dossier"] / f).read_text(encoding="utf-8-sig")))
         for fichier, onglet, contenu in pages:
             barre = "".join(f'<a href="{f}"{" class=actif" if f == fichier else ""}>{o}</a>' for f, o, _ in pages) if len(pages) > 1 else ""
             sommaire = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in re.findall(r'<section class="chapitre" id="([^"]+)">\s*<h2>(.*?)</h2>', contenu, re.S))
