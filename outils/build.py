@@ -172,6 +172,29 @@ a.mat:hover{transform:translateY(-6px)}
 .lettre ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.lettre li a{display:block;height:100%;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--k);border-radius:12px;padding:12px 16px}
 .lettre li a:hover{border-color:var(--k)}.lettre li b{display:block;font:700 1rem/1.35 var(--sans)}.lettre li span{display:block;color:var(--ink-2);font-size:.88rem;line-height:1.5;margin-top:3px}.lettre li small{display:block;color:var(--k);font-weight:700;font-size:.74rem;margin-top:6px}
 @media(max-width:700px){.lettre{grid-template-columns:minmax(0,1fr);gap:10px}.lettre ul{grid-template-columns:minmax(0,1fr)}}
+/* pages interieures, au style de l'accueil */
+.home.lire header.top{position:sticky}
+.home h1,.home h2,.home h3{font-family:var(--sans)}
+.c-hero .pastille{margin-bottom:2px}.c-hero .fil{margin:0 0 16px;color:#8ea3b3}.c-hero .fil a{color:#cfe0ea}.c-hero.h-hero .pastille+h1{margin-top:14px}.c-hero.h-hero p.chapo:last-child{margin-bottom:0}
+.c-hero .actions{align-items:center;gap:14px}
+.c-hero .onglets{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);border-radius:15px;padding:6px;gap:5px}.c-hero .onglets a{color:#cfe0ea;border-radius:10px;font-weight:700;font-size:.95rem}
+.c-hero .onglets a.actif{background:linear-gradient(120deg,#2dd4bf,#60a5fa);color:#04121c}
+.home .lecture{padding-top:34px;gap:34px;grid-template-columns:290px minmax(0,1fr)}
+.home .sommaire{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.home .sommaire summary{font:800 .74rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}.home .sommaire ol{border:0}
+.home .sommaire a{border:0;margin:2px 0;border-radius:10px;padding:8px 11px}.home .sommaire a:hover{background:var(--ac-soft)}.home .sommaire a.vu{background:linear-gradient(120deg,#2dd4bf,#60a5fa);color:#04121c;font-weight:700}
+.home .chapitre{border-radius:20px;box-shadow:0 18px 40px -28px rgba(6,18,28,.4)}
+.home .chapitre>h2{font-weight:800;font-size:1.5rem;letter-spacing:-.02em}
+.home .num{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#0f766e,#2563eb);color:#fff;font-family:var(--sans)}
+.home .essentiel{font:600 1.08rem/1.55 var(--sans);background:linear-gradient(120deg,var(--ac-soft),var(--c2-soft));border-radius:14px;padding:16px 20px}
+.home .retenir,.home .resultat,.home .plustard,.home .exo{border-radius:14px;border-left:0;background:linear-gradient(135deg,var(--ks),var(--surface) 130%);box-shadow:inset 4px 0 0 var(--k)}
+.home .flux{border-radius:16px}.home .bloc{border-radius:14px}.home th{background:var(--ac-soft)}
+.home table.cartes tr{border-radius:14px;border-top:4px solid var(--ac);background:var(--surface);box-shadow:0 14px 30px -24px rgba(6,18,28,.45)}
+.home table.cartes td:first-child{font-family:var(--sans)}
+.liste{padding-top:34px;max-width:960px}
+.home.lire .c-hero.h-hero{padding:26px 0 30px}.home.lire .c-hero.h-hero h1{font-size:clamp(1.6rem,3.2vw,2.35rem);max-width:26em}.home.lire .c-hero.h-hero p.chapo{font-size:1rem;max-width:52em;margin-bottom:18px}.home.lire .c-hero .h-btn{padding:11px 18px;font-size:.9rem}.home.lire .c-hero .fil{margin-bottom:12px}
+body.home{min-height:100vh;display:flex;flex-direction:column}.home main{flex:1}
+@media(max-width:900px){.home.lire header.top{position:static}.home .lecture{grid-template-columns:minmax(0,1fr);gap:18px}}
 @media print{header,footer,.sommaire,.onglets,.bandeau .actions{display:none}.lecture{display:block}.chapitre{box-shadow:none;break-inside:auto}}
 """
 
@@ -270,11 +293,10 @@ def accueil_html(cours, rubriques, couleurs):
         n = sum(1 for c in cours if c["matiere"] == nom)
         corps = f'{art(i)}<div class="txt"><b>{e(nom)}</b><span>{e(desc)}</span><em>{pluriel(n, "cours") + " disponible →" if n else "Bientôt en ligne"}</em></div>'
         mats += f'<a class="mat {k}" href="cours.html#{slug(nom)}">{corps}</a>' if n else f'<div class="mat {k}">{corps}</div>'
-    plans = "".join(f'<a class="plan {couleurs.get(r["slug"], "violet")}" href="{r["slug"]}.html">{ico(r["slug"])}<div class="ico">{ico(r["slug"])}</div><b>{e(r["titre"])}</b><span>{e(r["resume"])}</span><em>{pluriel(len(sections(r["corps"])), "fiche")} →</em></a>' for r in rubriques)
     chiffres = "".join(f"<div><b>{v}</b><span>{t}</span></div>" for v, t in ((nb("index.html"), "chapitres"), (sum(x.count('class="exo"') for c in cours for f, _, x in c["volets"] if f == "exercices.html"), "exercices corrigés"), (sum(len(sections(r["corps"])) for r in rubriques), "bons plans")))
     return (f'<div class="h-hero"><div class="wrap"><div><span class="pastille"><i></i>BTS Services informatiques aux organisations</span><h1>Nos cours,<span>prêts à réviser.</span></h1><p class="chapo">Chaque cours devient une fiche claire : l\'essentiel en une phrase, des schémas et les points à retenir.</p><div class="actions"><a class="h-btn plein" href="{dernier}">Commencer à lire →</a><a class="h-btn creux" href="cours.html">Tous les cours</a></div><div class="chiffres">{chiffres}</div></div>{carte}</div></div>'
             f'<section class="h-matieres"><div class="wrap">{mats}</div></section>{rendre}'
-            f'<section class="h-bloc"><div class="wrap"><h2 class="h-titre">Les bons plans</h2><p class="h-sous">Tout ce qui se dit en cours, en dehors du programme.</p><div class="bento">{plans}</div></div></section>')
+            f'<section class="h-bloc"><div class="wrap"><h2 class="h-titre">Les bons plans</h2><p class="h-sous">Tout ce qui se dit en cours, en dehors du programme.</p>{mosaique(rubriques, couleurs)}</div></section>')
 
 
 def catalogue_html(cours):
@@ -356,6 +378,24 @@ f.addEventListener('input',()=>{const v=n(f.value.trim());document.querySelector
     return f'<div class="h-hero c-hero"><div class="wrap"><h1>Index</h1><p class="chapo">{len(entrees)} notions, chapitres et outils, de A à Z.</p><div class="lettres">{lettres}</div></div></div><div class="wrap az"><input id="filtre" type="search" placeholder="Filtrer l\'index…" aria-label="Filtrer l\'index">{corps}</div>{script}'
 
 
+def mosaique(rubriques, couleurs):
+    plans = "".join(f'<a class="plan {couleurs.get(r["slug"], "violet")}" href="{r["slug"]}.html">{ico(r["slug"])}<div class="ico">{ico(r["slug"])}</div><b>{e(r["titre"])}</b><span>{e(r["resume"])}</span><em>{pluriel(len(sections(r["corps"])), "fiche")} →</em></a>' for r in rubriques)
+    return f'<div class="bento">{plans}</div>'
+
+
+def volet_html(cours, volet, libelle):
+    """Listes Exercices et A rendre : une carte par cours."""
+    s = ""
+    for c in cours:
+        corps = next((x for f, _, x in c["volets"] if f == volet), None)
+        if corps is None:
+            continue
+        url, k = f'cours/{c["dossier"].name}/{volet}', style_matiere(c["matiere"])[1]
+        points = "".join(f'<li><a href="{url}#{i}"><i>{n}</i>{re.sub(r"^[0-9]+[.] *", "", t)}</a></li>' for n, (i, t, _) in enumerate(sections(corps), 1))
+        s += f'<article class="fiche {k}"><div class="etiquettes"><span>{fr(c["date"])}</span><span>{e(c["matiere"])}</span></div><h3>{e(c["titre"])}</h3><ol class="chaps">{points}</ol><div class="actions"><a class="h-btn plein" href="{url}">{libelle}</a><a class="h-btn creux" href="cours/{c["dossier"].name}/index.html">Revoir le cours</a></div></article>'
+    return f'<div class="wrap liste">{s or "<p>Rien pour le moment.</p>"}</div>'
+
+
 def main():
     cours, rubriques = charger()
     onglets = [("index.html", "Accueil"), ("cours.html", "Cours"), ("exercices.html", "Exercices"), ("evaluations.html", "À rendre"), ("bonus.html", "Bons plans"), ("notions.html", "Index")]
@@ -373,7 +413,7 @@ def main():
     SITE.mkdir(parents=True)
     (SITE / "style.css").write_text(CSS, encoding="utf-8")
 
-    def ecrire(url, titre, corps, onglet, classe=""):
+    def ecrire(url, titre, corps, onglet, classe="home"):
         racine = "../" * url.count("/")
         nav = "".join(f'<a href="{racine}{u}"{" class=actif" if u == onglet else ""}>{e(n)}</a>' for u, n in onglets)
         (SITE / url).write_text(propre(f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
@@ -386,45 +426,16 @@ def main():
     def avec(volet):
         return [c for c in cours if any(v[0] == volet for v in c["volets"])]
 
-    def bandeau(titre, chapo, sur, couleur="teal", extra="", fil=""):
-        return f'<div class="bandeau {couleur}"><div class="wrap">{fil}<span class="sur">{e(sur)}</span><h1>{e(titre)}</h1><p class="chapo">{e(chapo)}</p>{extra}</div></div>'
-
-    def section(titre, intro, corps):
-        return f'<section class="s"><div class="wrap"><h2>{e(titre)}</h2><p class="intro">{e(intro)}</p>{corps}</div></section>'
-
-    def vedette(c, volets=None, image=True):
-        base = f'cours/{c["dossier"].name}/'
-        choisis = [(f, n) for f, n, _ in c["volets"] if volets is None or f in volets]
-        libelle = {"Cours": "Lire le cours", "Exercices": "Faire les exercices", "Évaluation": "Voir la consigne"}
-        boutons = "".join(f'<a class="btn{"" if k == 0 else " clair"}" href="{base}{f}">{libelle[n]}</a>' for k, (f, n) in enumerate(choisis))
-        photo = c["dossier"] / "img" / c.get("image", "snapshots.jpg")
-        img = f'<img src="{base}img/{photo.name}" alt="">' if image and photo.exists() else ""
-        return f'<div class="vedette{"" if img else " simple"}"><div><span class="sur">{e(c["matiere"])} · {fr(c["date"])}</span><h3>{e(c["titre"])}</h3><p class="meta">{e(c.get("resume", ""))}</p><div class="actions">{boutons}</div></div>{img}</div>'
-
-    def matieres():
-        s = ""
-        noms = [m[0] for m in MATIERES] + sorted({c["matiere"] for c in cours} - {m[0] for m in MATIERES})
-        for nom in noms:
-            i, k = style_matiere(nom)
-            desc = next((d for n, _, _, d in MATIERES if n == nom), "")
-            n = sum(1 for c in cours if c["matiere"] == nom)
-            corps = f'<div class="ico">{ico(i)}</div><b>{e(nom)}</b><span>{e(desc)}</span><em>{pluriel(n, "cours") + " →" if n else "Bientôt"}</em>'
-            s += f'<a class="tuile {k}" href="cours.html#{slug(nom)}">{corps}</a>' if n else f'<div class="tuile vide {k}">{corps}</div>'
-        return f'<div class="grille trois">{s}</div>'
+    def bandeau(titre, chapo, sur, extra="", fil=""):
+        return f'<div class="h-hero c-hero"><div class="wrap">{fil}<span class="pastille"><i></i>{e(sur)}</span><h1>{e(titre)}</h1><p class="chapo">{e(chapo)}</p>{extra}</div></div>'
 
     couleurs = {"outils": "teal", "methodes": "orange", "formations": "bleu", "culture": "violet", "classe": "teal"}
-    bons = "".join(f'<a class="tuile {couleurs.get(r["slug"], "violet")}" href="{r["slug"]}.html"><div class="ico">{ico(r["slug"])}</div><b>{e(r["titre"])}</b><span>{e(r["resume"])}</span><em>Ouvrir →</em></a>' for r in rubriques)
-    bons = f'<div class="grille cinq">{bons}</div>'
-
-    ecrire("index.html", "BTS SIO cours", accueil_html(cours, rubriques, couleurs), "index.html", "home")
-
-    ecrire("notions.html", "Index · BTS SIO cours", index_html(cours, rubriques, couleurs), "notions.html", "home")
-    ecrire("cours.html", "Cours · BTS SIO cours", catalogue_html(cours), "cours.html", "home")
-    for url, titre, volet, chapo in (("exercices.html", "Exercices", "exercices.html", "Répondez avant d'ouvrir le corrigé."), ("evaluations.html", "À rendre", "evaluation.html", "Les évaluations et devoirs en cours.")):
-        l = "".join(vedette(c, [volet], image=False) for c in avec(volet)) or "<p>Rien pour le moment.</p>"
-        ecrire(url, f"{titre} · BTS SIO cours", bandeau(titre, chapo, "BTS SIO", "bleu") + f'<section class="s"><div class="wrap">{l}</div></section>', url)
-
-    ecrire("bonus.html", "Bons plans · BTS SIO cours", bandeau("Les bons plans", "Outils, conseils, formations et anecdotes entendus en cours.", "Au-delà du programme", "violet") + f'<section class="s"><div class="wrap">{bons}</div></section>', "bonus.html")
+    ecrire("index.html", "BTS SIO cours", accueil_html(cours, rubriques, couleurs), "index.html")
+    ecrire("notions.html", "Index · BTS SIO cours", index_html(cours, rubriques, couleurs), "notions.html")
+    ecrire("cours.html", "Cours · BTS SIO cours", catalogue_html(cours), "cours.html")
+    for url, titre, volet, chapo, libelle in (("exercices.html", "Exercices", "exercices.html", "Réponds avant d'ouvrir le corrigé.", "Faire les exercices"), ("evaluations.html", "À rendre", "evaluation.html", "Les évaluations et devoirs en cours.", "Voir la consigne")):
+        ecrire(url, f"{titre} · BTS SIO cours", bandeau(titre, chapo, "BTS SIO") + volet_html(cours, volet, libelle), url)
+    ecrire("bonus.html", "Bons plans · BTS SIO cours", bandeau("Les bons plans", "Outils, conseils, formations et anecdotes entendus en cours.", "Au-delà du programme") + f'<div class="wrap h-bloc">{mosaique(rubriques, couleurs)}</div>', "bonus.html")
 
     def lecture(contenu):
         somm, corps = "", contenu
@@ -436,7 +447,7 @@ def main():
     for r in rubriques:
         contenu = r["corps"].replace("<table>", '<table class="cartes">') if r["slug"] in ("outils", "formations") else r["corps"]
         fil = '<p class="fil"><a href="index.html">Accueil</a> › <a href="bonus.html">Bons plans</a></p>'
-        ecrire(r["slug"] + ".html", f'{r["titre"]} · BTS SIO cours', bandeau(r["titre"], r["resume"], "Bons plans", couleurs.get(r["slug"], "violet"), fil=fil) + lecture(contenu), "bonus.html")
+        ecrire(r["slug"] + ".html", f'{r["titre"]} · BTS SIO cours', bandeau(r["titre"], r["resume"], "Bons plans", fil=fil) + lecture(contenu), "bonus.html", "home lire")
 
     for c in cours:
         dossier = f'cours/{c["dossier"].name}'
@@ -446,11 +457,11 @@ def main():
         for f, nom, contenu in c["volets"]:
             barre = "".join(f'<a href="{g}"{" class=actif" if g == f else ""}>{n}</a>' for g, n, _ in c["volets"])
             ancre = next((i for i, t, _ in sections(contenu) if "révision" in t.lower()), None)
-            raccourci = f'<a class="btn clair" href="#{ancre}">Aller à la fiche de révision</a>' if ancre and nom == "Cours" else ""
+            raccourci = f'<a class="h-btn creux" href="#{ancre}">Aller à la fiche de révision</a>' if ancre and nom == "Cours" else ""
             fil = f'<p class="fil"><a href="../../index.html">Accueil</a> › <a href="../../cours.html">Cours</a> › <a href="../../cours.html#{slug(c["matiere"])}">{e(c["matiere"])}</a></p>'
-            tete = bandeau(c["titre"], c.get("resume", ""), f'{c["matiere"]} · {fr(c["date"])}', style_matiere(c["matiere"])[1], f'<div class="actions"><div class="onglets">{barre}</div>{raccourci}</div>', fil)
+            tete = bandeau(c["titre"], c.get("resume", ""), f'{c["matiere"]} · {fr(c["date"])}', f'<div class="actions"><div class="onglets">{barre}</div>{raccourci}</div>', fil)
             onglet = {"index.html": "cours.html", "exercices.html": "exercices.html", "evaluation.html": "evaluations.html"}[f]
-            ecrire(f"{dossier}/{f}", f'{c["titre"]} · {nom}', tete + lecture(contenu), onglet)
+            ecrire(f"{dossier}/{f}", f'{c["titre"]} · {nom}', tete + lecture(contenu), onglet, "home lire")
     print(f"site : {len(cours)} cours, {len(rubriques)} rubriques -> {SITE / 'index.html'}")
 
 
