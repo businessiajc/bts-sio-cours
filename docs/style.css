@@ -145,4 +145,12 @@ a.mat:hover{transform:translateY(-6px)}
 .fiche .h-btn{padding:10px 18px;font-size:.89rem}.fiche .h-btn.creux{border-color:var(--line-2);color:var(--ink);background:none}
 [hidden]{display:none!important}
 @media(max-width:900px){.catalogue{grid-template-columns:minmax(0,1fr);gap:20px}.arbre{position:static;max-height:none}.fiche{padding:18px 16px}.chaps{grid-template-columns:minmax(0,1fr)}}
+/* page Index */
+.lettres{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}.lettres a{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;text-decoration:none;font:800 .95rem var(--sans);color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15)}
+.lettres a:hover{background:linear-gradient(120deg,#2dd4bf,#60a5fa);color:#04121c}
+.az{padding-top:30px}.az>input{width:100%;padding:14px 18px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);font:inherit;margin-bottom:26px}
+.lettre{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;margin-bottom:26px;scroll-margin-top:20px}.lettre>h2{margin:0;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font:800 1.5rem var(--sans);background:var(--ac-soft);color:var(--ac)}
+.lettre ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.lettre li a{display:block;height:100%;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--k);border-radius:12px;padding:12px 16px}
+.lettre li a:hover{border-color:var(--k)}.lettre li b{display:block;font:700 1rem/1.35 var(--sans)}.lettre li span{display:block;color:var(--ink-2);font-size:.88rem;line-height:1.5;margin-top:3px}.lettre li small{display:block;color:var(--k);font-weight:700;font-size:.74rem;margin-top:6px}
+@media(max-width:700px){.lettre{grid-template-columns:minmax(0,1fr);gap:10px}.lettre ul{grid-template-columns:minmax(0,1fr)}}
 @media print{header,footer,.sommaire,.onglets,.bandeau .actions{display:none}.lecture{display:block}.chapitre{box-shadow:none;break-inside:auto}}

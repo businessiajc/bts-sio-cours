@@ -164,10 +164,19 @@ a.mat:hover{transform:translateY(-6px)}
 .fiche .h-btn{padding:10px 18px;font-size:.89rem}.fiche .h-btn.creux{border-color:var(--line-2);color:var(--ink);background:none}
 [hidden]{display:none!important}
 @media(max-width:900px){.catalogue{grid-template-columns:minmax(0,1fr);gap:20px}.arbre{position:static;max-height:none}.fiche{padding:18px 16px}.chaps{grid-template-columns:minmax(0,1fr)}}
+/* page Index */
+.lettres{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}.lettres a{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;text-decoration:none;font:800 .95rem var(--sans);color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15)}
+.lettres a:hover{background:linear-gradient(120deg,#2dd4bf,#60a5fa);color:#04121c}
+.az{padding-top:30px}.az>input{width:100%;padding:14px 18px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);font:inherit;margin-bottom:26px}
+.lettre{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;margin-bottom:26px;scroll-margin-top:20px}.lettre>h2{margin:0;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font:800 1.5rem var(--sans);background:var(--ac-soft);color:var(--ac)}
+.lettre ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.lettre li a{display:block;height:100%;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--k);border-radius:12px;padding:12px 16px}
+.lettre li a:hover{border-color:var(--k)}.lettre li b{display:block;font:700 1rem/1.35 var(--sans)}.lettre li span{display:block;color:var(--ink-2);font-size:.88rem;line-height:1.5;margin-top:3px}.lettre li small{display:block;color:var(--k);font-weight:700;font-size:.74rem;margin-top:6px}
+@media(max-width:700px){.lettre{grid-template-columns:minmax(0,1fr);gap:10px}.lettre ul{grid-template-columns:minmax(0,1fr)}}
 @media print{header,footer,.sommaire,.onglets,.bandeau .actions{display:none}.lecture{display:block}.chapitre{box-shadow:none;break-inside:auto}}
 """
 
 JS = """
+if(location.protocol.startsWith('http')&&location.pathname.endsWith('/index.html'))history.replaceState(null,'',location.pathname.slice(0,-10)+location.search+location.hash);
 const q=document.getElementById('q'),r=document.getElementById('res');
 const n=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
 q.addEventListener('input',()=>{const v=n(q.value.trim());r.innerHTML='';if(v.length<2){r.hidden=true;return}
@@ -304,14 +313,57 @@ addEventListener('hashchange',suivre);suivre()})()</script>"""
     return f'<div class="h-hero c-hero"><div class="wrap"><h1>Tous les cours</h1><p class="chapo">Choisis ton classement : matière, date ou sujet.</p><div class="vues">{boutons}</div></div></div>{corps}{script}'
 
 
+def propre(h):
+    """Liens sans « index.html » : l'accueil reste a l'adresse racine du site."""
+    return re.sub(r'href="((?:\.\./)*(?:cours/[^"/#]+/)?)index\.html(#[^"]*)?"', lambda m: f'href="{(m[1] or "./") + (m[2] or "")}"', h)
+
+
+def index_html(cours, rubriques, couleurs):
+    """Page Index : toutes les notions, chapitres et outils de A a Z."""
+    entrees = {}
+
+    def ajouter(terme, detail, url, ou, k):
+        terme = re.sub(r"^[0-9]+[.] *", "", texte(terme))
+        if slug(terme) and slug(terme) != "fiche-de-revision":
+            entrees.setdefault(slug(terme), (terme, texte(detail), url, ou, k))
+
+    lignes = lambda x: re.findall(r"<tr>\s*<td[^>]*>(.*?)</td>\s*<td[^>]*>(.*?)</td>", x, re.S)
+    for c in cours:
+        for f, _, corps in c["volets"]:
+            if f != "index.html":
+                continue
+            for i, t, x in sections(corps):
+                url, k = f'cours/{c["dossier"].name}/index.html#{i}', style_matiere(c["matiere"])[1]
+                if "révision" in t.lower():
+                    for terme, detail in lignes(x):
+                        ajouter(terme, detail, url, f'{c["matiere"]} · fiche de révision', k)
+                else:
+                    ajouter(t, "", url, f'{c["matiere"]} · chapitre du {fr(c["date"])}', k)
+    for rub in rubriques:
+        for i, t, x in sections(rub["corps"]):
+            url, ou, k = f'{rub["slug"]}.html#{i}', "Bons plans · " + rub["titre"], couleurs.get(rub["slug"], "violet")
+            ajouter(t, "", url, ou, k)
+            if rub["slug"] in ("outils", "formations"):
+                for terme, detail in lignes(x):
+                    ajouter(terme, detail, url, ou, k)
+    groupes = {}
+    for cle in sorted(entrees):
+        groupes.setdefault(cle[0].upper() if cle[0].isalpha() else "0-9", []).append(entrees[cle])
+    lettres = "".join(f'<a href="#lettre-{l}">{l}</a>' for l in groupes)
+    corps = "".join(f'<section class="lettre" id="lettre-{l}"><h2>{l}</h2><ul>' + "".join(f'<li class="{k}"><a href="{u}"><b>{e(t)}</b>{f"<span>{e(d)}</span>" if d else ""}<small>{e(ou)}</small></a></li>' for t, d, u, ou, k in g) + "</ul></section>" for l, g in groupes.items())
+    script = """<script>(()=>{const f=document.getElementById('filtre'),n=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+f.addEventListener('input',()=>{const v=n(f.value.trim());document.querySelectorAll('.lettre').forEach(s=>{let k=0;s.querySelectorAll('li').forEach(l=>{l.hidden=!n(l.textContent).includes(v);k+=!l.hidden});s.hidden=!k})})})()</script>"""
+    return f'<div class="h-hero c-hero"><div class="wrap"><h1>Index</h1><p class="chapo">{len(entrees)} notions, chapitres et outils, de A à Z.</p><div class="lettres">{lettres}</div></div></div><div class="wrap az"><input id="filtre" type="search" placeholder="Filtrer l\'index…" aria-label="Filtrer l\'index">{corps}</div>{script}'
+
+
 def main():
     cours, rubriques = charger()
-    onglets = [("index.html", "Accueil"), ("cours.html", "Cours"), ("exercices.html", "Exercices"), ("evaluations.html", "À rendre"), ("bonus.html", "Bons plans")]
+    onglets = [("index.html", "Accueil"), ("cours.html", "Cours"), ("exercices.html", "Exercices"), ("evaluations.html", "À rendre"), ("bonus.html", "Bons plans"), ("notions.html", "Index")]
     index = []
     for c in cours:
         for f, nom, corps in c["volets"]:
             for i, t, x in sections(corps):
-                index.append({"t": texte(t), "o": f'{c["matiere"]} · {nom}', "u": f'cours/{c["dossier"].name}/{f}#{i}', "x": texte(x)[:6000]})
+                index.append({"t": texte(t), "o": f'{c["matiere"]} · {nom}', "u": f'cours/{c["dossier"].name}/{"" if f == "index.html" else f}#{i}', "x": texte(x)[:6000]})
     for r in rubriques:
         for i, t, x in sections(r["corps"]):
             index.append({"t": texte(t), "o": "Bons plans · " + r["titre"], "u": f'{r["slug"]}.html#{i}', "x": texte(x)[:6000]})
@@ -324,12 +376,12 @@ def main():
     def ecrire(url, titre, corps, onglet, classe=""):
         racine = "../" * url.count("/")
         nav = "".join(f'<a href="{racine}{u}"{" class=actif" if u == onglet else ""}>{e(n)}</a>' for u, n in onglets)
-        (SITE / url).write_text(f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+        (SITE / url).write_text(propre(f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>{e(titre)}</title><link rel="stylesheet" href="{racine}style.css"></head><body class="{classe}">
 <header class="top"><div class="wrap"><a class="marque" href="{racine}index.html">{ico("logo")}<span>BTS SIO cours</span></a><nav class="nav">{nav}</nav><div class="cherche"><input id="q" type="search" placeholder="Rechercher : snapshot, TPM…" aria-label="Rechercher"><div id="res" hidden></div></div></div></header>
 <main>{corps}</main>
 <footer><div class="wrap">{MENTION}</div></footer>
-<script>const RACINE="{racine}";const INDEX={donnees};{JS}</script></body></html>""", encoding="utf-8")
+<script>const RACINE="{racine}";const INDEX={donnees};{JS}</script></body></html>"""), encoding="utf-8")
 
     def avec(volet):
         return [c for c in cours if any(v[0] == volet for v in c["volets"])]
@@ -366,6 +418,7 @@ def main():
 
     ecrire("index.html", "BTS SIO cours", accueil_html(cours, rubriques, couleurs), "index.html", "home")
 
+    ecrire("notions.html", "Index · BTS SIO cours", index_html(cours, rubriques, couleurs), "notions.html", "home")
     ecrire("cours.html", "Cours · BTS SIO cours", catalogue_html(cours), "cours.html", "home")
     for url, titre, volet, chapo in (("exercices.html", "Exercices", "exercices.html", "Répondez avant d'ouvrir le corrigé."), ("evaluations.html", "À rendre", "evaluation.html", "Les évaluations et devoirs en cours.")):
         l = "".join(vedette(c, [volet], image=False) for c in avec(volet)) or "<p>Rien pour le moment.</p>"
