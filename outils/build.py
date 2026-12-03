@@ -1,7 +1,7 @@
 """Construit le site « BTS SIO cours » (statique, ouvrable en double-clic).
 
   uv run python -I cours/outils/build.py
-Entree : cours/contenu/<AAAA-MM-JJ>_<slug>/ avec meta.json {"date","matiere","titre","resume"},
+Entree : cours/contenu/<AAAA-MM-JJ>_<slug>/ avec meta.json {"date","matiere","sujet","titre","resume"},
          cours.html (fragments : un <section class="chapitre" id="ch1"><h2>..</h2>..</section> par chapitre),
          exercices.html et evaluation.html (facultatifs, meme format : onglets separes), img/.
          cours/contenu/_rubriques/<slug>.json {"ordre","onglet","titre","resume"} + <slug>.html :
@@ -141,6 +141,29 @@ a.mat:hover{transform:translateY(-6px)}
 .plan b{font:700 1.2rem/1.3 var(--sans)}.plan span{color:var(--mut);font-size:.93rem;line-height:1.55}.plan em{margin-top:auto;padding-top:12px;font-style:normal;font-weight:700;font-size:.85rem;color:var(--k)}
 .home footer{margin-top:72px}
 @media(max-width:900px){.h-hero{padding:44px 0 120px}.h-hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.h-matieres .wrap{grid-template-columns:minmax(0,1fr)}.mat .art{height:110px}.bento{grid-template-columns:minmax(0,1fr)}.plan,.plan:nth-child(-n+2){grid-column:auto}.h-bloc{padding-top:48px}}
+/* page Cours */
+.c-hero.h-hero{padding:46px 0 52px}.c-hero.h-hero .wrap{display:block}.c-hero.h-hero h1{font-size:clamp(2rem,4.4vw,3rem);margin:0 0 6px}.c-hero.h-hero p.chapo{margin-bottom:22px}
+.vues{display:inline-flex;gap:5px;flex-wrap:wrap;padding:6px;border-radius:15px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.vues button{border:0;border-radius:10px;padding:10px 20px;font:700 .95rem var(--sans);background:none;color:#cfe0ea;cursor:pointer}
+.vues button[aria-pressed=true]{background:linear-gradient(120deg,#2dd4bf,#60a5fa);color:#04121c}
+.catalogue{display:grid;grid-template-columns:290px minmax(0,1fr);gap:34px;align-items:start;padding-top:34px}.catalogue>*{min-width:0}
+.arbre{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.arbre>strong{display:block;font:800 .74rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.arbre details{border-top:1px solid var(--line);padding:9px 0}.arbre summary{cursor:pointer;font:700 .98rem var(--sans);display:flex;align-items:center;gap:10px;list-style:none}
+.arbre summary::-webkit-details-marker{display:none}.arbre summary i{width:10px;height:10px;border-radius:4px;background:var(--k);flex:none}.arbre summary small{margin-left:auto;color:var(--mut);font-weight:600}
+.arbre ul{list-style:none;margin:8px 0 0 4px;padding:0 0 0 14px;border-left:2px solid var(--ks)}.arbre li a{display:block;text-decoration:none;color:var(--ink-2);padding:7px 9px;border-radius:9px;font-size:.9rem;line-height:1.4}
+.arbre li a:hover{background:var(--ks);color:var(--k)}.arbre li small{display:block;font-weight:700;color:var(--k);font-size:.76rem}.arbre li.rien{color:var(--mut);font-size:.88rem;padding:4px 9px}
+.groupe{margin-bottom:38px;scroll-margin-top:20px}.groupe>h2{display:flex;align-items:center;gap:12px;font:800 1.55rem/1.25 var(--sans);letter-spacing:-.02em;margin:0 0 14px}
+.groupe>h2 i{width:12px;height:32px;border-radius:6px;background:var(--k);flex:none}
+.fiche{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:16px;box-shadow:0 18px 40px -28px rgba(6,18,28,.4);scroll-margin-top:20px}
+.etiquettes{display:flex;gap:8px;flex-wrap:wrap}.etiquettes span{font:700 .76rem var(--sans);border-radius:99px;padding:4px 12px;background:var(--ks);color:var(--k)}
+.fiche h3{font:700 1.32rem/1.3 var(--sans);margin:12px 0 4px}.fiche>p{color:var(--mut);font-size:.93rem;margin:0 0 14px}
+.chaps{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 14px}
+.chaps a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink-2);padding:7px 8px;border-radius:10px;font-size:.91rem;line-height:1.35}.chaps a:hover{background:var(--ks);color:var(--k)}
+.chaps i{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font:700 .74rem var(--sans);background:var(--ks);color:var(--k)}
+.fiche .h-btn{padding:10px 18px;font-size:.89rem}.fiche .h-btn.creux{border-color:var(--line-2);color:var(--ink);background:none}
+[hidden]{display:none!important}
+@media(max-width:900px){.catalogue{grid-template-columns:minmax(0,1fr);gap:20px}.arbre{position:static;max-height:none}.fiche{padding:18px 16px}.chaps{grid-template-columns:minmax(0,1fr)}}
 @media print{header,footer,.sommaire,.onglets,.bandeau .actions{display:none}.lecture{display:block}.chapitre{box-shadow:none;break-inside:auto}}
 """
 
@@ -245,6 +268,42 @@ def accueil_html(cours, rubriques, couleurs):
             f'<section class="h-bloc"><div class="wrap"><h2 class="h-titre">Les bons plans</h2><p class="h-sous">Tout ce qui se dit en cours, en dehors du programme.</p><div class="bento">{plans}</div></div></section>')
 
 
+def catalogue_html(cours):
+    """Page Cours : memes cours ranges par matiere, par date ou par sujet, avec sommaire en arbre."""
+    noms = [x[0] for x in MATIERES] + sorted({c["matiere"] for c in cours} - {x[0] for x in MATIERES})
+    sujet = lambda c: c.get("sujet") or c["titre"].split(":")[0].strip()
+    teinte = lambda c: style_matiere(c["matiere"])[1]
+    vues = (("matiere", "Par matière", [(slug(n), n, style_matiere(n)[1], [c for c in cours if c["matiere"] == n]) for n in noms]),
+            ("date", "Par date", [("date-" + d, fr(d), "teal", [c for c in cours if c["date"] == d]) for d in sorted({c["date"] for c in cours}, reverse=True)]),
+            ("sujet", "Par sujet", [("sujet-" + slug(s), s, teinte(next(c for c in cours if sujet(c) == s)), [c for c in cours if sujet(c) == s]) for s in sorted({sujet(c) for c in cours}, key=slug)]))
+
+    def fiche(c, vue):
+        base = f'cours/{c["dossier"].name}/'
+        volets = {f: x for f, _, x in c["volets"]}
+        chaps = "".join(f'<li><a href="{base}index.html#{i}"><i>{k}</i>{re.sub(r"^[0-9]+[.] *", "", t)}</a></li>' for k, (i, t, _) in enumerate(sections(volets["index.html"]), 1))
+        boutons = f'<a class="h-btn plein" href="{base}index.html">Lire le cours</a>'
+        boutons += f'<a class="h-btn creux" href="{base}exercices.html">Exercices</a>' if "exercices.html" in volets else ""
+        boutons += f'<a class="h-btn creux" href="{base}evaluation.html">À rendre</a>' if "evaluation.html" in volets else ""
+        tags = "".join(f"<span>{e(x)}</span>" for x in (fr(c["date"]), c["matiere"], sujet(c)))
+        return f'<article class="fiche {teinte(c)}" id="{vue}--{c["dossier"].name}"><div class="etiquettes">{tags}</div><h3>{e(c["titre"])}</h3><p>{e(c.get("resume", ""))}</p><ol class="chaps">{chaps}</ol><div class="actions">{boutons}</div></article>'
+
+    corps = ""
+    for vue, _, groupes in vues:
+        arbre, liste = "", ""
+        for ancre, nom, k, membres in groupes:
+            feuilles = "".join(f'<li><a href="#{vue}--{c["dossier"].name}"><small>{fr(c["date"]) if vue != "date" else e(c["matiere"])}</small>{e(c["titre"])}</a></li>' for c in membres) or '<li class="rien">Bientôt en ligne</li>'
+            arbre += f'<details class="{k}"{" open" if membres else ""}><summary><i></i>{e(nom)}<small>{len(membres)}</small></summary><ul>{feuilles}</ul></details>'
+            if membres:
+                liste += f'<section class="groupe {k}" id="{ancre}"><h2><i></i>{e(nom)}</h2>{"".join(fiche(c, vue) for c in membres)}</section>'
+        corps += f'<div class="wrap catalogue" data-vue="{vue}"{"" if vue == "matiere" else " hidden"}><aside class="arbre"><strong>Sommaire</strong>{arbre}</aside><div>{liste or "<p>Rien pour le moment.</p>"}</div></div>'
+    boutons = "".join(f'<button type="button" data-choix="{v}" aria-pressed="{"true" if v == "matiere" else "false"}">{t}</button>' for v, t, _ in vues)
+    script = """<script>(()=>{const choisir=v=>{document.querySelectorAll('[data-vue]').forEach(x=>x.hidden=x.dataset.vue!==v);document.querySelectorAll('[data-choix]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.choix===v))};
+document.querySelectorAll('[data-choix]').forEach(x=>x.onclick=()=>{choisir(x.dataset.choix);history.replaceState(null,'','#vue-'+x.dataset.choix)});
+const suivre=()=>{const h=location.hash.slice(1);if(!h)return;if(h.startsWith('vue-'))return choisir(h.slice(4));const c=document.getElementById(h);if(c){choisir(c.closest('[data-vue]').dataset.vue);c.scrollIntoView()}};
+addEventListener('hashchange',suivre);suivre()})()</script>"""
+    return f'<div class="h-hero c-hero"><div class="wrap"><h1>Tous les cours</h1><p class="chapo">Choisis ton classement : matière, date ou sujet.</p><div class="vues">{boutons}</div></div></div>{corps}{script}'
+
+
 def main():
     cours, rubriques = charger()
     onglets = [("index.html", "Accueil"), ("cours.html", "Cours"), ("exercices.html", "Exercices"), ("evaluations.html", "À rendre"), ("bonus.html", "Bons plans")]
@@ -307,10 +366,7 @@ def main():
 
     ecrire("index.html", "BTS SIO cours", accueil_html(cours, rubriques, couleurs), "index.html", "home")
 
-    liste = bandeau("Tous les cours", "Rangés par matière, du plus récent au plus ancien.", "Cours")
-    for nom in sorted({c["matiere"] for c in cours}):
-        liste += f'<div id="{slug(nom)}">' + section(nom, pluriel(sum(1 for c in cours if c["matiere"] == nom), "cours"), "".join(vedette(c) for c in cours if c["matiere"] == nom)) + "</div>"
-    ecrire("cours.html", "Cours · BTS SIO cours", liste, "cours.html")
+    ecrire("cours.html", "Cours · BTS SIO cours", catalogue_html(cours), "cours.html", "home")
     for url, titre, volet, chapo in (("exercices.html", "Exercices", "exercices.html", "Répondez avant d'ouvrir le corrigé."), ("evaluations.html", "À rendre", "evaluation.html", "Les évaluations et devoirs en cours.")):
         l = "".join(vedette(c, [volet], image=False) for c in avec(volet)) or "<p>Rien pour le moment.</p>"
         ecrire(url, f"{titre} · BTS SIO cours", bandeau(titre, chapo, "BTS SIO", "bleu") + f'<section class="s"><div class="wrap">{l}</div></section>', url)
