@@ -3,17 +3,18 @@
   uv run python -I cours/outils/build.py
 Entree : cours/contenu/<AAAA-MM-JJ>_<slug>/ avec meta.json {"date","matiere","sujet","titre","resume"},
          cours.html (fragments : un <section class="chapitre" id="ch1"><h2>..</h2>..</section> par chapitre),
-         exercices.html et evaluation.html (facultatifs, meme format : onglets separes), img/.
+         evaluation.html (facultatif, onglet separe ; <section ... data-echeance="AAAA-MM-JJ"> : le devoir
+         disparait du site une fois la date passee), img/. Pas d'exercices (retires sur ordre).
          cours/contenu/_rubriques/<slug>.json {"ordre","onglet","titre","resume"} + <slug>.html :
          pages transversales (sujets abordes hors programme), completees a chaque cours.
 Sortie : cours/site/
 """
-import html, json, pathlib, re, shutil, unicodedata
+import datetime, html, json, pathlib, re, shutil, unicodedata
 
 RACINE = pathlib.Path(__file__).resolve().parents[1]
 CONTENU, SITE = RACINE / "contenu", RACINE / "site"
 e = html.escape
-VOLETS = (("cours.html", "index.html", "Cours"), ("exercices.html", "exercices.html", "Exercices"), ("evaluation.html", "evaluation.html", "Évaluation"))
+VOLETS = (("cours.html", "index.html", "Cours"), ("evaluation.html", "evaluation.html", "Évaluation"))
 MENTION = "Fiches rédigées avec l'aide d'une IA à partir des cours et supports des enseignants, qui restent auteurs de leur enseignement. Aucun enregistrement n'est publié."
 
 # charte « éditoriale sobre » (celle des autres sites) : titres a empattements, une couleur par matiere
@@ -200,10 +201,12 @@ body.home{min-height:100vh;display:flex;flex-direction:column}.home main{flex:1}
 
 JS = """
 if(location.protocol.startsWith('http')&&location.pathname.endsWith('/index.html'))history.replaceState(null,'',location.pathname.slice(0,-10)+location.search+location.hash);
+const J=new Date(),AUJ=J.getFullYear()+'-'+String(J.getMonth()+1).padStart(2,'0')+'-'+String(J.getDate()).padStart(2,'0');
+document.querySelectorAll('[data-echeance]').forEach(x=>{if(x.dataset.echeance<AUJ){const p=x.parentElement;x.remove();if(p.matches('.liste,.lecture>div')&&!p.children.length)p.textContent='Rien à rendre pour le moment.'}});
 const q=document.getElementById('q'),r=document.getElementById('res');
 const n=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
 q.addEventListener('input',()=>{const v=n(q.value.trim());r.innerHTML='';if(v.length<2){r.hidden=true;return}
-INDEX.filter(c=>n(c.t+' '+c.o+' '+c.x).includes(v)).sort((a,b)=>n(b.t).includes(v)-n(a.t).includes(v)).slice(0,12).forEach(c=>{const a=document.createElement('a');a.href=RACINE+c.u;a.textContent=c.t;const s=document.createElement('small');s.textContent=c.o;a.append(s);r.append(a)});r.hidden=false;if(!r.childElementCount){const p=document.createElement('p');p.textContent='Aucun résultat';r.append(p)}});
+INDEX.filter(c=>!(c.f&&c.f<AUJ)&&n(c.t+' '+c.o+' '+c.x).includes(v)).sort((a,b)=>n(b.t).includes(v)-n(a.t).includes(v)).slice(0,12).forEach(c=>{const a=document.createElement('a');a.href=RACINE+c.u;a.textContent=c.t;const s=document.createElement('small');s.textContent=c.o;a.append(s);r.append(a)});r.hidden=false;if(!r.childElementCount){const p=document.createElement('p');p.textContent='Aucun résultat';r.append(p)}});
 document.addEventListener('click',e=>{if(!e.target.closest('.cherche'))r.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape')r.hidden=true});
 const som=document.querySelector('.sommaire');if(som){if(innerWidth<=900)som.querySelector('details').open=false;
 const o=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){som.querySelectorAll('a').forEach(a=>a.classList.toggle('vu',a.hash==='#'+x.target.id))}}),{rootMargin:'-90px 0px -65% 0px'});
@@ -217,7 +220,7 @@ texte = lambda h: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)))
 
 def sections(corps):
     """[(ancre, titre, contenu)] des sections d'un fragment."""
-    return re.findall(r'<section class="chapitre" id="([^"]+)">\s*<h2>(.*?)</h2>(.*?)</section>', corps, re.S)
+    return re.findall(r'<section class="chapitre" id="([^"]+)"[^>]*>\s*<h2>(.*?)</h2>(.*?)</section>', corps, re.S)
 
 
 def pluriel(n, mot):
@@ -229,6 +232,26 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", "".join(x for x in s if not unicodedata.combining(x))).strip("-")
 
 
+ECHEANCE = r'data-echeance="([0-9-]{10})"'
+
+
+def sans_perimes(corps):
+    """Retire les devoirs dont la date limite est passee."""
+    auj = datetime.date.today().isoformat()
+    return re.sub(r'<section class="chapitre"[^>]*' + ECHEANCE + r'[^>]*>.*?</section>', lambda m: "" if m[1] < auj else m[0], corps, flags=re.S)
+
+
+def echeance(c):
+    """Derniere date limite des devoirs d'un cours, ou "" si l'un d'eux n'en a pas."""
+    corps = next((x for f, _, x in c["volets"] if f == "evaluation.html"), "")
+    d = re.findall(ECHEANCE, corps)
+    return max(d) if d and len(d) == len(sections(corps)) else ""
+
+
+def attr(d):
+    return f' data-echeance="{d}"' if d else ""
+
+
 def charger():
     cours, rubriques = [], []
     for d in sorted(CONTENU.glob("*")):
@@ -236,6 +259,7 @@ def charger():
             m = json.loads(lire(d / "meta.json"))
             m["dossier"] = d
             m["volets"] = [(sortie, nom, lire(d / src)) for src, sortie, nom in VOLETS if (d / src).exists()]
+            m["volets"] = [(s, n, x) for s, n, x in ((s, n, sans_perimes(x) if s == "evaluation.html" else x) for s, n, x in m["volets"]) if sections(x)]
             cours.append(m)
     for f in (CONTENU / "_rubriques").glob("*.json"):
         m = json.loads(lire(f))
@@ -283,17 +307,17 @@ def accueil_html(cours, rubriques, couleurs):
         dernier = base + "index.html"
         volets = {f: x for f, _, x in c["volets"]}
         lignes = "".join(f'<li><a href="{dernier}#{i}"><i>{k}</i>{re.sub(r"^[0-9]+[.] *", "", t)}</a></li>' for k, (i, t, _) in enumerate(sections(volets["index.html"]), 1))
-        exos = f'<a class="h-btn creux" href="{base}exercices.html">Exercices corrigés</a>' if "exercices.html" in volets else ""
-        carte = f'<div class="carte"><div class="haut"><span>Dernier cours · {e(c["matiere"])}</span><time>{fr(c["date"])}</time></div><h2>{e(c["titre"])}</h2><ol>{lignes}</ol><div class="bas"><a class="h-btn plein" href="{dernier}">Lire le cours</a>{exos}</div></div>'
+        carte = f'<div class="carte"><div class="haut"><span>Dernier cours · {e(c["matiere"])}</span><time>{fr(c["date"])}</time></div><h2>{e(c["titre"])}</h2><ol>{lignes}</ol><div class="bas"><a class="h-btn plein" href="{dernier}">Lire le cours</a></div></div>'
     attente = [c for c in cours if any(f == "evaluation.html" for f, _, _ in c["volets"])]
     if attente:
-        rendre = f'<section class="h-bloc"><div class="wrap"><a class="rendre" href="evaluations.html"><span class="rond">{ico("formations")}</span><div><b>Évaluation à rendre</b><small>{e(" · ".join(sorted({c["matiere"] for c in attente})))} : la consigne, la notation et la date limite.</small></div><span class="go">Voir la consigne →</span></a></div></section>'
+        limites = [echeance(c) for c in attente]
+        rendre = f'<section class="h-bloc"{attr(max(limites) if all(limites) else "")}><div class="wrap"><a class="rendre" href="evaluations.html"><span class="rond">{ico("formations")}</span><div><b>Évaluation à rendre</b><small>{e(" · ".join(sorted({c["matiere"] for c in attente})))} : la consigne, la notation et la date limite.</small></div><span class="go">Voir la consigne →</span></a></div></section>'
     mats = ""
     for nom, i, k, desc in MATIERES:
         n = sum(1 for c in cours if c["matiere"] == nom)
         corps = f'{art(i)}<div class="txt"><b>{e(nom)}</b><span>{e(desc)}</span><em>{pluriel(n, "cours") + " disponible →" if n else "Bientôt en ligne"}</em></div>'
         mats += f'<a class="mat {k}" href="cours.html#{slug(nom)}">{corps}</a>' if n else f'<div class="mat {k}">{corps}</div>'
-    chiffres = "".join(f"<div><b>{v}</b><span>{t}</span></div>" for v, t in ((nb("index.html"), "chapitres"), (sum(x.count('class="exo"') for c in cours for f, _, x in c["volets"] if f == "exercices.html"), "exercices corrigés"), (sum(len(sections(r["corps"])) for r in rubriques), "bons plans")))
+    chiffres = "".join(f"<div><b>{v}</b><span>{t}</span></div>" for v, t in ((nb("index.html"), "chapitres"), (sum(len(sections(r["corps"])) for r in rubriques), "bons plans")))
     return (f'<div class="h-hero"><div class="wrap"><div><span class="pastille"><i></i>BTS Services informatiques aux organisations</span><h1>Nos cours,<span>prêts à réviser.</span></h1><p class="chapo">Chaque cours devient une fiche claire : l\'essentiel en une phrase, des schémas et les points à retenir.</p><div class="actions"><a class="h-btn plein" href="{dernier}">Commencer à lire →</a><a class="h-btn creux" href="cours.html">Tous les cours</a></div><div class="chiffres">{chiffres}</div></div>{carte}</div></div>'
             f'<section class="h-matieres"><div class="wrap">{mats}</div></section>{rendre}'
             f'<section class="h-bloc"><div class="wrap"><h2 class="h-titre">Les bons plans</h2><p class="h-sous">Tout ce qui se dit en cours, en dehors du programme.</p>{mosaique(rubriques, couleurs)}</div></section>')
@@ -313,8 +337,7 @@ def catalogue_html(cours):
         volets = {f: x for f, _, x in c["volets"]}
         chaps = "".join(f'<li><a href="{base}index.html#{i}"><i>{k}</i>{re.sub(r"^[0-9]+[.] *", "", t)}</a></li>' for k, (i, t, _) in enumerate(sections(volets["index.html"]), 1))
         boutons = f'<a class="h-btn plein" href="{base}index.html">Lire le cours</a>'
-        boutons += f'<a class="h-btn creux" href="{base}exercices.html">Exercices</a>' if "exercices.html" in volets else ""
-        boutons += f'<a class="h-btn creux" href="{base}evaluation.html">À rendre</a>' if "evaluation.html" in volets else ""
+        boutons += f'<a class="h-btn creux" href="{base}evaluation.html"{attr(echeance(c))}>À rendre</a>' if "evaluation.html" in volets else ""
         tags = "".join(f"<span>{e(x)}</span>" for x in (fr(c["date"]), c["matiere"], sujet(c)))
         return f'<article class="fiche {teinte(c)}" id="{vue}--{c["dossier"].name}"><div class="etiquettes">{tags}</div><h3>{e(c["titre"])}</h3><p>{e(c.get("resume", ""))}</p><ol class="chaps">{chaps}</ol><div class="actions">{boutons}</div></article>'
 
@@ -384,7 +407,7 @@ def mosaique(rubriques, couleurs):
 
 
 def volet_html(cours, volet, libelle):
-    """Listes Exercices et A rendre : une carte par cours."""
+    """Liste A rendre : une carte par cours, avec sa date limite."""
     s = ""
     for c in cours:
         corps = next((x for f, _, x in c["volets"] if f == volet), None)
@@ -392,18 +415,20 @@ def volet_html(cours, volet, libelle):
             continue
         url, k = f'cours/{c["dossier"].name}/{volet}', style_matiere(c["matiere"])[1]
         points = "".join(f'<li><a href="{url}#{i}"><i>{n}</i>{re.sub(r"^[0-9]+[.] *", "", t)}</a></li>' for n, (i, t, _) in enumerate(sections(corps), 1))
-        s += f'<article class="fiche {k}"><div class="etiquettes"><span>{fr(c["date"])}</span><span>{e(c["matiere"])}</span></div><h3>{e(c["titre"])}</h3><ol class="chaps">{points}</ol><div class="actions"><a class="h-btn plein" href="{url}">{libelle}</a><a class="h-btn creux" href="cours/{c["dossier"].name}/index.html">Revoir le cours</a></div></article>'
+        limite = echeance(c)
+        quand = f"<span>Avant le {fr(limite)}</span>" if limite else ""
+        s += f'<article class="fiche {k}"{attr(limite)}><div class="etiquettes">{quand}<span>{e(c["matiere"])}</span></div><h3>{e(c["titre"])}</h3><ol class="chaps">{points}</ol><div class="actions"><a class="h-btn plein" href="{url}">{libelle}</a><a class="h-btn creux" href="cours/{c["dossier"].name}/index.html">Revoir le cours</a></div></article>'
     return f'<div class="wrap liste">{s or "<p>Rien pour le moment.</p>"}</div>'
 
 
 def main():
     cours, rubriques = charger()
-    onglets = [("index.html", "Accueil"), ("cours.html", "Cours"), ("exercices.html", "Exercices"), ("evaluations.html", "À rendre"), ("bonus.html", "Bons plans"), ("notions.html", "Index")]
+    onglets = [("index.html", "Accueil"), ("cours.html", "Cours"), ("evaluations.html", "À rendre"), ("bonus.html", "Bons plans"), ("notions.html", "Index")]
     index = []
     for c in cours:
         for f, nom, corps in c["volets"]:
             for i, t, x in sections(corps):
-                index.append({"t": texte(t), "o": f'{c["matiere"]} · {nom}', "u": f'cours/{c["dossier"].name}/{"" if f == "index.html" else f}#{i}', "x": texte(x)[:6000]})
+                index.append({"t": texte(t), "o": f'{c["matiere"]} · {nom}', "u": f'cours/{c["dossier"].name}/{"" if f == "index.html" else f}#{i}', "x": texte(x)[:6000], "f": echeance(c) if f == "evaluation.html" else ""})
     for r in rubriques:
         for i, t, x in sections(r["corps"]):
             index.append({"t": texte(t), "o": "Bons plans · " + r["titre"], "u": f'{r["slug"]}.html#{i}', "x": texte(x)[:6000]})
@@ -433,7 +458,7 @@ def main():
     ecrire("index.html", "BTS SIO cours", accueil_html(cours, rubriques, couleurs), "index.html")
     ecrire("notions.html", "Index · BTS SIO cours", index_html(cours, rubriques, couleurs), "notions.html")
     ecrire("cours.html", "Cours · BTS SIO cours", catalogue_html(cours), "cours.html")
-    for url, titre, volet, chapo, libelle in (("exercices.html", "Exercices", "exercices.html", "Réponds avant d'ouvrir le corrigé.", "Faire les exercices"), ("evaluations.html", "À rendre", "evaluation.html", "Les évaluations et devoirs en cours.", "Voir la consigne")):
+    for url, titre, volet, chapo, libelle in (("evaluations.html", "À rendre", "evaluation.html", "Les évaluations et devoirs en cours.", "Voir la consigne"),):
         ecrire(url, f"{titre} · BTS SIO cours", bandeau(titre, chapo, "BTS SIO") + volet_html(cours, volet, libelle), url)
     ecrire("bonus.html", "Bons plans · BTS SIO cours", bandeau("Les bons plans", "Outils, conseils, formations et anecdotes entendus en cours.", "Au-delà du programme") + f'<div class="wrap h-bloc">{mosaique(rubriques, couleurs)}</div>', "bonus.html")
 
@@ -455,12 +480,12 @@ def main():
         if (c["dossier"] / "img").exists():
             shutil.copytree(c["dossier"] / "img", SITE / dossier / "img")
         for f, nom, contenu in c["volets"]:
-            barre = "".join(f'<a href="{g}"{" class=actif" if g == f else ""}>{n}</a>' for g, n, _ in c["volets"])
+            barre = "".join(f'<a href="{g}"{" class=actif" if g == f else ""}{attr(echeance(c)) if g == "evaluation.html" else ""}>{n}</a>' for g, n, _ in c["volets"])
             ancre = next((i for i, t, _ in sections(contenu) if "révision" in t.lower()), None)
             raccourci = f'<a class="h-btn creux" href="#{ancre}">Aller à la fiche de révision</a>' if ancre and nom == "Cours" else ""
             fil = f'<p class="fil"><a href="../../index.html">Accueil</a> › <a href="../../cours.html">Cours</a> › <a href="../../cours.html#{slug(c["matiere"])}">{e(c["matiere"])}</a></p>'
             tete = bandeau(c["titre"], c.get("resume", ""), f'{c["matiere"]} · {fr(c["date"])}', f'<div class="actions"><div class="onglets">{barre}</div>{raccourci}</div>', fil)
-            onglet = {"index.html": "cours.html", "exercices.html": "exercices.html", "evaluation.html": "evaluations.html"}[f]
+            onglet = {"index.html": "cours.html", "evaluation.html": "evaluations.html"}[f]
             ecrire(f"{dossier}/{f}", f'{c["titre"]} · {nom}', tete + lecture(contenu), onglet, "home lire")
     print(f"site : {len(cours)} cours, {len(rubriques)} rubriques -> {SITE / 'index.html'}")
 
