@@ -53,7 +53,7 @@ def page(titre, corps, racine, arbre, index):
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>{e(titre)}</title><link rel="stylesheet" href="{racine}style.css"></head><body>
 <header><strong><a href="{racine}index.html">BTS SIO cours</a></strong><input id="q" placeholder="Rechercher dans les cours" aria-label="Rechercher"></header>
-<div class="page"><nav>{arbre.replace('@R@', racine)}</nav><main><div id="res" class="carte" hidden></div>{corps}</main></div>
+<div class="page"><nav>{arbre.replace('@R@', racine)}</nav><main><div id="res" class="carte" hidden></div>{corps}<p class="meta">Fiches rédigées avec l'aide d'une IA à partir des cours et supports des enseignants, qui restent auteurs de leur enseignement. Aucun enregistrement n'est publié. Destiné à la classe.</p></main></div>
 <script>const RACINE="{racine}";const INDEX={index};{JS}</script></body></html>"""
 
 
