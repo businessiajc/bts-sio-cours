@@ -10,6 +10,7 @@ header strong{font-size:18px}input{margin-left:auto;padding:8px 12px;border:1px 
 .page>*{min-width:0}figure{max-width:760px;margin-left:0}h1,h2,h3,a,code{overflow-wrap:anywhere}
 nav{font-size:14px}nav details{margin:4px 0 4px 6px}nav summary{cursor:pointer;font-weight:600}nav ul{margin:4px 0;padding-left:18px}
 .sommaire{list-style:none;padding-left:0}
+.onglets{display:flex;gap:6px;margin-bottom:14px}.onglets a{padding:8px 18px;border:1px solid var(--trait);border-radius:999px;background:var(--carte);font-weight:600}.onglets a.actif{background:var(--bleu);border-color:var(--bleu);color:var(--carte)}
 article,.carte{background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:24px 28px;margin-bottom:18px}
 h1{margin-top:0;line-height:1.25}h2{border-bottom:2px solid var(--trait);padding-bottom:6px;margin-top:36px}h3{margin-top:24px}
 .meta{color:var(--doux);font-size:14px}img{max-width:100%;border:1px solid var(--trait);border-radius:10px}figure{margin:18px 0}figcaption{color:var(--doux);font-size:14px}

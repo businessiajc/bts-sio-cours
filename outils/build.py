@@ -2,6 +2,7 @@
 
   uv run python -I cours/outils/build.py
 Entree : cours/contenu/<AAAA-MM-JJ>_<slug>/ avec meta.json {"date","matiere","titre","resume"},
+         exercices.html (facultatif, meme format : onglet separe),
          cours.html (fragments : un <section class="chapitre" id="ch1"><h2>..</h2>..</section> par chapitre)
          et img/ (captures retenues). Sortie : cours/site/
 """
@@ -23,6 +24,7 @@ header strong{font-size:18px}input{margin-left:auto;padding:8px 12px;border:1px 
 .page>*{min-width:0}figure{max-width:760px;margin-left:0}h1,h2,h3,a,code{overflow-wrap:anywhere}
 nav{font-size:14px}nav details{margin:4px 0 4px 6px}nav summary{cursor:pointer;font-weight:600}nav ul{margin:4px 0;padding-left:18px}
 .sommaire{list-style:none;padding-left:0}
+.onglets{display:flex;gap:6px;margin-bottom:14px}.onglets a{padding:8px 18px;border:1px solid var(--trait);border-radius:999px;background:var(--carte);font-weight:600}.onglets a.actif{background:var(--bleu);border-color:var(--bleu);color:var(--carte)}
 article,.carte{background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:24px 28px;margin-bottom:18px}
 h1{margin-top:0;line-height:1.25}h2{border-bottom:2px solid var(--trait);padding-bottom:6px;margin-top:36px}h3{margin-top:24px}
 .meta{color:var(--doux);font-size:14px}img{max-width:100%;border:1px solid var(--trait);border-radius:10px}figure{margin:18px 0}figcaption{color:var(--doux);font-size:14px}
@@ -87,9 +89,14 @@ def main():
         dest.mkdir(parents=True)
         if (c["dossier"] / "img").exists():
             shutil.copytree(c["dossier"] / "img", dest / "img")
-        sommaire = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in c["chapitres"])
-        corps = f'<article><div class="meta">{fr(c["date"])} · {e(c["matiere"])}</div><h1>{e(c["titre"])}</h1><p>{e(c.get("resume", ""))}</p><ul class="sommaire">{sommaire}</ul>{c["corps"]}</article>'
-        (dest / "index.html").write_text(page(c["titre"], corps, "../../", arbre, index), encoding="utf-8")
+        ex = c["dossier"] / "exercices.html"
+        pages = [("index.html", "Cours", c["corps"])] + ([("exercices.html", "Exercices", ex.read_text(encoding="utf-8-sig"))] if ex.exists() else [])
+        for fichier, onglet, contenu in pages:
+            barre = "".join(f'<a href="{f}"{" class=actif" if f == fichier else ""}>{o}</a>' for f, o, _ in pages) if len(pages) > 1 else ""
+            sommaire = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in re.findall(r'<section class="chapitre" id="([^"]+)">\s*<h2>(.*?)</h2>', contenu, re.S))
+            resume = f'<p>{e(c.get("resume", ""))}</p>' if onglet == "Cours" else ""
+            corps = f'<div class="onglets">{barre}</div><article><div class="meta">{fr(c["date"])} · {e(c["matiere"])}</div><h1>{e(c["titre"])}</h1>{resume}<ul class="sommaire">{sommaire}</ul>{contenu}</article>'
+            (dest / fichier).write_text(page(f'{c["titre"]} · {onglet}', corps, "../../", arbre, index), encoding="utf-8")
     print(f"site : {len(cours)} cours -> {SITE / 'index.html'}")
 
 
