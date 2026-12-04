@@ -1,0 +1,194 @@
+<section class="chapitre" id="ch1"><h2>1. Le projet : Campus Horizon</h2><p class="essentiel">Remplacer les pannes signalées par mail, sur papier ou à l'oral par une application web.</p>
+<p>Le campus (fictif, repris du TD2) compte <strong>250 ordinateurs</strong>, 2 techniciens et 1 gestionnaire de parc. Des pannes sont oubliées, d'autres signalées trois fois.</p>
+<h3>Les trois morceaux de l'application</h3>
+<div class="flux"><div class="bloc">Navigateur<small>HTML, CSS, JavaScript : ce que voit l'utilisateur</small></div><div class="fleche">HTTP</div><div class="bloc">Serveur web<small>Python : reçoit, vérifie, interroge, répond</small></div><div class="fleche">SQL</div><div class="bloc">Base de données<small>MySQL : postes, utilisateurs, incidents</small></div></div>
+<h3>Qui fait quoi</h3>
+<table><tr><th>Utilisateur</th><th>Ce qu'il fait dans l'application</th></tr>
+<tr><td>Élèves, enseignants, personnel administratif</td><td>Signalent un incident sur un poste, avec un formulaire</td></tr>
+<tr><td>Technicien</td><td>Consulte les incidents et l'historique d'un poste avant d'intervenir</td></tr>
+<tr><td>Gestionnaire de parc</td><td>Valide les nouveaux types d'incidents, repère les postes à renouveler</td></tr>
+<tr><td>Responsable du service</td><td>Voit les pannes les plus fréquentes (statistiques)</td></tr></table>
+<div class="retenir">Trois fonctions indispensables : la liste des incidents, l'historique d'un poste, le formulaire de signalement.</div>
+<div class="plustard">Le projet du cours de développement : une application complète, de la page web à la base MySQL.</div></section>
+
+<section class="chapitre" id="ch2"><h2>2. Client et serveur</h2><p class="essentiel">Le client demande, le serveur attend les demandes et répond.</p>
+<div class="flux"><div class="bloc">Client<small>envoie une demande</small></div><div class="fleche">requête</div><div class="bloc">Serveur<small>traite la demande</small></div><div class="fleche">réponse</div><div class="bloc">Client<small>reçoit le résultat</small></div></div>
+<p>« Client » et « serveur » désignent d'abord des <strong>rôles</strong>, joués par des programmes. La machine qui les héberge vient après.</p>
+<div class="retenir">Un même programme peut jouer les deux rôles : le serveur Python est <strong>serveur</strong> pour le navigateur et <strong>client</strong> de MySQL.</div>
+<div class="plustard">La même logique se retrouve partout en système et réseaux : annuaire, fichiers, messagerie, machines virtuelles.</div>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">Est-ce que ça a un rapport avec la virtualisation et les réseaux ?</p><p>Oui : on travaille ici côté application, mais c'est lié au réseau. Observer ce qui circule entre une machine et une VM est un bon exemple de dialogue client-serveur.</p></div>
+<div class="question"><p class="q">Un client peut-il aussi être un serveur ?</p><p>Oui, selon l'échange. Le serveur web devient client quand il interroge la base de données.</p></div></section>
+
+<section class="chapitre" id="ch3"><h2>3. Comment fonctionne le web</h2><p class="essentiel">Un nom de site est traduit en adresse IP, puis le navigateur demande la page au serveur.</p>
+<p>Le <strong>DNS</strong> (<em>Domain Name System</em>) traduit un nom de site en adresse IP, comme les contacts d'un téléphone retrouvent un numéro à partir d'un nom. <strong>HTTP</strong> (<em>HyperText Transfer Protocol</em>) est la langue parlée entre le navigateur et le serveur.</p>
+<div class="flux vertical"><div class="bloc">1. Vous tapez l'adresse du site</div><div class="fleche"></div><div class="bloc">2. Le DNS donne l'adresse IP du serveur</div><div class="fleche"></div><div class="bloc">3. Le navigateur envoie une requête HTTP</div><div class="fleche"></div><div class="bloc">4. Le serveur répond (code 200) avec le HTML</div><div class="fleche"></div><div class="bloc">5. Le navigateur affiche la page</div></div>
+<div class="retenir">Adresse → DNS → requête → réponse → affichage.</div>
+<div class="plustard">Dépanner « le site ne s'ouvre pas » : est-ce le nom (DNS), le réseau ou le serveur ?</div>
+<p>Lecture conseillée : <a href="https://developer.mozilla.org/fr/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">Comment fonctionne le web (MDN)</a>.</p></section>
+
+<section class="chapitre" id="ch4"><h2>4. Qui parle à qui : trois scénarios</h2><p class="essentiel">Le navigateur ne parle jamais directement à la base de données.</p>
+<div class="retenir">Seul le serveur web connaît le mot de passe de la base. Tout passe par lui.</div>
+<h3>Scénario A : le poste existe</h3>
+<table><tr><th>N°</th><th>De → Vers</th><th>Message</th></tr>
+<tr><td>1</td><td>Navigateur → Serveur web</td><td><code>GET /postes/PC-B12-02/incidents</code></td></tr>
+<tr><td>2</td><td>Serveur web → SGBD</td><td>Requête SQL : les incidents de ce poste</td></tr>
+<tr><td>3</td><td>SGBD → Serveur web</td><td>Les lignes trouvées (3 incidents)</td></tr>
+<tr><td>4</td><td>Serveur web → Navigateur</td><td><strong>200</strong> avec la liste des incidents</td></tr></table>
+<h3>Scénario B : le poste n'existe pas</h3>
+<table><tr><th>N°</th><th>De → Vers</th><th>Message</th></tr>
+<tr><td>1</td><td>Navigateur → Serveur web</td><td><code>GET /postes/PC-Z99/incidents</code></td></tr>
+<tr><td>2</td><td>Serveur web → SGBD</td><td>Requête SQL de vérification</td></tr>
+<tr><td>3</td><td>SGBD → Serveur web</td><td>Aucune ligne</td></tr>
+<tr><td>4</td><td>Serveur web → Navigateur</td><td><strong>404</strong>, ressource introuvable</td></tr></table>
+<h3>Scénario C : la base est arrêtée</h3>
+<table><tr><th>N°</th><th>De → Vers</th><th>Message</th></tr>
+<tr><td>1</td><td>Navigateur → Serveur web</td><td>La même demande qu'en A</td></tr>
+<tr><td>2</td><td>Serveur web → SGBD</td><td>Requête SQL qui reste sans réponse</td></tr>
+<tr><td>3</td><td>Serveur web → Navigateur</td><td><strong>500</strong>, erreur côté serveur</td></tr></table>
+<p>Entre le serveur web et la base, ce n'est pas un <code>GET</code> : c'est une <strong>requête SQL</strong>. Et c'est le serveur web qui choisit le code envoyé au navigateur.</p>
+<div class="retenir">Base vide pour cette recherche = 404. Base muette = erreur 5xx.</div>
+<div class="plustard">Dessiner ces échanges avant de coder : c'est la conception d'une application.</div>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">Faut-il lancer le code pour trouver ces messages ?</p><p>Non, c'est un exercice de raisonnement : on liste les acteurs, on applique la règle d'or, on suit l'aller puis le retour.</p></div>
+<div class="question"><p class="q">Base arrêtée : 500 ou 503 ?</p><p>Les deux commencent par 5 : la panne est côté serveur. <strong>500</strong> est l'erreur interne générale (le code du carnet) ; <strong>503</strong> signale un service temporairement indisponible, par exemple en maintenance.</p></div></section>
+
+<section class="chapitre" id="ch5"><h2>5. HTTP : méthodes et codes</h2><p class="essentiel">La méthode dit ce que le client veut faire ; le code dit comment ça s'est passé.</p>
+<table><tr><th>Méthode</th><th>Sert à</th><th>Dans le projet</th></tr>
+<tr><td><code>GET</code></td><td>Lire</td><td>Afficher la liste des incidents</td></tr>
+<tr><td><code>POST</code></td><td>Envoyer des données pour créer</td><td>Envoyer le formulaire de signalement</td></tr>
+<tr><td><code>PUT</code> / <code>PATCH</code></td><td>Modifier</td><td>Changer le type d'un incident</td></tr>
+<tr><td><code>DELETE</code></td><td>Supprimer</td><td>Supprimer un doublon</td></tr></table>
+<table><tr><th>Code</th><th>Signification</th><th>Qui doit corriger ?</th></tr>
+<tr><td>200</td><td>OK, voici la réponse</td><td>Personne</td></tr>
+<tr><td>201</td><td>Créé (après un POST réussi)</td><td>Personne</td></tr>
+<tr><td>301, 307</td><td>Redirection : la ressource est ailleurs</td><td>Personne, le navigateur suit</td></tr>
+<tr><td>304</td><td>Pas modifié : utilisez votre copie</td><td>Personne</td></tr>
+<tr><td>400</td><td>Requête mal formée</td><td>Le client</td></tr>
+<tr><td>401 / 403</td><td>S'identifier / identifié mais pas autorisé</td><td>Le client</td></tr>
+<tr><td>404</td><td>Ressource introuvable</td><td>Le client</td></tr>
+<tr><td>500</td><td>Erreur interne du serveur</td><td>Le serveur</td></tr></table>
+<div class="retenir">Retenir le premier chiffre : 2 = réussi, 3 = redirection ou cache, 4 = la requête est fautive, 5 = le serveur est fautif.</div>
+<div class="plustard">Lire un code d'erreur permet de savoir tout de suite où chercher la panne.</div></section>
+
+<section class="chapitre" id="ch6"><h2>6. Observer avec les outils du navigateur</h2><p class="essentiel">L'onglet Réseau montre chaque requête, sa méthode et son code.</p>
+<div class="flux vertical"><div class="bloc">Ouvrir les outils<small>F12, ou Ctrl + Maj + I (le seul raccourci sur Opera), ou clic droit &gt; Inspecter</small></div><div class="fleche"></div><div class="bloc">Onglet Réseau (Network)<small>cocher « Conserver le journal » (Preserve log)</small></div><div class="fleche"></div><div class="bloc">Vider la liste<small>bouton rond barré, pour repartir de zéro</small></div><div class="fleche"></div><div class="bloc">Aller sur la page ou appuyer sur F5<small>puis lire les colonnes Méthode et État</small></div></div>
+<table><tr><th>Expérience</th><th>Ce qu'on observe</th></tr>
+<tr><td>Ouvrir <a href="https://fr.wikipedia.org/wiki/Hypertext_Transfer_Protocol">la page Wikipédia sur HTTP</a></td><td>La page en <code>GET</code> / 200, suivie de dizaines de requêtes : le HTML n'est que le squelette, il appelle d'autres fichiers (CSS, JavaScript, images)</td></tr>
+<tr><td>Demander une page qui n'existe pas</td><td>404 : la demande est fautive, le serveur fonctionne puisqu'il répond</td></tr>
+<tr><td>Recharger avec F5</td><td>Des 304 ou des mentions « cache » : le navigateur réutilise sa copie, c'est plus rapide et ça consomme moins</td></tr>
+<tr><td>Taper l'adresse en <code>http://</code> sans le s</td><td>Une redirection 301 ou 307 vers <code>https://</code>, la version chiffrée</td></tr></table>
+<div class="retenir">Le « s » de https signifie <em>secure</em> : les échanges sont chiffrés, illisibles pour qui écoute le réseau.</div>
+<div class="plustard">C'est le premier réflexe de dépannage d'un site : regarder ce qui est demandé et ce qui revient.</div>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">F12 active le mode avion (ou ouvre un autre outil) sur mon portable.</p><p>Essayer <code>Fn + F12</code>, ou clic droit sur la page puis « Inspecter ».</p></div>
+<div class="question"><p class="q">Je ne vois pas la colonne des codes.</p><p>Clic droit sur la ligne des titres de colonnes pour afficher « État » (Status) et « Méthode ». Cliquer sur une requête donne aussi tout son détail.</p></div>
+<div class="question"><p class="q">L'adresse repasse toute seule en https et je ne vois pas de redirection.</p><p>Le navigateur se souvient du site et bascule parfois lui-même en https (mécanisme HSTS), ou ressert son cache (304). Garder « Conserver le journal » coché, désactiver le cache, essayer en navigation privée et recharger : la ligne en 301 ou 307 finit par apparaître en haut ou en bas de la liste.</p></div></section>
+
+<section class="chapitre" id="ch7"><h2>7. Envoyer des données : POST et JSON</h2><p class="essentiel">POST envoie des données au serveur, le plus souvent au format JSON.</p>
+<p>Le serveur utilisé en cours est un <strong>serveur d'écho</strong> : il renvoie ce qu'il reçoit et n'enregistre rien.</p>
+<h3>Depuis la console du navigateur</h3>
+<pre><code>fetch("https://echo.hoppscotch.io/incidents", {
+  method: "POST",
+  headers: {"Content-Type": "application/json"},
+  body: JSON.stringify({poste: "PC-B12-02", description: "Écran noir"})
+})</code></pre>
+<table><tr><th>Morceau</th><th>Rôle</th></tr>
+<tr><td>L'adresse</td><td>À qui on envoie</td></tr>
+<tr><td><code>method</code></td><td>Ce qu'on veut faire : ici créer</td></tr>
+<tr><td><code>Content-Type</code></td><td>Annonce le format des données : JSON</td></tr>
+<tr><td><code>body</code></td><td>Les données elles-mêmes</td></tr></table>
+<p>Dans l'onglet Réseau, la requête se lit en trois endroits : <strong>En-têtes</strong> (méthode, code), <strong>Charge utile</strong> (ce qui est envoyé), <strong>Réponse</strong> (ce qui revient). <code>Promise {&lt;pending&gt;}</code> dans la console n'est pas une erreur : la requête est partie.</p>
+<div class="retenir">Ne jamais coller dans la console un code donné par un inconnu : des escrocs s'en servent pour voler des comptes. C'est pourquoi le navigateur demande d'abord de taper <code>allow pasting</code> (autoriser le collage).</div>
+<h3>Sans écrire de code : Hoppscotch</h3>
+<p>Sur <a href="https://hoppscotch.io">hoppscotch.io</a> : choisir la méthode, écrire l'adresse, ajouter pour un POST un corps de requête en <code>application/json</code>, puis « Envoyer ».</p>
+<div class="flux"><div class="bloc">Adresse<small>l'enveloppe</small></div><div class="fleche">+</div><div class="bloc">Méthode POST<small>« je vous envoie quelque chose »</small></div><div class="fleche">+</div><div class="bloc">Corps en JSON<small>la lettre</small></div><div class="fleche">Envoyer</div><div class="bloc">Réponse<small>code et contenu</small></div></div>
+<div class="retenir">200 = « OK, voici la réponse ». 201 = « OK, et j'ai créé un nouvel élément ».</div>
+<div class="plustard">Tester un serveur avant même que la page web existe.</div></section>
+
+<section class="chapitre" id="ch8"><h2>8. Un premier serveur Python : le collecteur de logs</h2><p class="essentiel">Un serveur attend des lignes de journal, un client les envoie.</p>
+<p>Un <strong>log</strong> est une ligne de texte qui décrit un événement :</p>
+<pre><code>2026-12-03 09:14:03;PC-B12-02;ERREUR;Écran noir
+date et heure      ; poste   ; niveau ; message</code></pre>
+<h3>Le serveur fourni</h3>
+<pre><code>import socket
+
+ADRESSE = "127.0.0.1"    # cet ordinateur
+PORT = 5140              # le numéro de porte écouté
+
+serveur = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)   # UDP
+serveur.bind((ADRESSE, PORT))
+print("Collecteur en écoute sur le port", PORT)
+
+en_marche = True
+while en_marche:
+    donnees, expediteur = serveur.recvfrom(1024)   # attend un message
+    ligne = donnees.decode("utf-8")                # octets reçus -> texte
+    if ligne == "STOP":
+        en_marche = False
+    else:
+        print("Reçu de", expediteur[0], ":", ligne)
+
+print("Collecteur arrêté.")</code></pre>
+<h3>Le client fourni</h3>
+<pre><code>import socket
+
+ADRESSE_SERVEUR = "127.0.0.1"
+PORT = 5140
+
+client = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+ligne = "2026-12-03 09:14:03;PC-B12-02;ERREUR;Écran noir"
+client.sendto(ligne.encode("utf-8"), (ADRESSE_SERVEUR, PORT))   # texte -> octets, puis envoi
+print("Envoyé :", ligne)</code></pre>
+<div class="flux"><div class="bloc">client.py<small>encode puis sendto</small></div><div class="fleche">UDP, port 5140</div><div class="bloc">serveur_collecteur.py<small>recvfrom puis decode</small></div></div>
+<h3>Lancer les deux programmes</h3>
+<div class="flux vertical"><div class="bloc">Ouvrir le dossier dans VS Code<small>le dossier entier, décompressé</small></div><div class="fleche"></div><div class="bloc">Terminal 1 : <code>python serveur_collecteur.py</code><small>il affiche qu'il écoute, puis attend</small></div><div class="fleche"></div><div class="bloc">Diviser le terminal, puis <code>python client.py</code><small>la ligne arrive dans le premier terminal</small></div></div>
+<p>Ne pas utiliser le bouton « lancer » : il réutilise le terminal déjà occupé. Pour arrêter le serveur : la corbeille de son terminal (Ctrl + C ne suffit pas sous Windows tant qu'il attend). Après une modification : <code>Ctrl + S</code>, puis relancer.</p>
+<h3>UDP et TCP</h3>
+<table><tr><th></th><th>UDP</th><th>TCP</th></tr>
+<tr><td>Vérifie l'arrivée</td><td>Non</td><td>Oui</td></tr>
+<tr><td>Atout</td><td>Simple et rapide</td><td>Fiable</td></tr>
+<tr><td>Exemple</td><td>Collecteurs de logs (syslog)</td><td>HTTP/1.1 et HTTP/2</td></tr></table>
+<p>La version la plus récente, HTTP/3, passe par QUIC, un protocole bâti sur UDP.</p>
+<div class="retenir">Serveur arrêté : en UDP, le client envoie quand même et n'est pas prévenu que personne n'a reçu.</div>
+<div class="plustard">Centraliser les journaux de tout un parc pour repérer les pannes sans attendre un signalement.</div></section>
+
+<section class="chapitre" id="ch9"><h2>9. Les outils Python du collecteur</h2><p class="essentiel">Saisir en boucle, découper une ligne, compter, vérifier ce qu'on reçoit.</p>
+<h3>Répéter une saisie jusqu'à un mot d'arrêt</h3>
+<pre><code>mot = ""
+while mot != "FIN":
+    mot = input("Un mot (FIN pour arrêter) : ")
+    print("Reçu :", mot)</code></pre>
+<h3>Découper une ligne avec split</h3>
+<pre><code>fiche = "Martin;SIO1;Toulouse"
+morceaux = fiche.split(";")     # ['Martin', 'SIO1', 'Toulouse']
+print(morceaux[1])              # SIO1 : les indices commencent à 0</code></pre>
+<h3>Compter avec un accumulateur</h3>
+<pre><code>total = 0                       # avant la boucle, une seule fois
+for note in [12, 8, 15]:
+    if note >= 10:
+        total = total + 1       # +1 à chaque cas trouvé
+        print("Réussites :", total)</code></pre>
+<p>Placé dans la boucle, <code>total = 0</code> remettrait le compte à zéro à chaque tour.</p>
+<h3>Vérifier avant d'utiliser</h3>
+<pre><code>if len(morceaux) != 3:
+    print("Ligne ignorée")      # sinon morceaux[2] ferait planter le programme</code></pre>
+<div class="retenir">Un serveur ne doit jamais faire confiance à ce qu'il reçoit : n'importe qui peut lui envoyer n'importe quoi.</div>
+<div class="plustard">Valider les données reçues est la première règle de sécurité d'une application.</div></section>
+
+<section class="chapitre" id="revision"><h2>10. Fiche de révision</h2><p class="essentiel">Tout ce qu'il faut savoir expliquer.</p>
+<table><tr><th>Notion</th><th>À savoir</th></tr>
+<tr><td>Client / serveur</td><td>L'un demande, l'autre attend et répond ; ce sont des rôles</td></tr>
+<tr><td>DNS</td><td>Traduit un nom de site en adresse IP</td></tr>
+<tr><td>HTTP / HTTPS</td><td>Langue du web ; HTTPS la chiffre</td></tr>
+<tr><td>Règle d'or</td><td>Le navigateur ne parle jamais à la base de données</td></tr>
+<tr><td>GET / POST</td><td>Lire / envoyer pour créer</td></tr>
+<tr><td>Codes 2xx à 5xx</td><td>Réussite, redirection ou cache, faute de la requête, faute du serveur</td></tr>
+<tr><td>Cache et 304</td><td>Le navigateur réutilise sa copie quand rien n'a changé</td></tr>
+<tr><td>JSON</td><td>Format texte pour échanger des données</td></tr>
+<tr><td>Socket UDP</td><td><code>bind</code> et <code>recvfrom</code> côté serveur, <code>sendto</code> côté client</td></tr>
+<tr><td>UDP / TCP</td><td>Sans vérification d'arrivée / avec</td></tr>
+<tr><td>127.0.0.1</td><td>Sa propre machine</td></tr>
+<tr><td>split et indices</td><td>Découpe un texte en liste, numérotée à partir de 0</td></tr>
+<tr><td>Accumulateur</td><td>Initialisé avant la boucle</td></tr></table></section>
