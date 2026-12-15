@@ -1,0 +1,165 @@
+<section class="chapitre" id="ch1"><h2>1. Quel langage pour quoi faire</h2><p class="essentiel">Il n'y a pas de meilleur langage dans l'absolu : on choisit selon la cible (web, mobile, logiciel, données) et selon les compétences de l'équipe.</p>
+<h3>Le web : deux côtés</h3>
+<div class="flux"><div class="bloc">Navigateur (front)<small>un seul langage exécuté : JavaScript</small></div><div class="fleche">requêtes</div><div class="bloc">Serveur (back)<small>presque tous les langages : PHP, Python, JS/TypeScript, Java, C#, Go, Rust, Ruby…</small></div></div>
+<ul><li><strong>Côté navigateur, pas le choix : JavaScript.</strong> <strong>TypeScript</strong> est une surcouche typée de JavaScript : le navigateur ne l'exécute pas, il est d'abord <strong>compilé en JavaScript</strong>.</li>
+<li><strong>Flash</strong> (Adobe) a longtemps servi aux animations et aux jeux dans le navigateur. C'était une « boîte noire » que le navigateur ne contrôlait pas : un gros problème de sécurité. Adobe a arrêté son support fin 2020 ; les navigateurs ne l'exécutent plus.</li>
+<li><strong>Java</strong> s'exécute dans une machine virtuelle (la <strong>JVM</strong>) : il tourne partout, mais demande beaucoup de ressources rien que pour démarrer. Très présent dans les grandes entreprises et les banques en France : lourd, mais fiable.</li></ul>
+<h3>Le mobile</h3>
+<table><tr><th>Famille</th><th>Principe</th><th>Exemples</th></tr>
+<tr><td>Natif</td><td>Langage du système du téléphone</td><td>iPhone : <strong>Swift</strong> (avant Objective-C) ; Android : <strong>Kotlin</strong></td></tr>
+<tr><td>Web emballé</td><td>Une page web (HTML, CSS, JS) affichée dans une « webview » installée comme une appli</td><td><strong>Capacitor</strong></td></tr>
+<tr><td>Traduit en natif</td><td>On code en JavaScript, le moteur produit une vraie appli native</td><td><strong>React Native</strong></td></tr></table>
+<h3>Les logiciels installés (« clients lourds ») et le reste</h3>
+<ul><li>Faisables en C, C++, C#, Rust, Java, Swift, Go, Python, JavaScript… <strong>C# / .NET</strong> reste surtout tourné vers Windows ; <strong>Python</strong> fonctionne sur tous les systèmes.</li>
+<li><strong>Rust</strong> et <strong>Go</strong> montent fortement : plus durs à apprendre, mais très performants. On les réserve souvent à la partie critique (exemple du cours : une application en TypeScript dont seul l'algorithme de planification, très lourd, est écrit en Rust).</li>
+<li><strong>Données et sciences</strong> : Python pour l'analyse et le calcul ; <strong>R</strong>, langage dédié aux statistiques, qui ne sert qu'à ça.</li></ul>
+<div class="retenir">Navigateur = JavaScript, toujours. Serveur = au choix. Le bon langage dépend du besoin, pas de l'ego du développeur.</div>
+<div class="plustard">Choisir une « stack » pour le projet de BTS ; JavaScript et le framework React sont très demandés en stage et en alternance.</div>
+<div class="question"><p class="q">Peut-on transformer le site des cours (hébergé sur GitHub) en appli mobile ?</p><p>Oui techniquement (avec Capacitor par exemple), mais : publier coûte de l'argent (compte développeur Google Play : 25 $ une fois ; Apple : 99 $ par an), les stores refusent souvent une appli visant un public trop restreint (une seule classe), et sans serveur chaque changement de contenu oblige à publier une mise à jour. Le site web gratuit reste la bonne solution.</p></div>
+<div class="question"><p class="q">Python a-t-il un avantage sur les autres ?</p><p>Chaque langage a ses forces. La solution la plus simple est souvent de partir de ce que l'équipe maîtrise déjà. Avec une IA, demander d'abord quel langage est le plus pertinent pour le projet, au lieu de rester sur ses habitudes.</p></div></section>
+
+<section class="chapitre" id="ch2"><h2>2. Les bases de données</h2><p class="essentiel">Une base de données range l'information et permet de l'interroger ; elle n'est jamais ouverte directement au navigateur.</p>
+<table><tr><th>Famille</th><th>Structure</th><th>Exemples</th></tr>
+<tr><td><strong>Relationnelle (SQL)</strong></td><td>Tables à structure fixe, reliées entre elles ; langage SQL</td><td>MySQL, PostgreSQL (les plus utilisées), SQLite</td></tr>
+<tr><td><strong>NoSQL</strong></td><td>Structure souple : des données d'une même collection peuvent avoir des formes différentes ; c'est au programme de gérer les cas</td><td>MongoDB</td></tr></table>
+<div class="flux"><div class="bloc">Navigateur</div><div class="fleche"></div><div class="bloc">Serveur (code)</div><div class="fleche"></div><div class="bloc">Base de données</div></div>
+<div class="retenir">Seul le serveur parle à la base, pour protéger les données. « SQL » dans le nom = en général une base relationnelle.</div></section>
+
+<section class="chapitre" id="ch3"><h2>3. Bibliothèque ou framework</h2><p class="essentiel">On ne réinvente pas la roue : on réutilise du code existant, soit en l'appelant (bibliothèque), soit en écrivant dans son cadre (framework).</p>
+<div class="flux"><div class="bloc">Bibliothèque<small>VOTRE code appelle la bibliothèque quand il en a besoin</small></div><div class="fleche">inverse</div><div class="bloc">Framework<small>le framework fournit le cadre et appelle VOTRE code</small></div></div>
+<table><tr><th>Langage</th><th>Frameworks cités</th></tr>
+<tr><td>PHP</td><td>Symfony, Laravel</td></tr>
+<tr><td>JavaScript</td><td>React, Next.js, Angular, Vue</td></tr>
+<tr><td>Python</td><td>Django, FastAPI, Flask</td></tr></table>
+<p>Image de la maison : avec un framework, la structure est livrée, on monte les murs et on fait la déco ; une bibliothèque, c'est la porte qu'on achète toute faite au lieu de la fabriquer. Erreur de débutant : vouloir tout coder soi-même « pour apprendre ». En entreprise, trois semaines sur un bout d'algorithme déjà disponible ne passent pas.</p>
+<div class="retenir">Bibliothèque : je l'appelle. Framework : il m'appelle. Réutiliser du code (open source) = être productif.</div></section>
+
+<section class="chapitre" id="ch4"><h2>4. Cloud, SaaS, PaaS et applications toutes faites</h2><p class="essentiel">Le cloud n'est que l'ordinateur de quelqu'un d'autre : on paie pour ne pas gérer soi-même une partie du travail.</p>
+<table><tr><th>Sigle</th><th>Ce que c'est</th><th>Qui gère quoi</th></tr>
+<tr><td><strong>SaaS</strong> (Software as a Service)</td><td>Logiciel prêt à l'emploi, utilisé en ligne, souvent par abonnement</td><td>Le fournisseur gère tout</td></tr>
+<tr><td><strong>PaaS</strong> (Platform as a Service)</td><td>On décrit son application (langage, base, cache, stockage) et la plateforme la met en ligne en quelques minutes. Exemples français : Clever Cloud, Scalingo. Prix d'appel cité : 10 à 15 € par mois</td><td>La plateforme gère le serveur ; on reste développeur</td></tr>
+<tr><td>Serveur loué (ex. OVH)</td><td>Moins cher, mais nu</td><td>À vous de le configurer, le sécuriser et le maintenir</td></tr></table>
+<h3>Applications toutes faites</h3>
+<ul><li><strong>CRM</strong> (Customer Relationship Management) : gestion de la relation client. Il en existe en open source, à installer et personnaliser.</li>
+<li><strong>ERP</strong> (Enterprise Resource Planning, progiciel de gestion intégré) : une seule application pour le planning, les congés, la comptabilité, le commercial…</li></ul>
+<h3>UI et UX</h3>
+<ul><li><strong>UI</strong> (User Interface) : l'interface, ce qu'on voit (couleurs, polices, boutons).</li>
+<li><strong>UX</strong> (User Experience) : l'expérience, le parcours dans les pages, l'accessibilité, notamment pour les personnes en situation de handicap.</li></ul>
+<div class="retenir">PaaS = on transfère la responsabilité du serveur au fournisseur. Serveur loué = moins cher, mais tout est à notre charge.</div></section>
+
+<section class="chapitre" id="ch5"><h2>5. Propriétaire, gratuit, libre, open source et licences</h2><p class="essentiel">« Libre » parle de liberté, pas de prix : un logiciel gratuit n'est pas forcément libre, et un logiciel libre peut être payant.</p>
+<table><tr><th>Terme</th><th>Sens</th></tr>
+<tr><td>Propriétaire</td><td>Code fermé : impossible de le voir, de le modifier, de l'adapter (ex. Windows, Photoshop)</td></tr>
+<tr><td>Gratuit</td><td>Ne coûte rien, mais peut rester fermé (un jeu gratuit est souvent propriétaire)</td></tr>
+<tr><td>Libre</td><td>Respecte les 4 libertés ci-dessous</td></tr>
+<tr><td>Open source</td><td>Code public, consultable par tous ; ce qu'on peut en faire dépend de la licence</td></tr></table>
+<h3>Les 4 libertés du logiciel libre</h3>
+<ol><li>L'<strong>exécuter</strong> pour tout usage.</li><li>L'<strong>étudier et le modifier</strong> (accès au code source).</li><li>Le <strong>redistribuer</strong>.</li><li><strong>Distribuer ses versions modifiées</strong>.</li></ol>
+<p>Formule de Richard Stallman (projet GNU) : libre « comme dans liberté d'expression, pas comme dans bière gratuite ». Exemple : le noyau Linux est libre et gratuit, mais certaines distributions d'entreprise (Red Hat) se vendent sous abonnement. Autre modèle : le code est open source et auto-hébergeable gratuitement, mais la version hébergée par l'éditeur est payante (exemple cité : Umami, outil de statistiques de visite respectueux du RGPD).</p>
+<h3>Les trois grandes familles de licences</h3>
+<table><tr><th>Licence</th><th>Type</th><th>Conséquence</th></tr>
+<tr><td><strong>GPL</strong> (General Public License)</td><td>Copyleft, dite « contaminante »</td><td>Un programme qui intègre du code GPL et qui est distribué doit lui-même être publié sous GPL, code source compris</td></tr>
+<tr><td><strong>MIT</strong></td><td>Permissive</td><td>Faites-en ce que vous voulez, même dans un produit payant fermé ; garder la mention de copyright et de licence ; aucune garantie de l'auteur</td></tr>
+<tr><td><strong>Apache 2.0</strong></td><td>Permissive</td><td>Proche de MIT, avec en plus une clause sur les brevets</td></tr></table>
+<p>Anecdote du cours : un concurrent a recopié une fonctionnalité d'un logiciel publié sous GPL dans son logiciel fermé, et l'a avoué. Menacé d'une action en justice, il a dû publier son propre code en open source.</p>
+<div class="retenir">Code sans licence = personne n'a le droit de le réutiliser, même s'il est visible. Le code est protégé par le droit d'auteur comme un livre ; les images trouvées sur Internet aussi. Pour les œuvres (images, textes), les licences Creative Commons indiquent ce qui est permis.</div>
+<div class="plustard">Vérifier la licence de chaque bibliothèque d'un projet ; préférer l'open source plutôt que payer des licences pour les projets du BTS.</div>
+<div class="question"><p class="q">Avec la licence MIT, l'auteur est-il responsable si son code fait tout planter ?</p><p>Non : la licence MIT dit précisément que le code est fourni sans garantie. Celui qui l'utilise le fait à ses risques.</p></div></section>
+
+<section class="chapitre" id="ch6"><h2>6. La CNIL et le RGPD</h2><p class="essentiel">Toute donnée qui permet de remonter à une personne est une donnée personnelle : on n'en collecte que le nécessaire, pour un but précis, pendant une durée limitée, et on la protège.</p>
+<h3>La CNIL</h3>
+<p>Commission nationale de l'informatique et des libertés, autorité administrative indépendante créée par la loi du 6 janvier 1978, après le scandale du projet <strong>SAFARI</strong> (1974), qui voulait interconnecter les fichiers de l'État. Elle informe, contrôle et sanctionne.</p>
+<h3>Le RGPD (en vigueur depuis le 25 mai 2018)</h3>
+<p><strong>Donnée personnelle</strong> : nom, e-mail, photo, adresse IP, localisation, adresse MAC… tout ce qui identifie une personne, directement ou non. Le RGPD s'applique à toute organisation qui traite des données de personnes situées dans l'Union européenne, même si elle est américaine.</p>
+<table><tr><th>Principe</th><th>En pratique</th></tr>
+<tr><td>Base légale, souvent le consentement</td><td>Cookies de suivi ou de publicité : accord explicite <strong>avant</strong> le dépôt. Les cookies indispensables au fonctionnement du site n'en ont pas besoin</td></tr>
+<tr><td>Finalité précise</td><td>Dire à quoi servent les données</td></tr>
+<tr><td>Minimisation</td><td>Ne pas exiger un numéro de téléphone qu'on n'utilisera pas</td></tr>
+<tr><td>Durée limitée</td><td>Les effacer ensuite. Il n'y a pas de durée unique : elle dépend de la finalité (référentiels de la CNIL)</td></tr>
+<tr><td>Sécurité dès la conception</td><td>Chiffrer les données sensibles, contrôler qui y accède</td></tr></table>
+<h3>Vos droits (comme utilisateur)</h3>
+<p>Accès, rectification, effacement, opposition et portabilité (récupérer ses données).</p>
+<h3>En cas de fuite</h3>
+<div class="flux"><div class="bloc">Violation de données</div><div class="fleche">72 h max</div><div class="bloc">Notification à la CNIL<small>et aux personnes concernées si le risque est élevé</small></div></div>
+<table><tr><th>Sanction</th><th>Montant</th></tr>
+<tr><td>Administrative (RGPD, art. 83)</td><td>Jusqu'à 20 millions d'euros ou 4 % du chiffre d'affaires annuel mondial (le montant le plus élevé)</td></tr>
+<tr><td>Pénale (code pénal, art. 226-17) : traitement sans les mesures de sécurité exigées</td><td>5 ans de prison et 300 000 € d'amende</td></tr></table>
+<div class="retenir">Une victime de cyberattaque peut aussi être sanctionnée si elle n'a pas assez protégé les données. Fuite = CNIL prévenue sous 72 h.</div>
+<div class="plustard">Devoir de conseil : prévenir le client ou l'employeur d'un risque sur les données personnelles. S'il refuse d'agir, le mettre par écrit (document daté et signé, envoyé par e-mail) pour se couvrir.</div></section>
+
+<section class="chapitre" id="ch7"><h2>7. Cybersécurité : ce que dit la loi</h2><p class="essentiel">Entrer dans un système sans autorisation est un délit, même sans rien casser et même « juste pour tester ».</p>
+<table><tr><th>Fait (code pénal, art. 323-1)</th><th>Peine</th></tr>
+<tr><td>Accéder ou se maintenir frauduleusement dans un système</td><td>3 ans de prison et 100 000 € d'amende</td></tr>
+<tr><td>… avec suppression ou modification de données, ou altération du fonctionnement</td><td>5 ans et 150 000 €</td></tr>
+<tr><td>… contre un système de données personnelles de l'État</td><td>7 ans et 300 000 €</td></tr></table>
+<p>Exemple vécu cité en cours : des serveurs en production avec le même mot de passe pour tous les clients, une base PostgreSQL sur un port changé mais accessible en super-administrateur sans mot de passe. « On ne s'est jamais fait pirater » veut seulement dire que personne ne s'y est encore intéressé.</p>
+<div class="retenir">Règle d'or : autorisation écrite et signée du propriétaire, avec un périmètre clair de ce qu'on a le droit de tester.</div>
+<div class="plustard">Tests d'intrusion et audits en cybersécurité, stages en entreprise : toujours un écrit avant de toucher à un système.</div></section>
+
+<section class="chapitre" id="ch8"><h2>8. L'IA : vocabulaire et bon usage</h2><p class="essentiel">Un LLM ne « sait » rien : il calcule la suite de texte la plus probable. C'est un outil très puissant, dont il faut vérifier les réponses.</p>
+<div class="flux vertical"><div class="bloc">Intelligence artificielle<small>la grande famille</small></div><div class="fleche"></div><div class="bloc">Machine learning<small>la machine apprend à partir d'exemples</small></div><div class="fleche"></div><div class="bloc">Réseaux de neurones<small>la technologie</small></div><div class="fleche"></div><div class="bloc">LLM (Large Language Model)<small>réseau de neurones spécialisé dans le langage : ChatGPT, Claude, Gemini…</small></div></div>
+<table><tr><th>Notion</th><th>À savoir</th></tr>
+<tr><td>Multimodal</td><td>Accepte ou produit autre chose que du texte : image, son, vidéo, fichiers</td></tr>
+<tr><td>Génération</td><td>Le texte est produit morceau par morceau (par « tokens »), très vite</td></tr>
+<tr><td>Mémoire</td><td>Le modèle n'a pas de mémoire : c'est l'outil autour (le « harness », l'application) qui lui fournit l'historique et la mémoire du compte</td></tr>
+<tr><td>Fenêtre de contexte</td><td>Quantité de texte traitée en une fois ; quand elle est pleine, l'outil résume (compacte) la conversation et des détails peuvent se perdre</td></tr>
+<tr><td>Paramètres</td><td>Valeurs internes réglées pendant l'entraînement. Repère cité : environ 2 Go de mémoire graphique (VRAM) par milliard de paramètres</td></tr>
+<tr><td>Hallucination</td><td>L'IA invente une personne, un fait ou une citation, avec assurance</td></tr>
+<tr><td>Date de coupure (cut-off)</td><td>Date après laquelle le modèle ne sait rien ; la recherche web compense</td></tr>
+<tr><td>Biais de confirmation</td><td>Tendance à aller dans le sens de la question</td></tr></table>
+<h3>Bonnes pratiques données en cours</h3>
+<ul><li><strong>Travailler avec des fichiers</strong> pour ne pas dépendre de la fenêtre de contexte : un dossier <code>docs/</code> avec la documentation du projet, et un fichier <code>progress.md</code> à la racine avec les tâches à cocher. On peut alors repartir d'une conversation neuve sans rien perdre.</li>
+<li><strong>Poser les questions de façon neutre</strong>, sans suggérer la réponse attendue, et voir ce que l'IA propose avant de l'orienter.</li>
+<li><strong>Toujours vérifier</strong> : l'IA doute rarement d'elle-même.</li>
+<li><strong>Penser au secondaire</strong> : un projet « vibe codé » ne vaut que ce que vaut la demande. Si on ne parle ni d'accessibilité ni de données personnelles, l'IA n'y pense pas. Lui demander un audit RGPD et un audit d'accessibilité (RGAA).</li>
+<li><strong>Ne pas devenir dépendant</strong> : savoir faire son métier sans IA. Certaines entreprises (défense, banques) restreignent ou interdisent son usage.</li></ul>
+<h3>Les enjeux</h3>
+<ul><li><strong>Contenus</strong> : les LLM sont entraînés sur d'énormes quantités de textes publiés en ligne, ce qui pose des questions de propriété intellectuelle. Le fichier <code>robots.txt</code> indique aux robots ce qu'ils peuvent parcourir, mais rien ne les oblige à le respecter. Moins de visites sur les sites = moins de revenus publicitaires.</li>
+<li><strong>Environnement</strong> : l'entraînement et les centres de données consomment beaucoup d'électricité et d'eau douce pour le refroidissement.</li>
+<li><strong>Cryptographie</strong> : la migration vers la cryptographie post-quantique est un sujet à suivre de près pour ceux qui visent la cybersécurité.</li></ul>
+<div class="retenir">IA &gt; machine learning &gt; réseaux de neurones &gt; LLM. Le LLM prédit, il ne comprend pas : on vérifie tout, et on garde l'état du projet dans des fichiers.</div>
+<div class="question"><p class="q">Un programme écrit par l'IA à ma demande m'appartient-il ?</p><p>Pour le professeur, la propriété intellectuelle s'applique à un humain, pas à une IA : c'est la personne derrière l'outil qui compte (« l'arbre est coupé par le bûcheron, pas par la tronçonneuse »). Le droit sur ce point n'est pas encore tranché partout : à vérifier au cas par cas.</p></div></section>
+
+<section class="chapitre" id="ch9"><h2>9. Des personnes à connaître</h2><p class="essentiel">L'informatique a été construite aussi par des femmes que l'histoire a souvent oubliées.</p>
+<table><tr><th>Personne</th><th>Apport</th></tr>
+<tr><td><strong>Kathleen Booth</strong> (1922-2022)</td><td>Inventrice du premier langage assembleur ; a travaillé sur l'un des premiers ordinateurs (elle le logiciel, son mari le matériel) et sur les premiers réseaux de neurones</td></tr>
+<tr><td><strong>Grace Hopper</strong> (1906-1992)</td><td>Officière de la marine américaine (« Amazing Grace »), pionnière des langages de programmation (COBOL). En 1947, son équipe trouve un papillon de nuit coincé dans un relais de l'ordinateur : le premier « bug » au sens propre. Médaille présidentielle de la Liberté (2016, à titre posthume) ; un destroyer porte son nom</td></tr>
+<tr><td><strong>Margaret Hamilton</strong> (née en 1936)</td><td>Dirige le logiciel embarqué des missions Apollo ; introduit la gestion des priorités dans un système temps réel et popularise l'expression « software engineering » (génie logiciel). Photo célèbre de 1969 à côté de la pile des listings de code. Médaille présidentielle de la Liberté en 2016</td></tr>
+<tr><td><strong>Geoffrey Hinton</strong></td><td>Pionnier des réseaux de neurones et de l'apprentissage profond ; prix Turing 2018 ; prix Nobel de physique 2024 ; quitte Google en 2023 pour alerter sur les risques de l'IA</td></tr>
+<tr><td><strong>Yann LeCun</strong></td><td>Chercheur français parmi les plus influents en IA ; travaux sur la reconnaissance de l'écriture manuscrite (lecture des chèques) ; prix Turing 2018 avec Hinton et Bengio</td></tr>
+<tr><td><strong>Satoshi Nakamoto</strong></td><td>Auteur, sous pseudonyme, du livre blanc du Bitcoin (2008). Personne ne sait qui se cache derrière</td></tr></table></section>
+
+<section class="chapitre" id="ch10"><h2>10. Fiche de révision</h2><p class="essentiel">L'essentiel du cours en une page.</p>
+<table class="fiche"><tr><th>Notion</th><th>À savoir</th></tr>
+<tr><td>Front web</td><td>JavaScript seul ; TypeScript est compilé en JavaScript</td></tr>
+<tr><td>Back web</td><td>Presque tous les langages (PHP, Python, JS, Java, C#, Go, Rust…)</td></tr>
+<tr><td>Mobile</td><td>Natif : Swift (iOS), Kotlin (Android) ; Capacitor : page web emballée ; React Native : JS traduit en natif</td></tr>
+<tr><td>JVM</td><td>Machine virtuelle Java : portable mais gourmande</td></tr>
+<tr><td>Base relationnelle / NoSQL</td><td>Tables rigides reliées, SQL (MySQL, PostgreSQL) / structure souple (MongoDB)</td></tr>
+<tr><td>Bibliothèque / framework</td><td>Mon code l'appelle / il appelle mon code</td></tr>
+<tr><td>SaaS / PaaS</td><td>Logiciel en ligne prêt à l'emploi / plateforme qui héberge mon application sans gérer le serveur</td></tr>
+<tr><td>CRM / ERP</td><td>Relation client / gestion intégrée de l'entreprise</td></tr>
+<tr><td>UI / UX</td><td>Interface visible / expérience et accessibilité</td></tr>
+<tr><td>Libre</td><td>4 libertés : exécuter, étudier et modifier, redistribuer, distribuer ses modifications</td></tr>
+<tr><td>GPL / MIT / Apache</td><td>Copyleft contaminant / permissive sans garantie / permissive avec clause brevets</td></tr>
+<tr><td>Sans licence</td><td>Aucun droit de réutilisation</td></tr>
+<tr><td>Donnée personnelle</td><td>Tout ce qui identifie une personne : nom, e-mail, IP, photo, localisation, adresse MAC</td></tr>
+<tr><td>Principes RGPD</td><td>Base légale (consentement), finalité, minimisation, durée limitée, sécurité dès la conception</td></tr>
+<tr><td>Fuite de données</td><td>CNIL prévenue sous 72 h</td></tr>
+<tr><td>Sanctions RGPD</td><td>20 M€ ou 4 % du CA mondial ; pénal (226-17) : 5 ans et 300 000 €</td></tr>
+<tr><td>Intrusion (323-1)</td><td>3 ans et 100 000 € ; 5 ans et 150 000 € si données modifiées ou système altéré</td></tr>
+<tr><td>Règle d'or cyber</td><td>Autorisation écrite et périmètre défini</td></tr>
+<tr><td>LLM</td><td>Réseau de neurones de langage qui prédit le texte le plus probable</td></tr>
+<tr><td>Fenêtre de contexte</td><td>Quantité traitée en une fois ; au-delà, résumé et pertes</td></tr>
+<tr><td>Hallucination</td><td>Invention présentée comme vraie : toujours vérifier</td></tr></table>
+<h3>Sources de vérification (consultées le 15/12/2026)</h3>
+<ul><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000030939438/">Légifrance : article 323-1 du code pénal</a></li>
+<li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037825504">Légifrance : article 226-17 du code pénal</a></li>
+<li><a href="https://www.cnil.fr/fr/les-sanctions-penales">CNIL : les sanctions pénales</a></li>
+<li><a href="https://www.cnil.fr/fr/reglement-europeen-protection-donnees">CNIL : le RGPD (articles 33 et 83 : notification sous 72 h, amendes)</a></li>
+<li><a href="https://www.gnu.org/philosophy/free-sw.fr.html">GNU : définition du logiciel libre</a></li>
+<li><a href="https://opensource.org/license/mit">Open Source Initiative : licence MIT</a></li>
+<li><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache : licence 2.0</a></li>
+<li><a href="https://www.adobe.com/products/flashplayer/end-of-life-alternative.html">Adobe : fin de Flash Player (31/12/2020)</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/6112435">Google Play : frais d'inscription développeur</a></li>
+<li><a href="https://developer.apple.com/support/enrollment/">Apple : programme développeur</a></li></ul></section>
