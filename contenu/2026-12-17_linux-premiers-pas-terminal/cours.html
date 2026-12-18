@@ -1,0 +1,221 @@
+<section class="chapitre" id="ch1"><h2>1. Le module et ses objectifs</h2><p class="essentiel">On apprend à administrer un serveur Linux en ligne de commande, pas à utiliser Linux comme ordinateur de tous les jours.</p>
+<table><tr><th>Objectif</th><th>Concrètement</th></tr>
+<tr><td>Comprendre le système</td><td>Savoir ce qu'est Linux et se repérer dans les dossiers importants</td></tr>
+<tr><td>Travailler au terminal</td><td>Connaître les commandes et savoir les combiner</td></tr>
+<tr><td>Gérer les comptes</td><td>Créer des utilisateurs, protéger les fichiers avec les droits d'accès</td></tr>
+<tr><td>Faire tourner des services</td><td>Installer des programmes sur un serveur et surveiller qu'ils fonctionnent</td></tr></table>
+<h3>Organisation annoncée</h3>
+<p>Le professeur traite trois sujets : <strong>administration Linux</strong>, <strong>PHP</strong> et un peu de <strong>JavaScript</strong>. Le module Linux occupe 4 à 5 séances. Pour chaque sujet :</p>
+<div class="flux"><div class="bloc">Petite évaluation papier<small>type QCM, sur le support de cours, sans piège</small></div><div class="fleche">puis</div><div class="bloc">TP noté<small>mise en pratique de tout le module</small></div></div>
+<div class="plustard">Les deux premières séances (culture du métier) ne sont pas notées.</div>
+</section>
+
+<section class="chapitre" id="ch2"><h2>2. Pourquoi Linux</h2><p class="essentiel">Linux fait tourner presque tout, sauf les ordinateurs vendus au grand public.</p>
+<table><tr><th>Domaine</th><th>Exemples</th></tr>
+<tr><td>Serveurs et cloud</td><td>La grande majorité des serveurs d'Internet ; conteneurs Docker et Kubernetes</td></tr>
+<tr><td>Téléphones</td><td>Android repose sur le noyau Linux (iOS, lui, descend d'Unix)</td></tr>
+<tr><td>Embarqué</td><td>Box, objets connectés, systèmes de montres de certaines marques</td></tr>
+<tr><td>Calcul</td><td>Les supercalculateurs</td></tr></table>
+<h3>Qu'est-ce qu'une distribution ?</h3>
+<p>Tout le monde utilise le même <strong>noyau</strong> Linux. Une distribution l'assemble avec des outils de base (la partie GNU), un gestionnaire de paquets et des logiciels. Il en existe des centaines.</p>
+<div class="flux"><div class="bloc">Noyau Linux</div><div class="fleche"></div><div class="bloc">Outils de base GNU</div><div class="fleche"></div><div class="bloc">Gestionnaire de paquets</div><div class="fleche"></div><div class="bloc">Logiciels</div></div>
+<div class="plustard">Le <strong>durcissement</strong> (hardening) consiste à partir d'une distribution existante, retirer l'inutile et renforcer la sécurité : un sujet actuel en cybersécurité.</div>
+</section>
+
+<section class="chapitre" id="ch3"><h2>3. Les grandes familles et les versions d'Ubuntu</h2><p class="essentiel">Les distributions dérivent de quelques familles. Ubuntu, de la famille Debian, est le choix du cours.</p>
+<table><tr><th>Famille</th><th>Distributions</th><th>Pour qui</th></tr>
+<tr><td>Debian</td><td>Debian, Ubuntu, Linux Mint, Kali Linux</td><td>La plus répandue ; Ubuntu est édité gratuitement par la société Canonical</td></tr>
+<tr><td>Red Hat</td><td>RHEL (payant, avec support), Rocky Linux et AlmaLinux (gratuits, compatibles), Fedora (laboratoire des nouveautés)</td><td>Grandes entreprises et administrations</td></tr>
+<tr><td>Alpine</td><td>Alpine Linux</td><td>Conteneurs : très légère, on n'ajoute que le nécessaire</td></tr>
+<tr><td>Arch</td><td>Arch Linux</td><td>Utilisateurs avancés : tout se configure</td></tr></table>
+<p>Kali Linux est la distribution spécialisée dans les tests d'intrusion (pentest) : scanners, outils de mots de passe, déjà installés. À utiliser uniquement à des fins d'étude ou avec autorisation.</p>
+<h3>Lire un numéro de version Ubuntu</h3>
+<div class="flux"><div class="bloc">26.04<small>année 2026, mois 04 (avril)</small></div></div>
+<table><tr><th>Type</th><th>Sortie</th><th>Mises à jour</th></tr>
+<tr><td><strong>LTS</strong> (Long Term Support)</td><td>Avril des années paires : 24.04, 26.04…</td><td>5 ans en standard, jusqu'à 15 ans avec l'abonnement Ubuntu Pro de Canonical (gratuit pour un usage personnel, sur 5 machines au plus)</td></tr>
+<tr><td>Intermédiaire</td><td>Avril des années impaires et chaque octobre : 26.10, 27.04…</td><td>9 mois seulement</td></tr></table>
+<div class="retenir">Sur un serveur, on prend la <strong>dernière LTS</strong> : moins de mises à jour majeures, donc moins de redémarrages. Quand une nouvelle LTS sort, on attend 2 à 3 mois qu'elle se stabilise avant de monter de version.</div>
+<p>Le gestionnaire de paquets d'Ubuntu s'appelle <strong>APT</strong> ; les paquets sont des fichiers <code>.deb</code> (l'équivalent des installateurs <code>.exe</code> de Windows).</p>
+</section>
+
+<section class="chapitre" id="ch4"><h2>4. Préparer sa machine de travail</h2><p class="essentiel">On installe Ubuntu Server dans une machine virtuelle : si on casse quelque chose, on réinitialise la VM et l'ordinateur ne risque rien.</p>
+<table><tr><th>Solution</th><th>Quand l'utiliser</th></tr>
+<tr><td><strong>VM VMware</strong> (déjà installé en cours)</td><td>Solution principale : créer une VM à partir de l'image ISO d'Ubuntu Server</td></tr>
+<tr><td><strong>Multipass</strong></td><td>Outil de Canonical (Windows, Mac, Linux) qui télécharge et gère seul des VM Ubuntu ; pratique sur un deuxième PC ou un Mac</td></tr>
+<tr><td><strong>WSL</strong> (sous-système Windows pour Linux)</td><td>Secours sur un PC peu puissant ou un PC d'entreprise : un terminal Ubuntu dans Windows, installé avec <code>wsl --install</code> dans un PowerShell administrateur</td></tr>
+<tr><td><strong>Double démarrage</strong></td><td>Linux à côté de Windows sur le disque (une vingtaine de Go suffit)</td></tr></table>
+<h3>Réglages de la VM</h3>
+<div class="flux"><div class="bloc">1 processeur<small>2 si le PC est puissant</small></div><div class="bloc">2 Go de mémoire</div><div class="bloc">10 Go de disque</div></div>
+<p>L'hyperviseur (VMware, VirtualBox…) tourne sur la machine hôte et fait fonctionner les machines virtuelles. La virtualisation doit être activée dans le BIOS : c'est déjà fait si une VM Windows a démarré.</p>
+<h3>Sur quel terminal suis-je ?</h3>
+<table><tr><th>Le prompt commence par</th><th>On est sur</th></tr>
+<tr><td><code>PS C:\…&gt;</code></td><td>PowerShell (Windows)</td></tr>
+<tr><td><code>utilisateur@machine ~ %</code></td><td>Mac (shell zsh)</td></tr>
+<tr><td><code>utilisateur@machine:~$</code></td><td>Linux (shell bash)</td></tr></table>
+<p>Trois commandes pour vérifier qu'on est bien sur Linux : <code>lsb_release -a</code> (la distribution et sa version), <code>whoami</code> (l'utilisateur), <code>hostname</code> (le nom de la machine). Si l'une ne marche pas, il y a un problème.</p>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">Quelle version installer ?</p><p>Ubuntu Server, sans interface graphique : tout se fait au terminal, et c'est beaucoup plus léger.</p></div>
+<div class="question"><p class="q">Peut-on jouer sous Linux ?</p><p>De plus en plus, grâce au travail de Steam sur les pilotes et les moteurs de jeu. Mais certains jeux à anti-triche (League of Legends, Valorant…) ne fonctionnent pas.</p></div>
+</section>
+
+<section class="chapitre" id="ch5"><h2>5. Comment Linux fonctionne : noyau et démarrage</h2><p class="essentiel">Un système Linux, c'est quatre couches. Chaque couche ne parle qu'à ses voisines : on ne touche jamais directement au matériel.</p>
+<div class="flux"><div class="bloc">Programmes</div><div class="fleche"></div><div class="bloc">Shell</div><div class="fleche"></div><div class="bloc">Noyau</div><div class="fleche"></div><div class="bloc">Matériel</div></div>
+<h3>Les missions du noyau</h3>
+<table><tr><th>Mission</th><th>Rôle</th></tr>
+<tr><td>Processus</td><td>Lancer, suivre et arrêter les programmes ; tuer celui qui plante</td></tr>
+<tr><td>Mémoire</td><td>Répartir la RAM entre les programmes</td></tr>
+<tr><td>Fichiers</td><td>Lire et écrire, quel que soit le système de fichiers</td></tr>
+<tr><td>Pilotes</td><td>Clavier, souris, USB, disques, carte réseau, audio</td></tr>
+<tr><td>Réseau</td><td>Les couches basses : envoi et réception des paquets</td></tr>
+<tr><td>Droits</td><td>Autoriser ou non la lecture, l'écriture et l'exécution</td></tr></table>
+<h3>Espace noyau et espace utilisateur</h3>
+<p>Le noyau et les pilotes ont un accès total au matériel. Les programmes tournent dans l'<strong>espace utilisateur</strong>, avec des droits limités : s'ils plantent, seul le programme s'arrête. Pour agir (ouvrir, lire, écrire un fichier…), ils passent par des <strong>appels système</strong> fournis par le noyau.</p>
+<div class="retenir"><strong>root</strong>, le superutilisateur, a tous les droits mais reste dans l'espace utilisateur : lui aussi passe par le noyau. Et sous Linux, <strong>tout est un fichier</strong> : configurations, processus, état du système.</div>
+<h3>Le démarrage</h3>
+<div class="flux"><div class="bloc">Firmware (BIOS/UEFI)<small>test du matériel</small></div><div class="fleche"></div><div class="bloc">Chargeur GRUB</div><div class="fleche"></div><div class="bloc">Noyau<small>monte le système de fichiers racine</small></div><div class="fleche"></div><div class="bloc">systemd<small>PID 1</small></div><div class="fleche"></div><div class="bloc">Session utilisateur</div></div>
+<p><strong>systemd</strong> gère les processus du système. Il porte toujours le numéro de processus (PID) 1 : s'il s'arrête, la machine s'arrête.</p>
+<table><tr><th>Commande</th><th>Ce qu'elle affiche</th></tr>
+<tr><td><code>uname -r</code></td><td>La version du noyau</td></tr>
+<tr><td><code>ps -p 1</code></td><td>Le processus numéro 1 (ps = process)</td></tr>
+<tr><td><code>systemd-analyze</code></td><td>La durée du dernier démarrage (noyau, puis espace utilisateur)</td></tr></table>
+</section>
+
+<section class="chapitre" id="ch6"><h2>6. Terminal, shell et console</h2><p class="essentiel">Le terminal est la fenêtre, le shell interprète les commandes, la console est l'écran physique.</p>
+<table><tr><th>Mot</th><th>Ce que c'est</th><th>Exemples</th></tr>
+<tr><td>Terminal</td><td>L'interface : lit le clavier, affiche le texte</td><td>Terminal Windows, terminal de GNOME, iTerm2, Warp</td></tr>
+<tr><td>Shell</td><td>Le programme qui interprète la commande et lance les programmes</td><td>sh, bash, zsh ; sous Windows : CMD et PowerShell</td></tr>
+<tr><td>Console</td><td>L'écran d'affichage branché à la machine</td><td>Écran du portable, écran externe</td></tr></table>
+<h3>Les shells Linux</h3>
+<table><tr><th>Shell</th><th>Particularité</th></tr>
+<tr><td><strong>sh</strong> (Bourne shell, 1979)</td><td>Le minimum, présent partout. Sur Ubuntu, <code>sh</code> pointe vers dash, une version minimale compatible</td></tr>
+<tr><td><strong>bash</strong> (Bourne Again Shell, 1989)</td><td>Tout sh plus des ajouts : historique, complétion, tableaux. Shell par défaut des distributions : celui du cours</td></tr>
+<tr><td><strong>zsh</strong></td><td>Plus confortable, autocomplétion poussée ; shell par défaut de macOS</td></tr></table>
+<p><code>echo $SHELL</code> affiche le shell utilisé, <code>cat /etc/shells</code> liste ceux installés. On peut ouvrir un shell dans un shell (bash, puis zsh, puis bash…) et revenir avec <code>exit</code>.</p>
+<div class="retenir">Un script en <strong>sh</strong> fonctionne sur tous les serveurs, même anciens. Un script en <strong>bash</strong> offre plus de possibilités mais suppose que bash soit installé.</div>
+<h3>Et l'interface graphique ?</h3>
+<p>Trois couches : le serveur d'affichage (X11, remplacé par <strong>Wayland</strong>), le gestionnaire de fenêtres, puis l'environnement de bureau (<strong>GNOME</strong>, KDE, XFCE). Un serveur n'en a pas : plus léger, moins de logiciels, moins de failles. On l'administre à distance avec <strong>SSH</strong> (Windows utilise plutôt RDP, en mode graphique).</p>
+<div class="plustard">Historiquement, un terminal était un simple écran et un clavier reliés à un ordinateur central (mainframe) : toute la puissance de calcul était à distance. Certains systèmes critiques, très anciens et éprouvés, fonctionnent encore ainsi.</div>
+</section>
+
+<section class="chapitre" id="ch7"><h2>7. Lire le prompt et écrire une commande</h2><p class="essentiel">Une commande = un programme, puis éventuellement des options, puis éventuellement des arguments, séparés par des espaces.</p>
+<h3>Le prompt</h3>
+<div class="flux"><div class="bloc">ubuntu<small>utilisateur</small></div><div class="bloc">@tp-linux<small>machine</small></div><div class="bloc">:~<small>dossier actuel (~ = dossier personnel)</small></div><div class="bloc">$<small>utilisateur normal · # = root</small></div></div>
+<p>Dans les supports, une commande précédée de <code>$</code> se tape en utilisateur normal. On ne se connecte jamais en root sur un serveur : on prend les droits temporairement (chapitre 8).</p>
+<h3>Anatomie d'une commande</h3>
+<div class="flux"><div class="bloc">ls<small>programme</small></div><div class="bloc">-la<small>options : modifient le comportement</small></div><div class="bloc">/etc<small>argument : sur quoi agir</small></div></div>
+<table><tr><th>Écriture</th><th>Effet</th></tr>
+<tr><td><code>ls</code></td><td>Liste le dossier courant (valeur par défaut de l'argument)</td></tr>
+<tr><td><code>ls -l</code></td><td>Format liste, une ligne par fichier</td></tr>
+<tr><td><code>ls -a</code></td><td>Inclut les fichiers cachés (ceux qui commencent par un point)</td></tr>
+<tr><td><code>ls -la</code> ou <code>ls -al</code></td><td>Options courtes combinées : l'ordre n'a pas d'importance</td></tr>
+<tr><td><code>ls -ahl</code></td><td>+ tailles lisibles (Ko, Mo) au lieu d'octets</td></tr>
+<tr><td><code>ls --all</code></td><td>Option longue : deux tirets, ne se combine pas</td></tr>
+<tr><td><code>ls -- -l</code></td><td>Le double tiret seul marque la fin des options : liste le fichier nommé « -l »</td></tr></table>
+<h3>Premières commandes</h3>
+<table><tr><th>Commande</th><th>Rôle</th></tr>
+<tr><td><code>whoami</code></td><td>Nom de l'utilisateur courant</td></tr>
+<tr><td><code>hostname</code></td><td>Nom de la machine</td></tr>
+<tr><td><code>date</code></td><td>Date et heure, selon le fuseau horaire réglé à l'installation</td></tr>
+<tr><td><code>echo "Bonjour"</code></td><td>Affiche un texte (guillemets conseillés)</td></tr>
+<tr><td><code>clear</code> ou <kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Efface l'écran</td></tr></table>
+<h3>Trois pièges</h3>
+<table><tr><th>Piège</th><th>À retenir</th></tr>
+<tr><td>La casse</td><td>Linux distingue majuscules et minuscules (Windows non) : <code>LS</code> donne « command not found », et toto.txt et Toto.txt sont deux fichiers différents</td></tr>
+<tr><td>Les espaces</td><td><code>ls mes notes</code> = deux arguments. Écrire <code>ls "mes notes"</code> ou <code>ls mes\ notes</code> (l'antislash est un caractère d'échappement)</td></tr>
+<tr><td>Les noms de fichiers</td><td>Pas d'espace : utiliser - ou _. Linux ne se sert pas de l'extension pour savoir ce qu'est un fichier</td></tr></table>
+<h3>Lire les messages d'erreur</h3>
+<p>Ils sont en anglais simple et commencent toujours par le nom de la commande fautive, ce qui aide quand plusieurs commandes sont enchaînées.</p>
+<table><tr><th>Message</th><th>Cause</th></tr>
+<tr><td>command not found</td><td>Faute de frappe, majuscule, programme absent</td></tr>
+<tr><td>No such file or directory</td><td>Le chemin donné n'existe pas (vérifié avant d'exécuter)</td></tr>
+<tr><td>Permission denied</td><td>Pas les droits nécessaires</td></tr>
+<tr><td>invalid option</td><td>Option inexistante, par exemple <code>ls -z</code></td></tr>
+<tr><td>missing operand</td><td>Argument obligatoire oublié, par exemple <code>mkdir</code> seul</td></tr></table>
+<div class="retenir">Pas de message = <strong>tout s'est bien passé</strong>. Linux n'affiche aucune confirmation : si la main revient sans rien dire, la commande a réussi.</div>
+</section>
+
+<section class="chapitre" id="ch8"><h2>8. sudo : agir en administrateur</h2><p class="essentiel">Sous Linux, on ne lance pas un terminal « en administrateur » : on préfixe une commande par sudo (super user do).</p>
+<table><tr><th>Commande</th><th>Rôle</th></tr>
+<tr><td><code>sudo apt update</code></td><td>Récupère la liste des mises à jour disponibles</td></tr>
+<tr><td><code>sudo apt upgrade</code></td><td>Installe ces mises à jour</td></tr></table>
+<div class="retenir">sudo ne vaut que pour <strong>une</strong> commande : la suivante doit être préfixée à nouveau. Le mot de passe demandé ne s'affiche pas quand on le tape (ni étoiles ni points), c'est normal. Il est ensuite gardé en mémoire quelques minutes : les sudo suivants ne le redemandent pas.</div>
+<p>Tous les utilisateurs n'ont pas droit à sudo. L'utilisateur <code>ubuntu</code> d'une nouvelle VM l'a ; l'utilisateur <strong>www-data</strong>, qui fait tourner le serveur web, ne l'a pas : si le site est piraté, l'attaquant n'obtient pas les droits root. C'est le même principe que retirer les droits administrateur aux postes de l'accueil en entreprise.</p>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">Tout le monde peut faire sudo ?</p><p>Non, cela se paramètre utilisateur par utilisateur. C'est l'administrateur qui décide.</p></div>
+</section>
+
+<section class="chapitre" id="ch9"><h2>9. Trouver de l'aide</h2><p class="essentiel">Inutile d'apprendre par cœur : il faut savoir lire une commande et savoir où chercher.</p>
+<table><tr><th>Source</th><th>Usage</th></tr>
+<tr><td><code>commande --help</code></td><td>Aide rapide : les options principales</td></tr>
+<tr><td><code>man commande</code></td><td>Le manuel complet ; <kbd>Espace</kbd> pour avancer, <kbd>q</kbd> pour quitter</td></tr>
+<tr><td><a href="https://explainshell.com">explainshell.com</a></td><td>Colle une commande, il explique chaque morceau</td></tr>
+<tr><td>Une IA</td><td>Très forte sur les commandes : préciser le shell et le système (« bash sur Ubuntu 26.04 »), puis lui demander d'expliquer les options inconnues</td></tr></table>
+<h3>Lire le synopsis d'une page de manuel</h3>
+<table><tr><th>Notation</th><th>Signification</th></tr>
+<tr><td><code>[OPTION]</code></td><td>Entre crochets : facultatif</td></tr>
+<tr><td><code>...</code></td><td>Répétable</td></tr>
+<tr><td>MAJUSCULES</td><td>À remplacer par sa propre valeur (les commandes, elles, sont toujours en minuscules)</td></tr></table>
+<p>Le manuel est rangé en sections numérotées : <strong>1</strong> commandes utilisateur, <strong>5</strong> formats de fichiers (par exemple <code>/etc/passwd</code>), <strong>8</strong> commandes d'administration.</p>
+</section>
+
+<section class="chapitre" id="ch10"><h2>10. Les raccourcis du terminal</h2><p class="essentiel">Pas de souris dans un terminal : le clavier fait tout.</p>
+<table><tr><th>Touche</th><th>Effet</th></tr>
+<tr><td><kbd>Tab</kbd></td><td>Complète une commande ou un chemin s'il n'y a qu'une possibilité</td></tr>
+<tr><td><kbd>Tab</kbd> <kbd>Tab</kbd></td><td>Liste toutes les possibilités</td></tr>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Remonte ou redescend dans l'historique</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Recherche dans l'historique (répéter pour remonter)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td><strong>Interrompt</strong> la commande en cours (ce n'est pas copier)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Efface l'écran</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Début / fin de la ligne</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Gèle l'affichage (la commande continue) ; <kbd>Ctrl</kbd>+<kbd>Q</kbd> le relance</td></tr></table>
+<h3>L'historique</h3>
+<table><tr><th>Commande</th><th>Effet</th></tr>
+<tr><td><code>history</code></td><td>Liste les commandes passées, numérotées</td></tr>
+<tr><td><code>!42</code></td><td>Relance la commande numéro 42</td></tr>
+<tr><td><code>!!</code></td><td>Relance la dernière commande</td></tr>
+<tr><td><code>sudo !!</code></td><td>Relance la dernière commande avec sudo (quand on l'avait oublié)</td></tr></table>
+<div class="retenir">Si <kbd>Tab</kbd> ne complète rien, c'est souvent une faute : le dossier des programmes s'écrit <code>/usr</code>, pas « /user ». Et jamais de mot de passe tapé en clair dans une commande : il resterait dans l'historique, que les attaquants lisent en premier.</div>
+<h3>Quand le terminal ne répond plus</h3>
+<table><tr><th>Symptôme</th><th>Cause probable</th><th>Solution</th></tr>
+<tr><td>Un <code>&gt;</code> apparaît en début de ligne</td><td>Guillemet non fermé</td><td>Fermer le guillemet et Entrée, ou <kbd>Ctrl</kbd>+<kbd>C</kbd> et corriger</td></tr>
+<tr><td>Plus rien ne s'affiche</td><td>Commande qui attend, ou <kbd>Ctrl</kbd>+<kbd>S</kbd> tapé par erreur</td><td><kbd>Ctrl</kbd>+<kbd>C</kbd> ou <kbd>Ctrl</kbd>+<kbd>Q</kbd></td></tr>
+<tr><td>Rien ne s'écrit pendant le mot de passe</td><td>Comportement normal</td><td>Taper le mot de passe et Entrée</td></tr></table>
+</section>
+
+<section class="chapitre" id="ch11"><h2>11. Aparté : se connecter sans mot de passe</h2><p class="essentiel">Le mot de passe seul est l'authentification la plus faible. Il existe des alternatives plus sûres.</p>
+<table><tr><th>Méthode</th><th>Principe</th></tr>
+<tr><td>Paire de clés SSH</td><td>Sur un serveur loué, premier réflexe du professeur : se connecter par clé et désactiver la connexion par mot de passe, qui peut être attaquée par force brute</td></tr>
+<tr><td>Lien magique</td><td>Le site envoie un lien ou un code par e-mail : la sécurité repose sur la boîte mail</td></tr>
+<tr><td>Connexion sociale (OAuth)</td><td>« Se connecter avec Google, Discord, Apple… »</td></tr>
+<tr><td>Authentification multifacteur</td><td>Mot de passe + un second élément : code TOTP qui change toutes les 30 secondes, application, code par SMS ou e-mail</td></tr>
+<tr><td>Passkey</td><td>Clé liée à un appareil, qui remplace le mot de passe ou sert de second facteur ; gérée par le système ou le gestionnaire de mots de passe</td></tr>
+<tr><td>Clé physique</td><td>L'appareil doit être branché pour se connecter</td></tr></table>
+<div class="plustard">Le professeur conseille un gestionnaire de mots de passe : mots de passe, cartes, notes, clés SSH et codes TOTP chiffrés, déverrouillés par biométrie.</div>
+</section>
+
+<section class="chapitre" id="ch12"><h2>12. Les conseils du professeur</h2><p class="essentiel">Le terminal est un gain de temps énorme, quel que soit le métier visé : admin, réseau, cyber ou développement.</p>
+<ul><li><strong>Taper</strong> les commandes plutôt que les copier-coller : on retient la syntaxe.</li>
+<li><strong>Lire</strong> les messages d'erreur, même en anglais.</li>
+<li>Se faire un <strong>mémo</strong> des commandes compliquées qu'on a réussi à écrire.</li>
+<li>Tester dans la <strong>VM</strong>, jamais sur la production.</li>
+<li>Chercher d'abord seul, puis <strong>demander de l'aide</strong> : en TP, le professeur ne passe pas voir chacun, c'est à l'élève de venir.</li></ul>
+<div class="question"><p class="q">Pourquoi des commandes aussi courtes ?</p><p>Ce sont des abréviations anglaises : ls (list), cd (change directory), ps (process). Une fois le mot compris, elles se retiennent facilement.</p></div>
+</section>
+
+<section class="chapitre" id="ch13"><h2>13. Fiche de révision</h2><p class="essentiel">Toute la séance en un tableau, à relire avant l'évaluation.</p>
+<table><tr><th>Notion</th><th>À savoir</th></tr>
+<tr><td>Distribution</td><td>Noyau Linux + outils GNU + gestionnaire de paquets + logiciels</td></tr>
+<tr><td>Familles</td><td>Debian (Ubuntu, Mint, Kali), Red Hat (RHEL, Rocky, Alma, Fedora), Alpine, Arch</td></tr>
+<tr><td>Version Ubuntu</td><td>AA.MM ; LTS en avril des années paires, 5 ans de mises à jour ; autres versions 9 mois</td></tr>
+<tr><td>Couches</td><td>Matériel → noyau → shell → programmes</td></tr>
+<tr><td>Noyau</td><td>Processus, mémoire, fichiers, pilotes, réseau, droits</td></tr>
+<tr><td>Démarrage</td><td>BIOS/UEFI → GRUB → noyau → systemd (PID 1)</td></tr>
+<tr><td>Terminal / shell / console</td><td>Fenêtre / interpréteur / écran</td></tr>
+<tr><td>sh / bash / zsh</td><td>Minimal et universel / sh + extensions, shell du cours / confort, défaut sur Mac</td></tr>
+<tr><td>Prompt</td><td>utilisateur@machine:dossier$ ; # = root ; ~ = dossier personnel</td></tr>
+<tr><td>Commande</td><td>programme [options] [arguments] ; -la = options courtes ; --all = option longue</td></tr>
+<tr><td>Pas de message</td><td>La commande a réussi</td></tr>
+<tr><td>sudo</td><td>Droits root pour une seule commande ; apt update puis apt upgrade</td></tr>
+<tr><td>Aide</td><td>--help, man, explainshell.com</td></tr>
+<tr><td>Raccourcis</td><td>Tab, Tab Tab, ↑ ↓, Ctrl+R, Ctrl+C (interrompre), Ctrl+L, !!, sudo !!</td></tr></table>
+<p class="meta">Séance du 17/12/2026, reconstituée à partir de l'enregistrement (diapositives non visibles à l'image). Deux affirmations entendues en cours ont été corrigées : Kali Linux est basée sur Debian et non sur Arch (<a href="https://www.kali.org/docs/introduction/what-is-kali-linux/">documentation Kali</a>), et sur Ubuntu <code>sh</code> pointe vers dash et non vers bash. Cycle de vie d'Ubuntu vérifié sur <a href="https://ubuntu.com/about/release-cycle">ubuntu.com</a> le 18/12/2026.</p></section>

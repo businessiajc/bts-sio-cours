@@ -1,0 +1,96 @@
+<section class="chapitre" id="ch1"><h2>1. Le principe d'une base</h2><p class="essentiel">Dans une base b, chaque chiffre vaut son chiffre multiplié par une puissance de b. La position donne la puissance.</p>
+<table><tr><th>Base</th><th>Nom</th><th>Chiffres utilisés</th><th>Usage en informatique</th></tr>
+<tr><td>2</td><td>binaire</td><td>0 et 1</td><td>ce que manipule la machine (bits)</td></tr>
+<tr><td>10</td><td>décimal</td><td>0 à 9</td><td>le calcul de tous les jours</td></tr>
+<tr><td>16</td><td>hexadécimal</td><td>0 à 9 puis A=10, B=11, C=12, D=13, E=14, F=15</td><td>écrire des octets de façon courte (adresses MAC, IPv6, couleurs)</td></tr></table>
+<div class="flux"><div class="bloc">2BC<sub>16</sub> = 2 × 16² + 11 × 16¹ + 12 × 16⁰<small>positions : 2, 1, 0 en partant de la droite</small></div></div>
+<div class="retenir">Toujours écrire la base en indice : 110110<sub>2</sub>. Sans l'indice, le correcteur lit un nombre décimal (cent dix mille cent dix).</div>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">Sur la copie, faut-il vraiment mettre le petit 2 après 110110 ?</p><p>Oui. Sinon c'est un nombre en base décimale, et la réponse est fausse.</p></div>
+</section>
+
+<section class="chapitre" id="ch2"><h2>2. Du binaire ou de l'hexadécimal vers le décimal</h2><p class="essentiel">On écrit la somme des chiffres multipliés par les puissances de la base, puis on calcule.</p>
+<h3>110110<sub>2</sub> en base 10</h3>
+<table><tr><th>Chiffre</th><th>1</th><th>1</th><th>0</th><th>1</th><th>1</th><th>0</th></tr>
+<tr><th>Puissance</th><td>2⁵ = 32</td><td>2⁴ = 16</td><td>2³ = 8</td><td>2² = 4</td><td>2¹ = 2</td><td>2⁰ = 1</td></tr></table>
+<p>110110<sub>2</sub> = 32 + 16 + 4 + 2 = <strong>54</strong></p>
+<h3>3C<sub>16</sub> et 2BC<sub>16</sub> en base 10</h3>
+<p>3C<sub>16</sub> = 3 × 16¹ + 12 × 16⁰ = 48 + 12 = <strong>60</strong></p>
+<p>2BC<sub>16</sub> = 2 × 256 + 11 × 16 + 12 × 1 = 512 + 176 + 12 = <strong>700</strong></p>
+<div class="retenir">Les puissances à connaître : 2⁰ à 2¹⁰ (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024) et 16⁰, 16¹, 16², 16³ (1, 16, 256, 4096). Un nombre inférieur à 256 s'écrit avec deux chiffres hexadécimaux au plus.</div>
+</section>
+
+<section class="chapitre" id="ch3"><h2>3. Du décimal vers le binaire ou l'hexadécimal</h2><p class="essentiel">On divise par la base jusqu'à obtenir un quotient nul, puis on lit les restes du dernier au premier.</p>
+<div class="flux"><div class="bloc">Diviser par la base</div><div class="fleche"></div><div class="bloc">Noter le reste</div><div class="fleche"></div><div class="bloc">Recommencer avec le quotient<small>jusqu'à 0</small></div><div class="fleche"></div><div class="bloc">Lire les restes de bas en haut</div></div>
+<h3>54 en base 2</h3>
+<table><tr><th>Division</th><th>Quotient</th><th>Reste</th></tr>
+<tr><td>54 ÷ 2</td><td>27</td><td>0</td></tr><tr><td>27 ÷ 2</td><td>13</td><td>1</td></tr><tr><td>13 ÷ 2</td><td>6</td><td>1</td></tr><tr><td>6 ÷ 2</td><td>3</td><td>0</td></tr><tr><td>3 ÷ 2</td><td>1</td><td>1</td></tr><tr><td>1 ÷ 2</td><td>0</td><td>1</td></tr></table>
+<p>Lecture de bas en haut : 54 = <strong>110110<sub>2</sub></strong></p>
+<h3>700 en base 16</h3>
+<table><tr><th>Division</th><th>Quotient</th><th>Reste</th></tr>
+<tr><td>700 ÷ 16</td><td>43</td><td>12 → C</td></tr><tr><td>43 ÷ 16</td><td>2</td><td>11 → B</td></tr><tr><td>2 ÷ 16</td><td>0</td><td>2</td></tr></table>
+<p>Lecture de bas en haut : 700 = <strong>2BC<sub>16</sub></strong></p>
+<div class="retenir">L'erreur la plus fréquente de l'évaluation : la bonne méthode, les bons restes, mais le résultat <strong>écrit à l'envers</strong> (CB2 au lieu de 2BC). Le premier reste trouvé est le chiffre de <strong>droite</strong>.</div>
+</section>
+
+<section class="chapitre" id="ch4"><h2>4. Le raccourci binaire ↔ hexadécimal</h2><p class="essentiel">Un chiffre hexadécimal correspond exactement à 4 bits : on découpe le binaire par paquets de 4 en partant de la droite.</p>
+<table><tr><th>Hexa</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><th>Binaire</th><td>0000</td><td>0001</td><td>0010</td><td>0011</td><td>0100</td><td>0101</td><td>0110</td><td>0111</td></tr>
+<tr><th>Hexa</th><th>8</th><th>9</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><th>Binaire</th><td>1000</td><td>1001</td><td>1010</td><td>1011</td><td>1100</td><td>1101</td><td>1110</td><td>1111</td></tr></table>
+<div class="flux"><div class="bloc">11011010<sub>2</sub></div><div class="fleche">paquets de 4</div><div class="bloc">1101 | 1010</div><div class="fleche"></div><div class="bloc">D | A</div><div class="fleche"></div><div class="bloc">DA<sub>16</sub> = 218</div></div>
+<p>Dans l'autre sens : 2BC<sub>16</sub> → 0010 1011 1100 → <strong>1010111100<sub>2</sub></strong> (les zéros de tête se retirent).</p>
+<div class="plustard">C'est ce raccourci qu'on utilise en réseau : un octet (8 bits) s'écrit toujours avec deux chiffres hexadécimaux.</div>
+</section>
+
+<section class="chapitre" id="ch5"><h2>5. Les nombres à virgule</h2><p class="essentiel">La partie entière se convertit comme avant. La partie après la virgule se multiplie par la base : la partie entière obtenue donne le chiffre suivant.</p>
+<h3>0,75 en base 2</h3>
+<table><tr><th>Calcul</th><th>Résultat</th><th>Chiffre gardé</th></tr><tr><td>0,75 × 2</td><td>1,5</td><td>1</td></tr><tr><td>0,5 × 2</td><td>1,0</td><td>1 (fin : il reste 0)</td></tr></table>
+<p>0,75 = <strong>0,11<sub>2</sub></strong>. Cette fois on lit <strong>de haut en bas</strong>.</p>
+<h3>0,625 en base 2</h3>
+<p>0,625 × 2 = 1,25 → 1 ; 0,25 × 2 = 0,5 → 0 ; 0,5 × 2 = 1 → 1. Donc 0,625 = <strong>0,101<sub>2</sub></strong>.</p>
+<p>Vérification : 0,101<sub>2</sub> = 1 × 2⁻¹ + 0 × 2⁻² + 1 × 2⁻³ = 0,5 + 0,125 = 0,625.</p>
+<h3>24,8 en base 16</h3>
+<p>24 = 1 × 16 + 8, donc 24 = 18<sub>16</sub>. Puis 0,8 × 16 = 12,8 → C, et il reste encore 0,8 : le calcul se répète sans fin.</p>
+<p>24,8 = <strong>18,CCC…<sub>16</sub></strong> (le C se répète).</p>
+<div class="retenir">Après la virgule, on lit les chiffres dans l'ordre où on les trouve (de haut en bas), à l'inverse des divisions. Certains nombres simples en décimal, comme 0,8 ou 0,1, ne tombent jamais juste en base 2 ou 16.</div>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">J'avais la bonne logique mais aucun point : j'ai décalé la virgule d'un rang.</p><p>Un décalage de virgule change complètement la valeur : la réponse est fausse même si la méthode est bonne. D'où l'intérêt de vérifier en reconvertissant.</p></div>
+</section>
+
+<section class="chapitre" id="ch6"><h2>6. Calculer directement en base 2 et en base 16</h2><p class="essentiel">On pose l'opération comme en décimal, mais la retenue part dès qu'on atteint la base (2 ou 16) au lieu de 10.</p>
+<h3>Addition en binaire : 1011<sub>2</sub> + 110<sub>2</sub></h3>
+<table><tr><th>Règle</th><th>Résultat</th></tr><tr><td>0 + 0</td><td>0</td></tr><tr><td>0 + 1</td><td>1</td></tr><tr><td>1 + 1</td><td>0, retenue 1 (car 2 = 10<sub>2</sub>)</td></tr><tr><td>1 + 1 + 1</td><td>1, retenue 1</td></tr></table>
+<p>1011<sub>2</sub> + 110<sub>2</sub> = <strong>10001<sub>2</sub></strong>. Vérification en décimal : 11 + 6 = 17 = 16 + 1.</p>
+<h3>Multiplication en binaire : 1011<sub>2</sub> × 101<sub>2</sub></h3>
+<p>On multiplie par chaque chiffre de 101 : par 1 on recopie 1011, par 0 on écrit 0, et on décale d'un rang à chaque ligne.</p>
+<p>1011 + 101100 = <strong>110111<sub>2</sub></strong>. Vérification : 11 × 5 = 55 = 32 + 16 + 4 + 2 + 1.</p>
+<h3>Addition en hexadécimal : 3C<sub>16</sub> + 2BC<sub>16</sub></h3>
+<table><tr><th>Colonne</th><th>Calcul</th><th>On écrit</th></tr>
+<tr><td>unités</td><td>C + C = 12 + 12 = 24 = 16 + 8</td><td>8, retenue 1</td></tr>
+<tr><td>seizaines</td><td>3 + B + 1 = 3 + 11 + 1 = 15</td><td>F</td></tr>
+<tr><td>256</td><td>2</td><td>2</td></tr></table>
+<p>3C<sub>16</sub> + 2BC<sub>16</sub> = <strong>2F8<sub>16</sub></strong>. Vérification : 60 + 700 = 760.</p>
+<div class="retenir">On peut aussi tout convertir en décimal, calculer, puis reconvertir. Mais si l'énoncé demande de calculer dans la base, il faut poser l'opération dans la base et montrer les retenues.</div>
+</section>
+
+<section class="chapitre" id="ch7"><h2>7. Ce qui a coûté des points à l'évaluation</h2><p class="essentiel">La plupart des points perdus venaient de la présentation, pas de la méthode.</p>
+<table><tr><th>Erreur</th><th>Comment l'éviter</th></tr>
+<tr><td>Résultat écrit à l'envers (CB2 au lieu de 2BC)</td><td>Restes des divisions : de bas en haut. Chiffres après la virgule : de haut en bas</td></tr>
+<tr><td>Base absente</td><td>Indice systématique : 110110<sub>2</sub>, 2BC<sub>16</sub></td></tr>
+<tr><td>Calcul non détaillé</td><td>Le détail rapporte des points : écrire chaque puissance ou chaque division, même si on a trouvé de tête</td></tr>
+<tr><td>Erreur de calcul mental, virgule décalée</td><td>Faire le calcul au brouillon, puis vérifier en reconvertissant le résultat</td></tr>
+<tr><td>Question sautée alors que la réponse était dans la question précédente</td><td>Lire tout le sujet avant de commencer</td></tr></table>
+<h3>Questions de la classe</h3>
+<div class="question"><p class="q">Cette note compte-t-elle pour le BTS ?</p><p>Le professeur la pondère avec une évaluation de type BTS. Selon lui, l'épreuve du BTS ne sera jamais aussi difficile que cette évaluation.</p></div>
+<div class="question"><p class="q">Si j'arrive au bon résultat en deux lignes, ça suffit ?</p><p>Le résultat seul ne rapporte pas tous les points quand l'énoncé demande la méthode. Détailler évite aussi de se tromper.</p></div>
+</section>
+
+<section class="chapitre" id="ch8"><h2>8. Fiche de révision</h2><p class="essentiel">Toute la séance en un tableau, à relire avant l'épreuve.</p>
+<table><tr><th>Conversion</th><th>Méthode</th><th>Exemple</th></tr>
+<tr><td>Base 2 ou 16 → base 10</td><td>Somme chiffre × puissance de la base</td><td>2BC<sub>16</sub> = 512 + 176 + 12 = 700</td></tr>
+<tr><td>Base 10 → base 2 ou 16</td><td>Divisions successives, restes lus de bas en haut</td><td>54 = 110110<sub>2</sub></td></tr>
+<tr><td>Binaire ↔ hexadécimal</td><td>Paquets de 4 bits depuis la droite</td><td>1101 1010<sub>2</sub> = DA<sub>16</sub></td></tr>
+<tr><td>Partie après la virgule → base 2 ou 16</td><td>Multiplications successives, chiffres lus de haut en bas</td><td>0,75 = 0,11<sub>2</sub> ; 24,8 = 18,CCC…<sub>16</sub></td></tr>
+<tr><td>Addition en base 2</td><td>1 + 1 = 10<sub>2</sub> (0, retenue 1)</td><td>1011<sub>2</sub> + 110<sub>2</sub> = 10001<sub>2</sub></td></tr>
+<tr><td>Addition en base 16</td><td>Retenue dès 16</td><td>3C<sub>16</sub> + 2BC<sub>16</sub> = 2F8<sub>16</sub></td></tr>
+<tr><td>Vérifier</td><td>Reconvertir le résultat dans l'autre base</td><td>10001<sub>2</sub> = 17 = 11 + 6</td></tr></table>
+<p class="meta">Séance du 17/12/2026 consacrée à la correction de l'évaluation : le cours reprend les notions évaluées. Tous les résultats numériques ont été recalculés par programme le 18/12/2026.</p></section>
