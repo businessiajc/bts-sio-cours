@@ -1,0 +1,115 @@
+<section class="chapitre" id="ch1"><h2>1. Pourquoi un outil de versions</h2><p class="essentiel">Sans outil, un projet à deux finit en copies multiples, travail écrasé et versions perdues.</p>
+<table><tr><th>Ce qui arrive</th><th>Ce que ça coûte</th></tr>
+<tr><td><code>td2_v3_final_VRAIMENT_final.sql</code></td><td>Plus personne ne sait quelle version est la bonne</td></tr>
+<tr><td>Le code passe par Teams ou clé USB</td><td>Chacun a une copie différente, on recolle à la main</td></tr>
+<tr><td>Les deux modifient le même fichier</td><td>Le dernier qui enregistre écrase l'autre, sans prévenir</td></tr>
+<tr><td>« Hier, ça marchait »</td><td>Impossible de revenir à la version d'hier</td></tr>
+<tr><td>Une ligne bizarre dans le code</td><td>Personne ne sait qui l'a écrite, ni pourquoi</td></tr></table>
+<p><strong>Git</strong> est un logiciel de gestion de versions : il enregistre l'historique de toutes les modifications. Pour chacune : <strong>quoi</strong>, <strong>qui</strong>, <strong>quand</strong> et <strong>pourquoi</strong> (le message). On peut toujours revenir en arrière. Créé en 2005 par Linus Torvalds pour le noyau Linux, c'est aujourd'hui l'outil le plus utilisé.</p>
+<div class="retenir">Git répond à quatre questions sur chaque changement : quoi, qui, quand, pourquoi.</div>
+<div class="plustard">En entreprise, tout projet de code vit dans un dépôt Git : c'est un prérequis de tout poste de développeur ou d'admin.</div></section>
+
+<section class="chapitre" id="ch2"><h2>2. Git et GitHub, deux choses différentes</h2><p class="essentiel">Git est le logiciel sur votre PC ; GitHub est le site qui héberge et partage les dépôts.</p>
+<table><tr><th></th><th>Git</th><th>GitHub</th></tr>
+<tr><td>C'est</td><td>un logiciel installé sur l'ordinateur</td><td>un site web qui héberge des dépôts Git</td></tr>
+<tr><td>Il sert à</td><td>enregistrer l'historique</td><td>partager le projet (binôme, formateur, le monde)</td></tr>
+<tr><td>Sans internet</td><td>fonctionne</td><td>ne fonctionne pas</td></tr>
+<tr><td>Exemples</td><td><code>add</code>, <code>commit</code>, <code>log</code></td><td>dépôt partagé, collaborateurs, mise en ligne</td></tr></table>
+<div class="flux"><div class="bloc">PC de A<small>dépôt local : add → commit</small></div><div class="fleche">push / pull</div><div class="bloc">GitHub<small>dépôt distant, partagé</small></div><div class="fleche">push / pull</div><div class="bloc">PC de B<small>dépôt local : add → commit</small></div></div>
+<p>Autres hébergeurs : GitLab, Bitbucket. Git fonctionne avec tous.</p>
+<div class="retenir">GitHub est un serveur et Git son client : <code>push</code> et <code>pull</code> sont des requêtes réseau. Sans <code>push</code>, vos commits restent sur votre PC.</div>
+<div class="plustard">Un dépôt public sert de vitrine de vos projets après le BTS (CV, stages, alternance).</div></section>
+
+<section class="chapitre" id="ch3"><h2>3. Le vocabulaire</h2><p class="essentiel">Un commit est une photo du projet ; push envoie, pull récupère.</p>
+<table><tr><th>Mot</th><th>Sens</th></tr>
+<tr><td>Dépôt</td><td>Le dossier du projet avec tout son historique, en <strong>local</strong> (PC) et à <strong>distance</strong> (GitHub)</td></tr>
+<tr><td>Commit</td><td>Une « photo » du projet avec un message qui dit ce qui a changé et pourquoi</td></tr>
+<tr><td><code>clone</code></td><td>Copier le dépôt de GitHub sur son PC, une seule fois</td></tr>
+<tr><td><code>add</code> puis <code>commit</code></td><td>Choisir les fichiers à photographier, puis prendre la photo (tout reste local)</td></tr>
+<tr><td><code>push</code></td><td>Envoyer ses commits sur GitHub</td></tr>
+<tr><td><code>pull</code></td><td>Récupérer les commits du binôme depuis GitHub</td></tr>
+<tr><td>Collaborateur</td><td>Personne invitée sur un dépôt, qui peut y envoyer ses commits</td></tr></table>
+<div class="retenir">add = choisir, commit = photographier, push = envoyer, pull = récupérer, clone = première copie.</div></section>
+
+<section class="chapitre" id="ch4"><h2>4. Les boutons de VS Code et les commandes</h2><p class="essentiel">Le panneau Source Control (Ctrl + Maj + G) tape les commandes Git à votre place.</p>
+<table><tr><th>Dans le panneau</th><th>À quoi ça sert</th><th>Commande</th></tr>
+<tr><td>Liste <strong>Changes</strong></td><td>fichiers modifiés (M) ou nouveaux (U)</td><td><code>git status</code></td></tr>
+<tr><td>Le <strong>+</strong> d'un fichier</td><td>choisir ce qui ira dans la photo</td><td><code>git add</code></td></tr>
+<tr><td><strong>Message</strong> puis <strong>Commit</strong></td><td>prendre la photo avec son message</td><td><code>git commit -m "…"</code></td></tr>
+<tr><td><strong>Sync Changes</strong></td><td>récupérer le travail du binôme puis envoyer le sien</td><td><code>git pull</code> puis <code>git push</code></td></tr>
+<tr><td>Menu <strong>…</strong> puis <strong>Pull</strong></td><td>seulement récupérer</td><td><code>git pull</code></td></tr></table>
+<p>Menu <strong>…</strong> puis <strong>Show Git Output</strong> : la liste des commandes que VS Code a réellement lancées.</p>
+<div class="plustard">Sur un serveur ou en entreprise, pas de bouton : la ligne de commande reste indispensable.</div></section>
+
+<section class="chapitre" id="ch5"><h2>5. Installer Git et se présenter</h2><p class="essentiel">Une seule fois par ordinateur : vérifier Git, puis donner son nom et son e-mail.</p>
+<pre><code>git --version
+git config --global user.name "Prénom Nom"
+git config --global user.email "adresse@du-compte-github"
+git config --global pull.rebase false
+git config --global --list</code></pre>
+<p>Si <code>git</code> n'est pas reconnu : installer Git pour Windows (git-scm.com, options par défaut), puis <strong>fermer complètement VS Code</strong> et le rouvrir.</p>
+<p><code>pull.rebase false</code> règle la façon dont Git réunit votre travail et celui du binôme : par un commit de fusion.</p>
+<div class="retenir">Sans <code>user.name</code> et <code>user.email</code>, sur un PC partagé, vos commits porteraient le nom de quelqu'un d'autre.</div></section>
+
+<section class="chapitre" id="ch6"><h2>6. Créer le dépôt du binôme et inviter des personnes</h2><p class="essentiel">Un seul membre (A) crée le dépôt privé et invite l'autre (B) et le formateur.</p>
+<h3>Créer le dépôt</h3>
+<div class="flux vertical"><div class="bloc">1. GitHub, en haut à droite : + puis New repository</div><div class="fleche"></div><div class="bloc">2. Nom : incidents-nom1-nom2, une phrase de description</div><div class="fleche"></div><div class="bloc">3. Private, cocher Add a README file, Create repository</div></div>
+<h3>Ajouter des collaborateurs</h3>
+<div class="flux vertical"><div class="bloc">1. Page du dépôt : onglet Settings (Paramètres)</div><div class="fleche"></div><div class="bloc">2. Menu de gauche, rubrique Access : Collaborators</div><div class="fleche"></div><div class="bloc">3. Add people : taper le nom d'utilisateur GitHub, choisir la personne</div><div class="fleche"></div><div class="bloc">4. L'invité accepte par e-mail ou via la cloche des notifications</div></div>
+<p>En ligne de commande (GitHub CLI) : <code>gh api -X PUT repos/compte/depot/collaborators/pseudo</code>.</p>
+<div class="retenir">Tant que l'invitation n'est pas acceptée, l'invité ne voit pas le dépôt privé.</div>
+<div class="plustard">Même principe en entreprise : on donne des droits à des comptes, jamais en partageant son mot de passe.</div></section>
+
+<section class="chapitre" id="ch7"><h2>7. Cloner et faire ses premiers commits</h2><p class="essentiel">Chacun clone dans C:\projets, puis un commit par modification cohérente.</p>
+<h3>Cloner</h3>
+<p>Source Control → <strong>Clone Repository</strong> → <strong>Clone from GitHub</strong> → se connecter → choisir le dépôt → dossier <code>C:\projets</code> → <strong>Open</strong>.</p>
+<pre><code>cd C:\projets
+git clone https://github.com/compte/incidents-nom1-nom2.git</code></pre>
+<div class="retenir">Jamais dans Documents : OneDrive et Git modifient les mêmes fichiers en même temps et abîment le dépôt.</div>
+<h3>Ranger le corrigé du TD2</h3>
+<pre><code>incidents-nom1-nom2/
+├── README.md
+└── bdd/
+    ├── MCD.md         le MCD et les règles de gestion
+    ├── MCD.svg        le schéma du MCD
+    ├── MLD.md         le MLD
+    ├── requetes.sql   les 5 besoins corrigés
+    └── td2.sql        création de la base et jeu d'essai</code></pre>
+<h3>Deux commits, puis synchroniser</h3>
+<pre><code>git add README.md
+git commit -m "Ajout des membres du binôme"
+git add bdd
+git commit -m "Ajout du corrigé du TD2 : script, requêtes, MCD et MLD"
+git push
+git log --oneline</code></pre>
+<p>Dans VS Code : <strong>+</strong> sur README.md, message, Commit ; <strong>+</strong> sur la ligne Changes, message, Commit ; puis <strong>Sync Changes ↑2</strong> (2 = commits à envoyer).</p>
+<div class="retenir">« There are no staged changes to commit » : vous avez oublié le +. Répondre Yes seulement si tout doit partir, jamais Always.</div></section>
+
+<section class="chapitre" id="ch8"><h2>8. Travailler à deux</h2><p class="essentiel">Synchroniser avant de commencer, Commit puis Synchroniser quand on a fini.</p>
+<p>B a cloné avant les commits de A : il fait <strong>… → Pull</strong> et récupère <code>bdd/</code>. Puis, en même temps, B crée <code>JOURNAL-IA.md</code> et A ajoute au README la section « Charger la base » (<code>SOURCE C:/projets/incidents-nom1-nom2/bdd/td2.sql;</code>). Le second à synchroniser obtient un commit <em>Merge branch 'main'</em> : la fusion des deux travaux.</p>
+<h3>Le push refusé</h3>
+<pre><code>git push
+ ! [rejected]  main -> main (fetch first)
+hint: Updates were rejected because the remote contains work that you do not have locally.</code></pre>
+<p>Accepter ce push effacerait le travail de l'autre. Il faut récupérer, puis renvoyer :</p>
+<pre><code>git pull --no-edit
+git push</code></pre>
+<p><code>--no-edit</code> garde le message de fusion proposé, sans ouvrir d'éditeur.</p>
+<div class="retenir">Commits petits et fréquents, messages clairs : c'est la trace de votre travail, et elle compte dans l'évaluation.</div>
+<div class="plustard">Prochaine étape : la base TD2 créée dans MySQL avec <code>bdd/td2.sql</code>, puis connexion depuis Python ; les exercices dans <code>exercices/</code>, un commit par exercice réussi.</div></section>
+
+<section class="chapitre" id="ch9"><h2>9. Fiche de révision</h2><p class="essentiel">L'essentiel du cours en un tableau.</p>
+<table><tr><th>Notion</th><th>À savoir</th></tr>
+<tr><td>Git</td><td>Logiciel local de gestion de versions, marche sans internet</td></tr>
+<tr><td>GitHub</td><td>Site qui héberge et partage les dépôts Git</td></tr>
+<tr><td>Commit</td><td>Photo du projet + message ; une modification cohérente</td></tr>
+<tr><td><code>git clone URL</code></td><td>Première copie du dépôt, une seule fois</td></tr>
+<tr><td><code>git status</code></td><td>Voir ce qui a changé (M modifié, U nouveau)</td></tr>
+<tr><td><code>git add</code></td><td>Choisir ce qui ira dans le commit</td></tr>
+<tr><td><code>git commit -m "…"</code></td><td>Enregistrer localement avec un message</td></tr>
+<tr><td><code>git pull --no-edit</code> puis <code>git push</code></td><td>Récupérer puis envoyer (Sync Changes)</td></tr>
+<tr><td><code>git log --oneline</code></td><td>Historique, le plus récent en haut</td></tr>
+<tr><td>Collaborateur</td><td>Settings → Collaborators → Add people ; l'invité doit accepter</td></tr>
+<tr><td>Push refusé</td><td>Le distant a des commits qu'on n'a pas : pull d'abord</td></tr>
+<tr><td>Commit de fusion</td><td>Réunit deux travaux faits en parallèle</td></tr>
+<tr><td>Emplacement</td><td><code>C:\projets</code>, jamais un dossier synchronisé par OneDrive</td></tr></table></section>
