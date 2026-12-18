@@ -1,0 +1,234 @@
+<section class="chapitre" id="ch1"><h2>1. Pourquoi analyser avant de coder</h2><p class="essentiel">Plus une erreur est découverte tard, plus elle coûte cher à corriger.</p>
+<div class="flux"><div class="bloc">Analyse<small>coût minime</small></div><div class="fleche"></div><div class="bloc">Conception</div><div class="fleche"></div><div class="bloc">Réalisation</div><div class="fleche"></div><div class="bloc">Tests</div><div class="fleche"></div><div class="bloc">Production<small>coût maximal</small></div></div>
+<p>Exemple du projet incidents : oublier que la gestionnaire de parc doit <strong>valider les types d'incident proposés</strong>. Découvert dans le cahier des charges, c'est une ligne à ajouter. Découvert en production, c'est une table, des écrans et des données à reprendre.</p>
+<h3>Le cycle de vie d'un projet applicatif</h3>
+<table><tr><th>Étape</th><th>La question</th></tr>
+<tr><td>1. Opportunité</td><td>Faut-il un projet ? Combien, pour quel gain ?</td></tr>
+<tr><td>2. Analyse</td><td>Quels sont les besoins ? (cahier des charges, spécifications) <strong>← la séance du jour</strong></td></tr>
+<tr><td>3. Conception</td><td>Les données (MCD, MLD), l'architecture, les écrans</td></tr>
+<tr><td>4. Réalisation</td><td>Le code, la base, l'interface</td></tr>
+<tr><td>5. Tests et recette</td><td>Ça marche ? Ça répond au besoin ?</td></tr>
+<tr><td>6. Déploiement</td><td>Installer chez les utilisateurs, les former</td></tr>
+<tr><td>7. Maintenance</td><td>Corriger, faire évoluer</td></tr>
+<tr><td>8. Fin de vie</td><td>Remplacer, archiver les données</td></tr></table>
+<p>Le MCD du TD2 relevait déjà de la conception des données. On revient ici à l'analyse complète du projet incidents.</p>
+<div class="retenir">L'analyse coûte peu et évite le plus cher : construire la mauvaise application.</div></section>
+
+<section class="chapitre" id="ch2"><h2>2. Qui demande, qui construit, qui utilise</h2><p class="essentiel">Un projet a toujours trois groupes : la MOA qui demande, la MOE qui réalise, les utilisateurs qui s'en servent.</p>
+<table><tr><th>Rôle</th><th>Ce qu'il fait</th><th>Projet incidents</th></tr>
+<tr><td><strong>MOA</strong> (maîtrise d'ouvrage)</td><td>Le commanditaire : exprime le besoin, paie, décide, écrit (ou fait écrire) le cahier des charges, <strong>valide la recette</strong></td><td>Le Campus Horizon, représenté par Mme Ferreira, responsable du service</td></tr>
+<tr><td><strong>MOE</strong> (maîtrise d'œuvre)</td><td>L'équipe qui réalise : propose la solution technique, livre, teste, maintient</td><td>Vous, en binôme</td></tr>
+<tr><td><strong>Utilisateurs</strong></td><td>Se servent de l'application tous les jours ; souvent différents du commanditaire ; ils connaissent le terrain, il faut les interroger</td><td>Élèves, enseignants, personnels ; Hugo (technicien), Sofia (gestionnaire de parc)</td></tr></table>
+<div class="retenir">C'est la MOA qui exprime le besoin et qui valide la recette, pas l'équipe qui code.</div></section>
+
+<section class="chapitre" id="ch3"><h2>3. Le cahier des charges</h2><p class="essentiel">Le cahier des charges (CDC) dit le « quoi » et le « pourquoi », pas le « comment ».</p>
+<p>Il décrit ce que l'application doit faire, pour qui, pourquoi, et avec quelles contraintes. Il joue trois rôles :</p>
+<table><tr><th>Rôle</th><th>Pourquoi</th></tr>
+<tr><td>Une référence</td><td>Tout le monde lit la même chose : commanditaire, équipe, nouveaux arrivants</td></tr>
+<tr><td>Un contrat</td><td>Il sert à chiffrer, à planifier, et à dire si ce qui est livré est conforme</td></tr>
+<tr><td>Une base de travail</td><td>Les spécifications, les maquettes, les tâches et la recette en découlent</td></tr></table>
+<p>Il évolue : il est <strong>versionné</strong> (v1.0, v1.1…) et daté. Dans le dépôt du binôme, Git garde chaque version.</p>
+<h3>Les 12 parties de la trame</h3>
+<table><tr><th>Parties</th><th>Contenu</th><th>Ce qu'elles disent</th></tr>
+<tr><td>1 à 4</td><td>Présentation, objectifs SMART, acteurs, périmètre</td><td>le contexte</td></tr>
+<tr><td>5 à 8</td><td>Besoins fonctionnels, non fonctionnels, spécifications techniques, cas d'utilisation</td><td>ce que fait l'application</td></tr>
+<tr><td>9 à 12</td><td>Maquettes, planning, recette, risques (SWOT)</td><td>comment on la construit et la vérifie</td></tr></table>
+<h3>Du besoin à la spécification</h3>
+<table><tr><th>Document</th><th>Il dit</th><th>Contenu</th><th>Écrit par</th></tr>
+<tr><td>Cahier des charges</td><td>le quoi et le pourquoi</td><td>besoins, objectifs, contraintes</td><td>MOA</td></tr>
+<tr><td>Spécifications fonctionnelles</td><td>le comportement</td><td>user stories, cas d'utilisation, règles, maquettes</td><td>MOE</td></tr>
+<tr><td>Spécifications techniques</td><td>le « avec quoi »</td><td>architecture, SGBD, langages, hébergement</td><td>MOE</td></tr>
+<tr><td>Cahier de recette</td><td>la vérification</td><td>tests : action, résultat attendu, résultat obtenu</td><td>MOA et MOE</td></tr></table>
+<div class="plustard">La partie 7 du cahier des charges compare le SGBD de votre exposé à MySQL ou MariaDB, puis justifie le choix.</div></section>
+
+<section class="chapitre" id="ch4"><h2>4. Besoins fonctionnels et non fonctionnels</h2><p class="essentiel">Un besoin fonctionnel est une action ; un besoin non fonctionnel est une qualité, et elle doit être mesurable.</p>
+<table><tr><th>Fonctionnel : ce que fait l'application</th><th>Non fonctionnel : comment elle doit l'être</th></tr>
+<tr><td>Signaler un incident sur un poste</td><td>Sécurité : chacun ne voit que ce qui le concerne</td></tr>
+<tr><td>Consulter l'historique d'un poste</td><td>Données personnelles (RGPD) : nom, e-mail, téléphone</td></tr>
+<tr><td>Valider un type d'incident proposé</td><td>Ergonomie : signaler en moins d'une minute</td></tr>
+<tr><td>Afficher les pannes les plus fréquentes</td><td>Compatibilité : utilisable sur téléphone</td></tr></table>
+<p>Test simple : un besoin fonctionnel commence par un <strong>verbe d'action</strong> ; un non fonctionnel est une <strong>qualité</strong>.</p>
+<h3>Quiz : F ou NF ?</h3>
+<div class="question"><p class="q">Exporter la liste des incidents au format CSV.</p><p>Fonctionnel.</p></div>
+<div class="question"><p class="q">Chaque page s'affiche en moins de 2 secondes.</p><p>Non fonctionnel : performance.</p></div>
+<div class="question"><p class="q">Un technicien peut clôturer un incident.</p><p>Fonctionnel.</p></div>
+<div class="question"><p class="q">Les mots de passe sont stockés chiffrés.</p><p>Non fonctionnel : sécurité.</p></div>
+<div class="question"><p class="q">L'application fonctionne sur Chrome, Firefox et Edge.</p><p>Non fonctionnel : compatibilité.</p></div>
+<div class="question"><p class="q">Rechercher un poste par son numéro de série.</p><p>Fonctionnel.</p></div>
+<div class="retenir">Un besoin non fonctionnel n'est utile que s'il est vérifiable. « Rapide » ne suffit pas ; « moins de 2 secondes » se teste.</div></section>
+
+<section class="chapitre" id="ch5"><h2>5. Poser le problème : le QQOQCP</h2><p class="essentiel">Sept questions pour ne rien oublier du contexte : Qui, Quoi, Où, Quand, Comment, Pourquoi, Combien.</p>
+<table><tr><th>Question</th><th>On cherche</th><th>Projet incidents</th></tr>
+<tr><td>Qui ?</td><td>les acteurs</td><td>utilisateurs, technicien, gestionnaire, responsable</td></tr>
+<tr><td>Quoi ?</td><td>le problème</td><td>des pannes signalées de façon dispersée, puis oubliées</td></tr>
+<tr><td>Où ?</td><td>les lieux</td><td>salles de cours, CDI, bureaux du campus</td></tr>
+<tr><td>Quand ?</td><td>le moment, la fréquence</td><td>à chaque panne, tous les jours</td></tr>
+<tr><td>Comment ?</td><td>la façon de faire actuelle</td><td>mail, papier, oral, un tableur partagé</td></tr>
+<tr><td>Pourquoi ?</td><td>l'enjeu</td><td>réparer plus vite, prévoir le budget de renouvellement</td></tr>
+<tr><td>Combien ?</td><td>les chiffres</td><td>environ 250 ordinateurs, 2 techniciens, plus de 1 000 utilisateurs</td></tr></table>
+<h3>Exercice : la médiathèque</h3>
+<p>La médiathèque du campus gère ses 6 salles de travail en groupe avec un cahier papier. Les doubles réservations sont fréquentes et la documentaliste passe environ 30 minutes par jour à arbitrer. Elle voudrait aussi savoir quelles salles sont les plus utilisées.</p>
+<div class="question"><p class="q">Que répondre au QQOQCP ?</p><p>Qui : les élèves qui réservent, la documentaliste qui gère, peut-être les enseignants. Quoi : des doubles réservations, aucune vue d'ensemble. Où : les 6 salles. Quand : à chaque réservation, tous les jours d'ouverture. Comment : un cahier papier à l'accueil. Pourquoi : finir les conflits, gagner 30 minutes par jour, avoir des statistiques. Combien : 6 salles, 30 min/jour ; le nombre de réservations est à demander.</p></div>
+<div class="retenir">Ce que le texte ne dit pas (combien de réservations par jour, les horaires, qui peut réserver), on le demande en entretien avec le commanditaire.</div></section>
+
+<section class="chapitre" id="ch6"><h2>6. Les risques : le SWOT</h2><p class="essentiel">Forces et faiblesses viennent du projet ; opportunités et menaces viennent de son contexte.</p>
+<table><tr><th></th><th>Favorable</th><th>Défavorable</th></tr>
+<tr><td><strong>Interne</strong> (le projet)</td><td><strong>Forces</strong> : besoin clair, utilisateurs connus, base déjà modélisée</td><td><strong>Faiblesses</strong> : équipe débutante, temps limité en alternance</td></tr>
+<tr><td><strong>Externe</strong> (le contexte)</td><td><strong>Opportunités</strong> : statistiques pour le budget, réutilisable sur d'autres sites</td><td><strong>Menaces</strong> : les utilisateurs continuent par mail, fuite de données personnelles</td></tr></table>
+<h3>Quiz : classer dans le SWOT (cas de la médiathèque)</h3>
+<div class="question"><p class="q">« La documentaliste est motivée et disponible pour tester » et « le binôme maîtrise déjà Flask et MySQL ».</p><p>Forces : le projet en profite et c'est interne.</p></div>
+<div class="question"><p class="q">« Un seul développeur, en alternance » et « aucune maquette n'est encore validée ».</p><p>Faiblesses.</p></div>
+<div class="question"><p class="q">« Le campus ouvre 2 nouvelles salles l'an prochain » et « d'autres lycées du réseau cherchent le même outil ».</p><p>Opportunités.</p></div>
+<div class="question"><p class="q">« Les élèves risquent de continuer à réserver à l'oral » et « le RGPD limite les données qu'on garde sur les élèves ».</p><p>Menaces.</p></div>
+<div class="retenir">Le critère : si le projet peut agir dessus, c'est interne (forces, faiblesses) ; sinon, c'est le contexte (opportunités, menaces). Chaque menace appelle une parade, écrite dans la partie 12 du CDC.</div></section>
+
+<section class="chapitre" id="ch7"><h2>7. Des objectifs SMART</h2><p class="essentiel">Un objectif SMART se vérifie : un chiffre, une date, et c'est faisable.</p>
+<table><tr><th>Lettre</th><th>Sens</th></tr>
+<tr><td>S</td><td>Spécifique : précis, sans ambiguïté</td></tr>
+<tr><td>M</td><td>Mesurable : un chiffre, un critère</td></tr>
+<tr><td>A</td><td>Atteignable : accepté par l'équipe</td></tr>
+<tr><td>R</td><td>Réaliste : possible avec les moyens</td></tr>
+<tr><td>T</td><td>Temporel : une date limite</td></tr></table>
+<p>Vague : « Améliorer la gestion des pannes. »<br>SMART : « À la fin de l'année scolaire, 100 % des incidents du campus sont signalés dans l'application, et le technicien retrouve l'historique d'un poste en moins de 30 secondes. »</p>
+<h3>Quiz : SMART ou pas ?</h3>
+<div class="question"><p class="q">« Réduire les doubles réservations. »</p><p>Pas SMART : il manque le chiffre et la date. Réécrit : « Fin mars, moins d'une double réservation par mois, contre 3 par semaine aujourd'hui. »</p></div>
+<div class="question"><p class="q">« D'ici juin, aucune double réservation sur les 6 salles. »</p><p>SMART.</p></div>
+<div class="question"><p class="q">« En une semaine, le binôme livre l'appli web, l'appli mobile et l'envoi de SMS. »</p><p>Pas atteignable ni réaliste pour un binôme.</p></div>
+<div class="question"><p class="q">« Que les élèves soient satisfaits. »</p><p>Pas spécifique, pas mesurable, pas de date. Réécrit : « En juin, 80 % des élèves interrogés réservent une salle en moins d'une minute. »</p></div>
+<div class="retenir">Un objectif sans chiffre ni date ne se vérifie pas : on ne saura jamais s'il est atteint.</div></section>
+
+<section class="chapitre" id="ch8"><h2>8. User stories et priorités MoSCoW</h2><p class="essentiel">Une user story décrit un besoin du point de vue d'un profil : « En tant que…, je veux…, afin de… ».</p>
+<p><strong>US1 · Must</strong> : <em>En tant qu'utilisateur, je veux signaler un incident sur un poste, afin que le service informatique le traite.</em></p>
+<p>Ses <strong>critères d'acceptation</strong> disent quand elle est finie : le numéro de série doit exister ; le type est choisi dans la liste, ou proposé ; la date est celle du jour ; un message confirme l'enregistrement.</p>
+<table><tr><th>Une bonne user story est…</th><th>C'est-à-dire</th></tr>
+<tr><td>Courte</td><td>une seule action, réalisable en quelques jours</td></tr>
+<tr><td>Utile</td><td>elle apporte quelque chose à un profil précis</td></tr>
+<tr><td>Vérifiable</td><td>ses critères d'acceptation disent quand elle est finie</td></tr></table>
+<h3>MoSCoW : tout ne se fait pas en même temps</h3>
+<table><tr><th>Priorité</th><th>Sens</th><th>Exemple</th></tr>
+<tr><td><strong>M</strong>ust</td><td>indispensable : sans lui, l'application ne sert à rien</td><td>Signaler un incident</td></tr>
+<tr><td><strong>S</strong>hould</td><td>important, mais on peut livrer sans</td><td>Valider les types proposés</td></tr>
+<tr><td><strong>C</strong>ould</td><td>appréciable, si on a le temps</td><td>Statistiques en graphique</td></tr>
+<tr><td><strong>W</strong>on't</td><td>pas dans cette version, et on le dit</td><td>Gestion du stock de pièces</td></tr></table>
+<h3>Exercice : corriger, puis prioriser</h3>
+<div class="question"><p class="q">« En tant qu'utilisateur, je veux une base MySQL. »</p><p>C'est technique, sans valeur pour un profil : c'est une tâche, pas une user story.</p></div>
+<div class="question"><p class="q">« Je veux gérer les réservations. »</p><p>Pas de profil, pas de « afin de », trop large : à découper en plusieurs stories.</p></div>
+<div class="question"><p class="q">« En tant qu'élève, je veux réserver une salle sur un créneau, afin de travailler en groupe. »</p><p>Bonne. Critères : créneau libre uniquement, une seule salle par élève et par créneau, confirmation affichée.</p></div>
+<div class="question"><p class="q">Réserver une salle, annuler sa réservation, rappel par e-mail la veille, application mobile native : quelle priorité ?</p><p>Must, Should, Could, Won't. Le Won't s'écrit dans le périmètre (partie 4 du CDC).</p></div>
+<div class="retenir">Dans le GitHub Project, chaque user story est une issue avec un champ « Priorité » : Must, Should, Could ou Won't.</div></section>
+
+<section class="chapitre" id="ch9"><h2>9. Cas d'utilisation et maquettes</h2><p class="essentiel">Le diagramme de cas d'utilisation montre qui fait quoi ; les maquettes montrent les écrans avant de les coder.</p>
+<h3>Le diagramme de cas d'utilisation (UML)</h3>
+<table><tr><th>Élément</th><th>Règle</th></tr>
+<tr><td>Acteur (bonhomme)</td><td>un <strong>rôle</strong>, pas une personne : utilisateur, technicien, gestionnaire</td></tr>
+<tr><td>Cas (ovale)</td><td>un verbe et un objet : « Signaler un incident », « Valider un type proposé »</td></tr>
+<tr><td>Rectangle</td><td>la limite du système : « Application incidents »</td></tr>
+<tr><td>« include »</td><td>une étape obligatoire, commune à plusieurs cas : « S'authentifier »</td></tr>
+<tr><td>Fiche détaillée</td><td>préconditions, scénario nominal, scénarios alternatifs, postconditions</td></tr></table>
+<h3>Du croquis au prototype</h3>
+<div class="flux"><div class="bloc">Zoning<small>les grandes zones</small></div><div class="fleche"></div><div class="bloc">Wireframe<small>champs et boutons, sans style</small></div><div class="fleche"></div><div class="bloc">Maquette<small>couleurs, polices, logo</small></div><div class="fleche"></div><div class="bloc">Prototype<small>cliquable</small></div></div>
+<p>De gauche à droite : de plus en plus précis, de plus en plus long à faire. Pour le projet : des <strong>wireframes</strong>, faits avec draw.io (dans VS Code ou sur app.diagrams.net) ou Figma, un écran par image dans <code>docs/maquettes/</code>.</p>
+<div class="retenir">Les critères d'acceptation d'une user story disent ce que son écran doit afficher : champs, boutons, messages d'erreur.</div></section>
+
+<section class="chapitre" id="ch10"><h2>10. Les méthodes de projet</h2><p class="essentiel">Cycle en V quand le besoin est stable ; agile quand il évolue ; souvent, on mélange.</p>
+<h3>Le cycle en V</h3>
+<p>Chaque étape de conception (à gauche) prépare son test (à droite) : expression du besoin ↔ recette, spécifications ↔ validation, conception générale ↔ tests d'intégration, conception détaillée ↔ tests unitaires, avec la réalisation du code en bas.</p>
+<p><strong>Avantage</strong> : tout est documenté. <strong>Limite</strong> : l'utilisateur ne voit l'application qu'à la fin, et un changement coûte cher.</p>
+<h3>Planifier : tâches, jalons, Gantt</h3>
+<p>Le diagramme de Gantt place les tâches sur une frise (semaines). Un <strong>jalon</strong> (◆) est une date avec un livrable : « CDC v1 », « Livraison ». Dans un GitHub Project, la vue Roadmap joue ce rôle.</p>
+<h3>Les méthodes agiles</h3>
+<p>Le Manifeste agile (2001) valorise les individus et leurs interactions plus que les processus et les outils, un logiciel qui fonctionne plus qu'une documentation exhaustive, la collaboration avec le client plus que la négociation du contrat, l'adaptation au changement plus que le suivi d'un plan.</p>
+<div class="flux"><div class="bloc">Backlog<small>toutes les user stories</small></div><div class="fleche"></div><div class="bloc">Sprint<small>1 à 4 semaines</small></div><div class="fleche"></div><div class="bloc">Incrément<small>livré, montré</small></div><div class="fleche">on recommence</div></div>
+<table><tr><th>Rôle Scrum</th><th>Ce qu'il fait</th></tr>
+<tr><td>Product Owner</td><td>porte le besoin, priorise le backlog</td></tr>
+<tr><td>Scrum Master</td><td>aide l'équipe, lève les obstacles</td></tr>
+<tr><td>Équipe</td><td>réalise le sprint</td></tr></table>
+<p><strong>Kanban</strong> : un tableau (À faire, En cours, Fait) et des cartes qui avancent ; on limite le travail en cours.</p>
+<table><tr><th></th><th>Cycle en V</th><th>Agile (Scrum, Kanban)</th></tr>
+<tr><td>Besoin</td><td>stable, bien connu</td><td>flou, il évolue</td></tr>
+<tr><td>Livraison</td><td>une fois, à la fin</td><td>souvent, par morceaux</td></tr>
+<tr><td>Client</td><td>au début et à la fin</td><td>tout au long du projet</td></tr>
+<tr><td>Documentation</td><td>complète, au départ</td><td>juste nécessaire</td></tr>
+<tr><td>Risque</td><td>découvrir tard qu'on s'est trompé</td><td>perdre la vue d'ensemble</td></tr></table>
+<h3>Quiz : quelle méthode ?</h3>
+<div class="question"><p class="q">Un appareil médical, exigences fixées par la loi ; un marché public avec CDC figé et une seule date de livraison.</p><p>Cycle en V.</p></div>
+<div class="question"><p class="q">Une start-up dont les fonctions changent chaque mois ; un client qui veut voir une version tous les 15 jours.</p><p>Agile (Scrum).</p></div>
+<div class="question"><p class="q">Le projet incidents ?</p><p>Hybride : un cahier des charges au départ, puis des étapes livrées les unes après les autres.</p></div>
+<div class="question"><p class="q">Qui priorise le backlog ? Combien dure un sprint ?</p><p>Le Product Owner ; 1 à 4 semaines.</p></div>
+<div class="plustard">Autres approches : itératif et incrémental, en spirale (guidé par les risques), DevOps (développement et exploitation ensemble, livraison automatisée). En entreprise, les outils s'appellent Jira, Trello, Azure DevOps ou GitLab : les notions sont les mêmes.</div></section>
+
+<section class="chapitre" id="ch11"><h2>11. Tester, recetter, déployer, maintenir</h2><p class="essentiel">On teste du plus petit (une fonction) au plus grand (la recette par le client), et on ne travaille jamais directement en production.</p>
+<table><tr><th>Niveau</th><th>Ce qu'on vérifie</th></tr>
+<tr><td>Tests unitaires</td><td>chaque fonction</td></tr>
+<tr><td>Tests d'intégration</td><td>les parties ensemble</td></tr>
+<tr><td>Tests de validation</td><td>l'application complète</td></tr>
+<tr><td>Recette</td><td>le client vérifie que c'est conforme au cahier des charges, puis l'accepte</td></tr></table>
+<h3>Extrait d'un cahier de recette</h3>
+<table><tr><th>N°</th><th>Action</th><th>Résultat attendu</th></tr>
+<tr><td>R1</td><td>Signaler une panne sur un numéro de série inexistant</td><td>Message d'erreur, rien n'est enregistré</td></tr>
+<tr><td>R2</td><td>La gestionnaire valide le type « Batterie ne charge plus »</td><td>Le type apparaît dans la liste des utilisateurs</td></tr>
+<tr><td>R3</td><td>Un élève ouvre la page de validation des types</td><td>Accès refusé</td></tr></table>
+<p>À chaque ligne, on ajoute le résultat obtenu, la date, et « conforme » ou « non conforme ».</p>
+<h3>Les environnements</h3>
+<div class="flux"><div class="bloc">Développement<small>votre poste</small></div><div class="fleche"></div><div class="bloc">Test<small>tests, recette</small></div><div class="fleche"></div><div class="bloc">Préproduction<small>copie de la production</small></div><div class="fleche"></div><div class="bloc">Production<small>les vrais utilisateurs</small></div></div>
+<p>Mise en production : installer, migrer les données, former, communiquer. <strong>CI/CD</strong> : à chaque push, tests et déploiement automatiques. Un <strong>retour arrière</strong> est prévu si la nouvelle version pose problème.</p>
+<table><tr><th>Maintenance</th><th>Exemple</th></tr>
+<tr><td>Corrective</td><td>corriger un bug signalé</td></tr>
+<tr><td>Évolutive</td><td>ajouter le suivi des interventions</td></tr>
+<tr><td>Adaptative</td><td>nouvelle version de MySQL ou de Python</td></tr>
+<tr><td>Préventive</td><td>sauvegardes, mises à jour de sécurité</td></tr></table>
+<div class="retenir">Jamais directement en production : une erreur y touche tout le monde, et les données réelles.</div></section>
+
+<section class="chapitre" id="ch12"><h2>12. Organiser le projet dans GitHub Projects</h2><p class="essentiel">Les issues vivent dans le dépôt ; le Project est un tableau qui les affiche avec des champs en plus.</p>
+<table><tr><th>Mot</th><th>Sens</th><th>Dans le projet</th></tr>
+<tr><td>Issue</td><td>une fiche du dépôt : titre, description, responsable, ouverte ou fermée</td><td>une user story, ou une tâche</td></tr>
+<tr><td>Sub-issue</td><td>une issue rattachée à une autre</td><td>une partie du CDC, sous « Dossier d'analyse v1 »</td></tr>
+<tr><td>Label (étiquette)</td><td>un mot-clé coloré pour classer</td><td><code>user-story</code>, <code>cdc</code>, <code>maquette</code>, <code>bdd</code>, <code>backend</code>, <code>frontend</code>, <code>infra</code>, <code>ci</code></td></tr>
+<tr><td>Milestone (jalon)</td><td>un groupe d'issues à finir pour une date</td><td>CDC v1, Base de données, Backend, Interface, Hébergement, Recette</td></tr>
+<tr><td>Field (champ)</td><td>une colonne d'information</td><td>Status existe ; on ajoute Priorité (MoSCoW), Taille (S, M, L), Début, Fin</td></tr>
+<tr><td>View (vue)</td><td>une façon d'afficher le Project</td><td>Tableau (Board = Kanban), Backlog (Table), Planning (Roadmap = Gantt)</td></tr></table>
+<h3>Fermer une tâche depuis un commit</h3>
+<p>Le cycle d'une tâche : on la prend (Assignees), on la passe en <strong>In Progress</strong>, on fait le travail, puis le dernier commit la ferme :</p>
+<pre><code>git pull
+git add .
+git commit -m "CDC : parties 5 et 6 (Closes #14)"
+git push</code></pre>
+<p>Une fois le commit sur GitHub, l'issue n°14 se ferme et passe dans <strong>Done</strong>. Elle reste ouverte si le numéro est faux, si le commit n'a pas été poussé, ou si le mot-clé est mal écrit (<code>Closes #14</code> : un espace et le dièse).</p>
+<h3>La routine du binôme</h3>
+<table><tr><th>Quand</th><th>Quoi</th></tr>
+<tr><td>Avant de travailler</td><td><code>git pull</code> (ou Sync Changes), puis regarder le tableau</td></tr>
+<tr><td>Avant de commencer une tâche</td><td>la prendre à son nom : pas de travail fait deux fois</td></tr>
+<tr><td>Pendant</td><td>rester dans ses parties : deux personnes qui modifient les mêmes lignes créent un conflit</td></tr>
+<tr><td>Après chaque commit</td><td><code>git push</code> tout de suite : le binôme voit le travail</td></tr></table>
+<div class="retenir">Un conflit ? VS Code montre les deux versions : « Accept Both Changes », relire, supprimer les doublons, enregistrer, commit, Sync Changes.</div></section>
+
+<section class="chapitre" id="ch13"><h2>13. Héberger l'application : la dominante</h2><p class="essentiel">Chaque binôme répond à toute la demande d'hébergement, mais met l'effort principal d'un seul côté.</p>
+<p>La nouvelle demande de Mme Ferreira : l'application doit tourner sur les serveurs du campus, accessible depuis les salles et le CDI ; le campus veut son propre serveur Git ; rien ne doit être perdu si le serveur tombe ; une nouvelle version ne doit jamais casser ce qui marchait.</p>
+<table><tr><th></th><th>Dominante Infrastructure</th><th>Dominante Développement</th></tr>
+<tr><td>L'application</td><td>légère : les user stories <em>Must</em></td><td>plus complète : <em>Must</em> et <em>Should</em></td></tr>
+<tr><td>L'effort principal</td><td>les serveurs : application et base en machine virtuelle, serveur Git interne (Gitea, GitLab), sauvegarde et restauration testée, accès sécurisé</td><td>la qualité : tests automatiques, intégration continue (les tests à chaque push), déploiement reproductible (test, puis production)</td></tr>
+<tr><td>Étiquettes</td><td><code>infra</code></td><td><code>ci</code></td></tr></table>
+<p>Avant de répondre, on repose le QQOQCP : où l'application tourne, qui y accède et d'où, qui l'administre, que se passe-t-il si le serveur tombe. La dominante s'écrit en tête du CDC avec une phrase de justification, et se détaille dans la partie 7.4.</p>
+<div class="plustard">Le travail en mode projet fait partie du bloc 1 du BTS SIO, commun aux options SISR et SLAM : un projet bien documenté, avec son historique, se présente et se défend à l'oral.</div></section>
+
+<section class="chapitre" id="ch14"><h2>14. Fiche de révision</h2><p class="essentiel">L'essentiel de la séance en une page.</p>
+<table><tr><th>Notion</th><th>À retenir</th></tr>
+<tr><td>Analyser avant de coder</td><td>une erreur coûte de plus en plus cher au fil du projet</td></tr>
+<tr><td>MOA / MOE</td><td>MOA : demande, paie, valide la recette ; MOE : réalise</td></tr>
+<tr><td>Cahier des charges</td><td>le quoi et le pourquoi, pas le comment ; versionné ; 12 parties</td></tr>
+<tr><td>Fonctionnel / non fonctionnel</td><td>une action / une qualité mesurable</td></tr>
+<tr><td>QQOQCP</td><td>Qui, Quoi, Où, Quand, Comment, Pourquoi, Combien</td></tr>
+<tr><td>SWOT</td><td>interne (forces, faiblesses) / externe (opportunités, menaces)</td></tr>
+<tr><td>SMART</td><td>Spécifique, Mesurable, Atteignable, Réaliste, Temporel</td></tr>
+<tr><td>User story</td><td>En tant que…, je veux…, afin de… + critères d'acceptation</td></tr>
+<tr><td>MoSCoW</td><td>Must, Should, Could, Won't</td></tr>
+<tr><td>Cas d'utilisation</td><td>acteur = un rôle ; cas = verbe + objet ; rectangle = le système</td></tr>
+<tr><td>Wireframe</td><td>champs et boutons, sans style</td></tr>
+<tr><td>Cycle en V / agile</td><td>besoin stable / besoin qui évolue ; souvent hybride</td></tr>
+<tr><td>Scrum</td><td>backlog, sprints de 1 à 4 semaines, Product Owner, Scrum Master</td></tr>
+<tr><td>Kanban</td><td>À faire, En cours, Fait</td></tr>
+<tr><td>Recette</td><td>le client vérifie la conformité au CDC</td></tr>
+<tr><td>Maintenance</td><td>corrective, évolutive, adaptative, préventive</td></tr>
+<tr><td>GitHub Projects</td><td>issues, sous-issues, étiquettes, jalons, vues Board / Table / Roadmap</td></tr>
+<tr><td><code>Closes #N</code></td><td>dans un message de commit, ferme l'issue n°N une fois poussé</td></tr></table>
+<p class="meta">Séance du 18/12/2026, rédigée à partir du diaporama « Du besoin à l'application », du support de TD « GitHub Projects » et de l'enregistrement de la séance. Les corrections des quiz sont celles données en cours.</p></section>
